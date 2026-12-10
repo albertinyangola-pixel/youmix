@@ -74,7 +74,7 @@ function startStream(cfg, ffmpeg, onStatus, onEnd) {
     write(b) { if (!ended && p.stdin.writable) p.stdin.write(b); },
     stop() {
       try { p.stdin.end(); } catch (_) {}
-      setTimeout(() => { try { p.kill(); } catch (_) {} }, 2500);
+      setTimeout(() => { try { p.kill(); } catch (_) {} }, 1500);
     },
     get running() { return !ended; }
   };
