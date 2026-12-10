@@ -3,6 +3,7 @@ const path = require('path');
 const os = require('os');
 const { startStream } = require('./stream');
 const stats = require('./stats');
+const ex = require('./extras');
 let autoUpdater = null;
 try { autoUpdater = require('electron-updater').autoUpdater; } catch (_) {}
 
@@ -97,6 +98,13 @@ function setupIpc() {
   ipcMain.on('stream:chunk', (_e, buf) => { if (stream) stream.write(Buffer.from(buf)); });
   ipcMain.handle('stream:stop', () => { if (stream) stream.stop(); return true; });
 
+  ipcMain.handle('ip:start', (_e, c) => { try { ex.ipStart(String(c.id), String(c.url), ffmpegPath(), b => send('ip:frame', { id: c.id, buf: b }), (code, msg) => send('ip:end', { id: c.id, code, msg })); return { ok: true }; } catch (e) { return { ok: false, error: e.message }; } });
+  ipcMain.handle('ip:stop', (_e, id) => { ex.ipStop(String(id)); return true; });
+  ipcMain.handle('ptz:move', async (_e, c) => { try { await ex.ptzMove(c); return { ok: true }; } catch (e) { return { ok: false, error: e.message }; } });
+  ipcMain.handle('ptz:stop', async (_e, c) => { try { await ex.ptzStop(c); return { ok: true }; } catch (e) { return { ok: false, error: e.message }; } });
+  ipcMain.handle('remote:start', () => ex.remoteStart(8088, c => send('remote:cmd', c)));
+  ipcMain.handle('remote:stop', () => ex.remoteStop());
+  ipcMain.on('remote:state', (_e, s) => ex.setState(s));
   ipcMain.handle('update:check', async () => {
     if (!autoUpdater || !app.isPackaged) return { ok: false, msg: 'A atualização automática só funciona no programa instalado.' };
     try { const r = await autoUpdater.checkForUpdates(); return { ok: true, version: r && r.updateInfo && r.updateInfo.version }; }
@@ -130,3 +138,4 @@ app.whenReady().then(() => {
   app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) createWindow(); });
 });
 app.on('window-all-closed', () => app.quit());
+app.on('before-quit', () => { ex.ipStopAll(); ex.remoteStop(); });
