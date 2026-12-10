@@ -113,7 +113,7 @@ label{display:block;color:var(--mut);font-size:11px;margin:8px 0 3px;text-transf
    <div class="tg">ESTÚDIO DE TRANSMISSÃO AO VIVO</div>
    <div class="by">Albertiny</div>
   </div>
-  <div class="ver"><span class="dot"></span>VERSÃO <b>1.0.18</b></div>
+  <div class="ver"><span class="dot"></span>VERSÃO <b>1.0.19</b></div>
   <div class="live"><span></span>AO VIVO</div>
   <div class="pb"><div class="pf"></div></div>
   <div class="st"><span>Iniciando o estúdio…</span><span>Preparando câmeras e áudio…</span><span>Carregando seus projetos…</span><span>Tudo pronto!</span></div>
@@ -804,11 +804,20 @@ function addListFiles(files,loop){return new Promise(res=>{ensureAudio();const u
   v.onloadeddata=()=>{v.play().catch(()=>{});if(v.dataset.ok)return;v.dataset.ok=1;const s=addSource({name:'Lista ('+urls.length+')',type:'video',el:v,rec:{k:'lst',loop:!!loop},blobs:[...files]});try{attachAudio(s,ac.createMediaElementSource(v))}catch(_){}res(s)}})}
 const fld=(l,i,x)=>`<label style="margin-top:8px">${l}</label>${x||`<input id="${i}">`}`;
 function audCanvas(txt){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#10181a';x.fillRect(0,0,W,H);x.fillStyle='#2fbf85';x.textAlign='center';x.font='700 120px "Segoe UI",sans-serif';x.fillText('ÁUDIO',W/2,H/2);x.fillStyle='#8d96a3';x.font='400 48px "Segoe UI",sans-serif';x.fillText(txt,W/2,H/2+80,W-160);return c}
+const audErr=e=>{const n=(e&&e.name)||'erro';
+  if(n==='NotFoundError')return 'Nenhum microfone encontrado pelo programa. Confira se o aparelho aparece no Windows em Configurações > Sistema > Som > Entrada e se está ligado. Se você está usando acesso remoto (TeamViewer, AnyDesk...), o microfone do seu computador não chega ao outro computador.';
+  if(n==='NotAllowedError'||n==='SecurityError')return 'O Windows bloqueou o microfone. Abra Configurações > Privacidade e segurança > Microfone e ligue "Permitir que aplicativos de área de trabalho acessem seu microfone".';
+  if(n==='NotReadableError'||n==='AbortError')return 'O microfone está sendo usado por outro programa (Zoom, Teams, Meet...). Feche o outro programa e tente de novo.';
+  return 'Não consegui abrir o áudio ('+n+').'};
 async function addAudioSrc(kind,file,devId,quiet){
   try{ensureAudio();
     if(kind==='file'){if(!file){if(!quiet)toast('Escolha um arquivo de áudio.');return null}const a=document.createElement('audio');a.src=URL.createObjectURL(file);a.loop=true;await a.play().catch(()=>{});const s=addSource({name:file.name.slice(0,18),type:'audio',el:audCanvas(file.name.slice(0,30)),rec:{k:'afile'},blob:file});attachAudio(s,ac.createMediaElementSource(a));return s}
-    else{const st=await navigator.mediaDevices.getUserMedia({audio:devId?{deviceId:{exact:devId},echoCancellation:false,noiseSuppression:false,autoGainControl:false}:true});const nm=(st.getAudioTracks()[0]&&st.getAudioTracks()[0].label||'Microfone').slice(0,22);const s=addSource({name:nm,type:'audio',el:audCanvas(nm),stream:st,rec:{k:'mic',devId:devId||''}});attachAudio(s,ac.createMediaStreamSource(st));return s}
-  }catch(e){if(!quiet)toast('Não consegui abrir o áudio ('+(e.name||'erro')+'). Permita o microfone no Chrome.');return null}
+    else if(kind==='sys'){const st=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});st.getVideoTracks().forEach(t=>t.stop());if(!st.getAudioTracks().length){if(!quiet)toast('Não veio áudio do computador. Escolha a tela inteira e marque "Compartilhar áudio".');return null}const as=new MediaStream(st.getAudioTracks());const s=addSource({name:'Som do computador',type:'audio',el:audCanvas('Som do computador'),stream:as,rec:{k:'sys'}});attachAudio(s,ac.createMediaStreamSource(as));return s}
+    else{const base={echoCancellation:false,noiseSuppression:false,autoGainControl:false};let st;
+      try{st=await navigator.mediaDevices.getUserMedia({audio:devId?{deviceId:{exact:devId},...base}:true})}
+      catch(e1){if(devId&&(e1.name==='NotFoundError'||e1.name==='OverconstrainedError')){st=await navigator.mediaDevices.getUserMedia({audio:true})}else throw e1}
+      const nm=(st.getAudioTracks()[0]&&st.getAudioTracks()[0].label||'Microfone').slice(0,22);const s=addSource({name:nm,type:'audio',el:audCanvas(nm),stream:st,rec:{k:'mic',devId:devId||''}});attachAudio(s,ac.createMediaStreamSource(st));return s}
+  }catch(e){if(!quiet)toast(audErr(e));return null}
 }
 function inBody(k){
   const B=$('#inSelBody');
@@ -837,7 +846,13 @@ function inBody(k){
   }
   else if(k==='tela')go('<p style="color:var(--mut)">Escolha a tela, janela ou aba para transmitir.</p>',()=>$('#addScr').click());
   else if(k==='imagem')go(fld('Imagem (PNG, JPG, logo com fundo transparente)','inF','<input type="file" id="inF" accept="image/*">'),()=>{const f=$('#inF').files[0];if(!f)return toast('Escolha uma imagem.');const im=new Image();im.onload=()=>addSource({name:f.name.slice(0,18),type:'img',el:im,rec:{k:'img'},blob:f});im.src=URL.createObjectURL(f)});
-  else if(k==='audio')go('<p style="color:var(--mut);margin:0 0 6px">Entra só o som (aparece no mixer de áudio, ao lado da alavanca da Barra T). Na imagem aparece uma tela escrita "ÁUDIO".</p><label>De onde vem o som</label><select id="inAud"><option value="mic">Microfone</option><option value="file">Arquivo de música/áudio</option></select><div id="inAudM"><label style="margin-top:8px">Microfone / placa de áudio</label><select id="inAudDev"><option value="">Padrão do computador</option></select></div><div id="inAudF" style="display:none"><label>Arquivo de áudio</label><input type="file" id="inAf" accept="audio/*"></div>',()=>addAudioSrc($('#inAud').value,$('#inAf')&&$('#inAf').files[0],$('#inAudDev')&&$('#inAudDev').value)),setTimeout(()=>{const s=$('#inAud');if(s)s.onchange=()=>{$('#inAudF').style.display=s.value==='file'?'':'none';$('#inAudM').style.display=s.value==='file'?'none':''};navigator.mediaDevices&&navigator.mediaDevices.enumerateDevices().then(d=>{const el=$('#inAudDev');if(!el)return;d.filter(x=>x.kind==='audioinput').forEach((x,i)=>{const o=document.createElement('option');o.value=x.deviceId;o.textContent=x.label||('Entrada '+(i+1));el.appendChild(o)})}).catch(()=>{})});
+  else if(k==='audio')go('<p style="color:var(--mut);margin:0 0 6px">Entra só o som (aparece no mixer de áudio, ao lado da alavanca da Barra T). Na imagem aparece uma tela escrita "ÁUDIO".</p><label>De onde vem o som</label><select id="inAud"><option value="mic">Microfone / placa de áudio USB</option><option value="sys">Som do computador (o que toca no notebook)</option><option value="file">Arquivo de música/áudio</option></select><div id="inAudM"><label style="margin-top:8px">Microfone / placa de áudio</label><select id="inAudDev"><option value="">Padrão do computador</option></select><button id="inAudScan" class="btn" style="margin-top:8px">Procurar dispositivos</button><div id="inAudMsg" style="color:var(--mut);font-size:11px;margin-top:6px"></div></div><div id="inAudS" style="display:none;color:var(--mut);margin-top:8px">Vai abrir a escolha de tela. Escolha a tela inteira e deixe marcado "Compartilhar áudio".</div><div id="inAudF" style="display:none"><label>Arquivo de áudio</label><input type="file" id="inAf" accept="audio/*"></div>',()=>addAudioSrc($('#inAud').value,$('#inAf')&&$('#inAf').files[0],$('#inAudDev')&&$('#inAudDev').value)),setTimeout(()=>{
+    const s=$('#inAud');if(s)s.onchange=()=>{$('#inAudF').style.display=s.value==='file'?'':'none';$('#inAudS').style.display=s.value==='sys'?'':'none';$('#inAudM').style.display=s.value==='mic'?'':'none'};
+    const fillA=async ask=>{const el=$('#inAudDev'),mg=$('#inAudMsg');if(!el||!navigator.mediaDevices)return;
+      try{if(ask){const t=await navigator.mediaDevices.getUserMedia({audio:true});t.getTracks().forEach(x=>x.stop())}}catch(e){if(mg)mg.textContent=audErr(e);if(ask)return}
+      try{const d=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='audioinput'&&x.deviceId);el.innerHTML='<option value="">Padrão do computador</option>'+d.map((x,i)=>`<option value="${x.deviceId}">${(x.label||('Entrada '+(i+1))).replace(/[<>&"]/g,'')}</option>`).join('');
+        if(mg&&ask)mg.textContent=d.length?d.length+' dispositivo(s) de áudio encontrado(s).':'Nenhum dispositivo de áudio encontrado. Confira se o aparelho aparece no Windows em Configurações > Sistema > Som > Entrada.'}catch(_){}};
+    const sc=$('#inAudScan');if(sc)sc.onclick=()=>fillA(true);fillA(false)});
   else if(k==='cor')go(fld('Cor do fundo','inC','<input type="color" id="inC" value="#1e8f5f" style="height:40px;padding:2px">'),()=>addSource(colorSrc('Cor',$('#inC').value)));
   else if(k==='audio')go('<p style="color:var(--mut)">Adiciona o microfone (ou a entrada de áudio do computador). Aparece no mixer de áudio, à direita.</p>',async()=>{try{ensureAudio();const st=await navigator.mediaDevices.getUserMedia({audio:true});const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#10181a';x.fillRect(0,0,W,H);x.fillStyle='#27b97c';x.font='200px Segoe UI';x.textAlign='center';x.fillText('🎤',W/2,H/2+70);const s=addSource({name:'Microfone',type:'audio',el:c,stream:st});attachAudio(s,ac.createMediaStreamSource(st))}catch(e){toast('Microfone indisponível aqui ('+(e.name||'erro')+'). Abra no Chrome e permita o microfone.')}})
   else if(k==='placar'||k==='cronometro'||k==='rodape'){const kd=k==='cronometro'?'relogio':k;go('<p style="color:var(--mut)">Cria um <b>cartão</b> embaixo (fundo transparente). Use os botões <b>1–8</b> do cartão para pôr ou tirar da tela. Depois dê dois cliques no cartão para editar.</p>',()=>{const s=addSource(gfxSrc(kd,gfxDef(kd)));openCfg(s,'geral')},'Criar cartão')}
@@ -2563,7 +2578,7 @@ document.querySelector('#bar [data-p=prod]').addEventListener('click',()=>setTim
 
 /* ===== Configurações do estúdio (janela no meio da tela, como o vMix) ===== */
 (function(){
-const S=window.ymSt,DEF=window.ymStDef,YM_VER='1.0.18';
+const S=window.ymSt,DEF=window.ymStDef,YM_VER='1.0.19';
 const save=()=>{try{localStorage.setItem('ym_stg',JSON.stringify(S))}catch(_){}};
 const dark=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return '#0a6b3f';const n=parseInt(m[1],16);const f=.62;return '#'+[n>>16&255,n>>8&255,n&255].map(v=>Math.round(v*f).toString(16).padStart(2,'0')).join('')};
 function stgApply(){
@@ -3092,7 +3107,7 @@ header img,header svg{height:26px;width:auto}
 html[data-theme=preto]{--bg:#000;--panel:#060708;--panel2:#0b0c0e;--raise:#121418;--line:#1b1e23;--line2:#2a2f37}
 html[data-theme=azul]{--bg:#09111a;--panel:#0e1824;--panel2:#132031;--raise:#1a2b40;--line:#223348;--line2:#31475f}
 
-/* ícones verdes (1.0.18): emojis viram verde e símbolos usam o verde do Mix */
+/* ícones verdes (1.0.19): emojis viram verde e símbolos usam o verde do Mix */
 .ymE{filter:grayscale(1) sepia(1) hue-rotate(100deg) saturate(3.2) brightness(.92);display:inline-block}
 .ymG{color:var(--g2)!important}
 #inSelMenu svg{stroke:var(--g2)!important}
