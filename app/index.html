@@ -113,7 +113,7 @@ label{display:block;color:var(--mut);font-size:11px;margin:8px 0 3px;text-transf
    <div class="tg">ESTÚDIO DE TRANSMISSÃO AO VIVO</div>
    <div class="by">Albertiny</div>
   </div>
-  <div class="ver"><span class="dot"></span>VERSÃO <b>1.0.17</b></div>
+  <div class="ver"><span class="dot"></span>VERSÃO <b>1.0.18</b></div>
   <div class="live"><span></span>AO VIVO</div>
   <div class="pb"><div class="pf"></div></div>
   <div class="st"><span>Iniciando o estúdio…</span><span>Preparando câmeras e áudio…</span><span>Carregando seus projetos…</span><span>Tudo pronto!</span></div>
@@ -150,7 +150,7 @@ body{padding:0;overflow:hidden}
 .mh{display:flex;align-items:center;gap:8px;padding:3px 10px;font-size:12px;font-weight:700;color:#fff;letter-spacing:.03em}
 .mh .nm{font-weight:600;opacity:.9}
 .mv{flex:1;min-height:0;border:3px solid;background:#000;display:flex}
-.mv canvas{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.mv canvas{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 #mid{background:var(--panel);border:1px solid var(--line);padding:6px;display:flex;flex-direction:column;gap:6px;overflow:auto;min-height:0}
 #mid label{margin:6px 0 2px;font-size:10px}
 #mid select,#mid input{padding:4px 6px;font-size:12px}
@@ -1043,7 +1043,7 @@ function openWin(name,title,key,w,h){
   const win=window.open('',name,`width=${w},height=${h}`);
   if(!win){toast('O navegador bloqueou a janela. Permita pop-ups para esta página (ícone na barra de endereço) e tente de novo. Nesta prévia isso não funciona: use o YouMix no Chrome.');return null}
   win.document.open();
-  win.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${title}</title></head><body style="margin:0;background:#000;overflow:hidden"><video id="v" autoplay muted playsinline style="width:100vw;height:100vh;object-fit:contain;display:block"></video><div id="h" style="position:fixed;left:12px;bottom:10px;color:#fffa;font:13px sans-serif;background:#0008;padding:4px 8px;border-radius:4px">Dois cliques = tela cheia</div><div id="dock">
+  win.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${title}</title></head><body style="margin:0;background:#000;overflow:hidden"><video id="v" autoplay muted playsinline style="width:100vw;height:100vh;object-fit:cover;display:block"></video><div id="h" style="position:fixed;left:12px;bottom:10px;color:#fffa;font:13px sans-serif;background:#0008;padding:4px 8px;border-radius:4px">Dois cliques = tela cheia</div><div id="dock">
   <button class="pri" id="dkAdd">+ Adicionar fonte</button><span class="sep"></span>
   <button data-in="video">Vídeo</button><button data-in="lista">Lista</button><button data-in="camera">Câmera</button><button data-in="tela">Tela</button><button data-in="imagem">Imagem</button><button data-in="audio">Áudio</button><button data-in="titulo">Título (texto)</button><button data-in="cor">Cor</button><button data-in="relogio">Relógio</button>
   <span class="sep"></span>
@@ -2563,7 +2563,7 @@ document.querySelector('#bar [data-p=prod]').addEventListener('click',()=>setTim
 
 /* ===== Configurações do estúdio (janela no meio da tela, como o vMix) ===== */
 (function(){
-const S=window.ymSt,DEF=window.ymStDef,YM_VER='1.0.17';
+const S=window.ymSt,DEF=window.ymStDef,YM_VER='1.0.18';
 const save=()=>{try{localStorage.setItem('ym_stg',JSON.stringify(S))}catch(_){}};
 const dark=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return '#0a6b3f';const n=parseInt(m[1],16);const f=.62;return '#'+[n>>16&255,n>>8&255,n&255].map(v=>Math.round(v*f).toString(16).padStart(2,'0')).join('')};
 function stgApply(){
@@ -3092,7 +3092,7 @@ header img,header svg{height:26px;width:auto}
 html[data-theme=preto]{--bg:#000;--panel:#060708;--panel2:#0b0c0e;--raise:#121418;--line:#1b1e23;--line2:#2a2f37}
 html[data-theme=azul]{--bg:#09111a;--panel:#0e1824;--panel2:#132031;--raise:#1a2b40;--line:#223348;--line2:#31475f}
 
-/* ícones verdes (1.0.17): emojis viram verde e símbolos usam o verde do Mix */
+/* ícones verdes (1.0.18): emojis viram verde e símbolos usam o verde do Mix */
 .ymE{filter:grayscale(1) sepia(1) hue-rotate(100deg) saturate(3.2) brightness(.92);display:inline-block}
 .ymG{color:var(--g2)!important}
 #inSelMenu svg{stroke:var(--g2)!important}
