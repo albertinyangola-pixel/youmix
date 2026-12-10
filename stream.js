@@ -21,6 +21,14 @@ function cleanDest(d) {
   return url + '/' + key;
 }
 
+function cleanAddr(a) {
+  if (a === undefined || a === null || a === '') return '';
+  const v = String(a).trim();
+  const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(v);
+  if (!m || m.slice(1).some(n => +n > 255)) throw new Error('Endereço da placa de rede inválido.');
+  return v;
+}
+
 function buildArgs(cfg, ffmpeg) {
   const fps = Math.max(10, Math.min(60, +cfg.fps || 30));
   const vbr = Math.max(500, Math.min(30000, +cfg.vbr || 4500));
@@ -30,7 +38,9 @@ function buildArgs(cfg, ffmpeg) {
   const vcodec = useNv
     ? ['-c:v', 'h264_nvenc', '-preset', 'p4', '-tune', 'll', '-rc', 'cbr', '-b:v', vbr + 'k', '-maxrate', vbr + 'k', '-bufsize', 2 * vbr + 'k', '-bf', '0']
     : ['-c:v', 'libx264', '-preset', cfg.preset || 'veryfast', '-tune', 'zerolatency', '-b:v', vbr + 'k', '-maxrate', vbr + 'k', '-bufsize', 2 * vbr + 'k'];
-  const tee = targets.map(t => '[f=flv:onfail=ignore:flvflags=no_duration_filesize]' + t).join('|');
+  const local = cleanAddr(cfg.localAddr);
+  const lo = local ? ':local_addr=' + local : '';
+  const tee = targets.map(t => '[f=flv:onfail=ignore:flvflags=no_duration_filesize' + lo + ']' + t).join('|');
   const args = ['-hide_banner', '-loglevel', 'info', '-stats', '-fflags', '+genpts', '-i', 'pipe:0',
     '-map', '0:v:0', '-map', '0:a:0?',
     ...vcodec, '-pix_fmt', 'yuv420p', '-r', String(fps), '-g', String(fps * 2), '-keyint_min', String(fps * 2), '-sc_threshold', '0',
@@ -70,4 +80,4 @@ function startStream(cfg, ffmpeg, onStatus, onEnd) {
   };
 }
 
-module.exports = { startStream, buildArgs, detectNvenc };
+module.exports = { startStream, buildArgs, detectNvenc, cleanAddr };

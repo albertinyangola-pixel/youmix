@@ -51,3 +51,13 @@ Observações:
 
 ## Aviso importante
 Este programa foi testado aqui em ambiente de teste (Linux), enviando para receptores locais. **Não foi testado no Windows de verdade, nem com YouTube e Facebook de verdade.** Faça o primeiro teste com uma transmissão **não listada**.
+
+## Escolher a placa de rede (versão 1.0.1)
+
+No cartão **Transmissão direta (do seu computador)**, logo acima do botão de iniciar, existe a lista **Placa de rede (por onde o vídeo sai)**.
+
+- **Automática**: o Windows escolhe sozinho (é o que já funcionava antes).
+- **Uma placa da lista** (por exemplo, "Ethernet" ou "Wi-Fi"): o programa pede para o vídeo sair por ela. O botão **↻** ao lado atualiza a lista se você plugar ou desplugar um cabo.
+- Se a placa escolhida estiver desconectada na hora de iniciar, aparece um aviso e a transmissão não começa. Escolha outra ou volte para **Automática**.
+
+Aviso honesto: testei no Linux, com envio real saindo pela placa escolhida. No Windows, quem decide a rota final é o próprio Windows. Se o vídeo continuar saindo pela outra placa, a saída é ajustar a "métrica" da placa preferida nas configurações de rede do Windows.

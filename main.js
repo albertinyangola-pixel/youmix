@@ -1,5 +1,6 @@
 const { app, BrowserWindow, ipcMain, session, desktopCapturer, dialog, shell, Menu } = require('electron');
 const path = require('path');
+const os = require('os');
 const { startStream } = require('./stream');
 const stats = require('./stats');
 let autoUpdater = null;
@@ -62,13 +63,33 @@ function setupPermissions() {
   });
 }
 
+function listNets() {
+  const out = [];
+  const all = os.networkInterfaces();
+  for (const name of Object.keys(all)) {
+    for (const a of all[name] || []) {
+      if (a.family !== 'IPv4' && a.family !== 4) continue;
+      if (a.internal || /^169\.254\./.test(a.address)) continue;
+      out.push({ name, address: a.address });
+    }
+  }
+  return out;
+}
+
 function setupIpc() {
   ipcMain.handle('app:version', () => app.getVersion());
   ipcMain.handle('stats:get', () => stats.get(app));
+  ipcMain.handle('net:list', () => listNets());
 
   ipcMain.handle('stream:start', (_e, cfg) => {
     if (stream && stream.running) return { ok: false, error: 'Já existe uma transmissão no ar.' };
     try {
+      cfg = Object.assign({}, cfg);
+      if (cfg.netName) {
+        const n = listNets().find(x => x.name === cfg.netName);
+        if (!n) return { ok: false, error: 'A placa de rede "' + cfg.netName + '" não está conectada agora. Escolha outra ou use Automática.' };
+        cfg.localAddr = n.address;
+      }
       stream = startStream(cfg, ffmpegPath(), s => send('stream:status', s), r => { stream = null; send('stream:ended', r); });
       return { ok: true };
     } catch (e) { return { ok: false, error: e.message }; }

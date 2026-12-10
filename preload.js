@@ -4,6 +4,7 @@ contextBridge.exposeInMainWorld('youmixDesktop', {
   isDesktop: true,
   getVersion: () => ipcRenderer.invoke('app:version'),
   stats: () => ipcRenderer.invoke('stats:get'),
+  netList: () => ipcRenderer.invoke('net:list'),
   streamStart: cfg => ipcRenderer.invoke('stream:start', cfg),
   streamChunk: buf => ipcRenderer.send('stream:chunk', buf),
   streamStop: () => ipcRenderer.invoke('stream:stop'),
