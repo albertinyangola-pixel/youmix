@@ -113,7 +113,7 @@ label{display:block;color:var(--mut);font-size:11px;margin:8px 0 3px;text-transf
    <div class="tg">ESTÚDIO DE TRANSMISSÃO AO VIVO</div>
    <div class="by">Albertiny</div>
   </div>
-  <div class="ver"><span class="dot"></span>VERSÃO <b>1.0.16</b></div>
+  <div class="ver"><span class="dot"></span>VERSÃO <b>1.0.17</b></div>
   <div class="live"><span></span>AO VIVO</div>
   <div class="pb"><div class="pf"></div></div>
   <div class="st"><span>Iniciando o estúdio…</span><span>Preparando câmeras e áudio…</span><span>Carregando seus projetos…</span><span>Tudo pronto!</span></div>
@@ -1793,7 +1793,7 @@ window.__ymVert={VS,VL,vOut,get live(){return !!vLive}};
       out('Iniciando o envio…');
     }catch(e){await D.streamStop();dkEnd();out('Erro: '+esc(e.message||e))}
   }
-  $('#dkBtn').onclick=()=>{if(dkRec){dkStopping=true;try{dkRec.stop()}catch(_){}D.streamStop();out('Encerrando…')}else dkStart()};
+  $('#dkBtn').onclick=()=>{if(dkRec){dkStopping=true;const cur=dkRec;try{cur.stop()}catch(_){}try{D.streamStop()}catch(_){}out('Encerrando…');$('#dkBtn').disabled=true;setTimeout(()=>{if(dkRec===cur){try{D.streamStop()}catch(_){}dkEnd();out('Transmissão encerrada.')}},4000)}else dkStart()};
   $('#bLive').onclick=()=>{if(dkRec)$('#dkBtn').click();else if(dests.some(d=>d.on&&d.key.trim())){openP!=='live'&&openPanel('live');toast('Confira os destinos e clique em Iniciar transmissão direta.')}else{if(openP!=='live')openPanel('live');toast('Cole a chave de transmissão de pelo menos um destino.')}};
   // versão e atualização
   const ver=$('#dkVer');ver.style.display='';D.getVersion().then(v=>{ver.dataset.v=v;ver.textContent='YouMix '+v});
@@ -2563,7 +2563,7 @@ document.querySelector('#bar [data-p=prod]').addEventListener('click',()=>setTim
 
 /* ===== Configurações do estúdio (janela no meio da tela, como o vMix) ===== */
 (function(){
-const S=window.ymSt,DEF=window.ymStDef,YM_VER='1.0.16';
+const S=window.ymSt,DEF=window.ymStDef,YM_VER='1.0.17';
 const save=()=>{try{localStorage.setItem('ym_stg',JSON.stringify(S))}catch(_){}};
 const dark=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return '#0a6b3f';const n=parseInt(m[1],16);const f=.62;return '#'+[n>>16&255,n>>8&255,n&255].map(v=>Math.round(v*f).toString(16).padStart(2,'0')).join('')};
 function stgApply(){
@@ -2872,7 +2872,7 @@ addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(W_.style.display===
 /* segundo clique para parar gravação/transmissão */
 [['#recBtn',()=>$('#pRec').classList.contains('rec')],['#liveBtn',()=>$('#pLive').classList.contains('on')],['#dkBtn',()=>$('#pLive').classList.contains('on')]].forEach(([id,on])=>{const b=$(id);if(!b)return;
   b.addEventListener('click',e=>{if(!S.confirmStop||!on())return;if(b._arm){clearTimeout(b._arm);b._arm=0;return}
-    e.stopImmediatePropagation();e.preventDefault();b._arm=setTimeout(()=>{b._arm=0},4000);toast('Para parar, clique de novo no mesmo botão em até 4 segundos.')},true)});
+    e.stopImmediatePropagation();e.preventDefault();const t0=b.textContent;b.textContent='Clique de novo para CONFIRMAR';b.style.outline='3px solid #fff';b._arm=setTimeout(()=>{b._arm=0;b.style.outline='';if(b.textContent==='Clique de novo para CONFIRMAR')b.textContent=t0},4000);toast('Para parar, clique de novo no mesmo botão em até 4 segundos.')},true)});
 /* alertas */
 const lastAl={};const al=(k,m)=>{const n=Date.now();if(n-(lastAl[k]||0)<30000)return;lastAl[k]=n;toast('⚠ '+m)};
 setInterval(()=>{
@@ -3092,7 +3092,7 @@ header img,header svg{height:26px;width:auto}
 html[data-theme=preto]{--bg:#000;--panel:#060708;--panel2:#0b0c0e;--raise:#121418;--line:#1b1e23;--line2:#2a2f37}
 html[data-theme=azul]{--bg:#09111a;--panel:#0e1824;--panel2:#132031;--raise:#1a2b40;--line:#223348;--line2:#31475f}
 
-/* ícones verdes (1.0.16): emojis viram verde e símbolos usam o verde do Mix */
+/* ícones verdes (1.0.17): emojis viram verde e símbolos usam o verde do Mix */
 .ymE{filter:grayscale(1) sepia(1) hue-rotate(100deg) saturate(3.2) brightness(.92);display:inline-block}
 .ymG{color:var(--g2)!important}
 #inSelMenu svg{stroke:var(--g2)!important}
@@ -3103,6 +3103,7 @@ header svg,.pnl svg,#stg svg,#drawer svg,#cfg svg,#inM svg{stroke:var(--g2)}
 #bar #bLive.warn{background:#e8890c!important;border-color:#ffb74d!important;color:#1a1000!important;font-weight:800;animation:ymWarn 1s steps(2) infinite}
 #bar #bRec.on .dot,#bar #bLive.on .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:6px;animation:ymBlink 1s steps(2) infinite}
 @keyframes ymBlink{50%{opacity:.15}}@keyframes ymWarn{50%{filter:brightness(1.25)}}
+#bar #bLive.arm,#bar #bRec.arm{background:#fff!important;color:#b00!important;border-color:#b00!important;animation:none!important}
 #pLive.warn{background:#e8890c!important;color:#1a1000!important}
 </style>
 
@@ -3139,9 +3140,15 @@ const $=s=>document.querySelector(s),bL=$('#bLive'),bR=$('#bRec'),pL=$('#pLive')
 function abre(k){const g=document.querySelector('#bar .gear[data-p="'+k+'"]');if(g&&!g.classList.contains('act'))g.click()}
 document.addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('#bLive,#bRec');if(!b)return;
-  e.preventDefault();e.stopImmediatePropagation();abre(b.id==='bLive'?'live':'rec')},true);
-bL.title='Abre a configuração da transmissão (é lá que você inicia e encerra). Vermelho = no ar estável. Laranja = instável.';
-bR.title='Abre a configuração da gravação (é lá que você inicia e para). Vermelho = gravando.';
+  e.preventDefault();e.stopImmediatePropagation();
+  const ativo=b.id==='bLive'?(pL.classList.contains('on')||pL.classList.contains('warn')):pR.classList.contains('rec');
+  if(!ativo){abre(b.id==='bLive'?'live':'rec');return}
+  if(b._arm){clearTimeout(b._arm);b._arm=0;b.classList.remove('arm');
+    if(b.id==='bLive'){const d=$('#dkBtn'),l=$('#liveBtn');const go=t=>{t._arm=setTimeout(()=>{},4000);t.click()};if(d&&/Encerrar/.test(d.textContent))go(d);else if(l&&/Encerrar/.test(l.textContent))go(l)}
+    else{const r=$('#recBtn');r._arm=setTimeout(()=>{},4000);r.click()}return}
+  b._arm=setTimeout(()=>{b._arm=0;b.classList.remove('arm');draw()},4000);b.classList.add('arm');draw()},true);
+bL.title='Sem live: abre a configuração. No ar: clique duas vezes para encerrar. Abre a configuração da transmissão (é lá que você inicia e encerra). Vermelho = no ar estável. Laranja = instável.';
+bR.title='Sem gravar: abre a configuração. Gravando: clique duas vezes para parar. (é lá que você inicia e para). Vermelho = gravando.';
 let st={t:0,speed:1,kbps:null,alvo:null};
 try{const D=window.youmixDesktop;if(D&&D.onStreamStatus)D.onStreamStatus(s=>{st={t:Date.now(),speed:s.speed,kbps:s.kbps,alvo:s.alvo}})}catch(_){}
 let bad=0,good=0,warn=false,t0L=0,t0R=0;
@@ -3157,10 +3164,10 @@ function draw(){
     if(bad>=2)warn=true;if(good>=3)warn=false}else{t0L=0;bad=good=0;warn=false}
   if(rec&&!t0R)t0R=Date.now();if(!rec)t0R=0;
   let h;
-  h=live?(warn?'! INSTÁVEL':'<i class="dot"></i>AO VIVO'):'Córrego';if(bL._h!==h){bL._h=h;bL.innerHTML=h}
+  h=live?(bL._arm?'Clique de novo para ENCERRAR':(warn?'! INSTÁVEL':'<i class="dot"></i>AO VIVO')):'Córrego';if(bL._h!==h){bL._h=h;bL.innerHTML=h}
   bL.classList.toggle('on',live&&!warn);bL.classList.toggle('warn',live&&warn);
   pL.classList.toggle('warn',live&&warn);if(live&&warn&&pL.textContent!=='INSTÁVEL')pL.textContent='INSTÁVEL';else if(live&&!warn&&pL.textContent==='INSTÁVEL')pL.textContent='AO VIVO';
-  h=rec?'<i class="dot"></i>REC '+mmss(Date.now()-t0R):'Registro';if(bR._h!==h){bR._h=h;bR.innerHTML=h}
+  h=rec?(bR._arm?'Clique de novo para PARAR':'<i class="dot"></i>REC '+mmss(Date.now()-t0R)):'Registro';if(bR._h!==h){bR._h=h;bR.innerHTML=h}
   bR.classList.toggle('on',rec);
   bL.classList.remove('live');bR.classList.remove('live')}
 setInterval(draw,1000);draw();
