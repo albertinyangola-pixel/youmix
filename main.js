@@ -69,7 +69,7 @@ function createWindow() {
 
 function setupPermissions() {
   const ses = session.defaultSession;
-  ses.setPermissionRequestHandler((wc, perm, cb) => cb(['media', 'display-capture', 'clipboard-sanitized-write', 'fullscreen', 'audioCapture', 'videoCapture', 'mediaKeySystem'].includes(perm)));
+  ses.setPermissionRequestHandler((wc, perm, cb) => cb(['media', 'display-capture', 'clipboard-sanitized-write', 'fullscreen', 'audioCapture', 'videoCapture', 'mediaKeySystem', 'midi'].includes(perm)));
   ses.setPermissionCheckHandler(() => true);
   // Captura de tela / janela
   ses.setDisplayMediaRequestHandler(async (_req, cb) => {
