@@ -113,7 +113,7 @@ label{display:block;color:var(--mut);font-size:11px;margin:8px 0 3px;text-transf
    <div class="tg">ESTÚDIO DE TRANSMISSÃO AO VIVO</div>
    <div class="by">Albertiny</div>
   </div>
-  <div class="ver"><span class="dot"></span>VERSÃO <b>1.0.15</b></div>
+  <div class="ver"><span class="dot"></span>VERSÃO <b>1.0.16</b></div>
   <div class="live"><span></span>AO VIVO</div>
   <div class="pb"><div class="pf"></div></div>
   <div class="st"><span>Iniciando o estúdio…</span><span>Preparando câmeras e áudio…</span><span>Carregando seus projetos…</span><span>Tudo pronto!</span></div>
@@ -2563,7 +2563,7 @@ document.querySelector('#bar [data-p=prod]').addEventListener('click',()=>setTim
 
 /* ===== Configurações do estúdio (janela no meio da tela, como o vMix) ===== */
 (function(){
-const S=window.ymSt,DEF=window.ymStDef,YM_VER='1.0.15';
+const S=window.ymSt,DEF=window.ymStDef,YM_VER='1.0.16';
 const save=()=>{try{localStorage.setItem('ym_stg',JSON.stringify(S))}catch(_){}};
 const dark=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return '#0a6b3f';const n=parseInt(m[1],16);const f=.62;return '#'+[n>>16&255,n>>8&255,n&255].map(v=>Math.round(v*f).toString(16).padStart(2,'0')).join('')};
 function stgApply(){
@@ -3092,11 +3092,18 @@ header img,header svg{height:26px;width:auto}
 html[data-theme=preto]{--bg:#000;--panel:#060708;--panel2:#0b0c0e;--raise:#121418;--line:#1b1e23;--line2:#2a2f37}
 html[data-theme=azul]{--bg:#09111a;--panel:#0e1824;--panel2:#132031;--raise:#1a2b40;--line:#223348;--line2:#31475f}
 
-/* ícones verdes (1.0.15): emojis viram verde e símbolos usam o verde do Mix */
+/* ícones verdes (1.0.16): emojis viram verde e símbolos usam o verde do Mix */
 .ymE{filter:grayscale(1) sepia(1) hue-rotate(100deg) saturate(3.2) brightness(.92);display:inline-block}
 .ymG{color:var(--g2)!important}
 #inSelMenu svg{stroke:var(--g2)!important}
 header svg,.pnl svg,#stg svg,#drawer svg,#cfg svg,#inM svg{stroke:var(--g2)}
+
+/* botões Registro e Córrego: vermelho = no ar/estável, laranja = instável */
+#bar #bLive.on,#bar #bRec.on{background:#d93a3a!important;border-color:#ff6b6b!important;color:#fff!important;font-weight:800}
+#bar #bLive.warn{background:#e8890c!important;border-color:#ffb74d!important;color:#1a1000!important;font-weight:800;animation:ymWarn 1s steps(2) infinite}
+#bar #bRec.on .dot,#bar #bLive.on .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:6px;animation:ymBlink 1s steps(2) infinite}
+@keyframes ymBlink{50%{opacity:.15}}@keyframes ymWarn{50%{filter:brightness(1.25)}}
+#pLive.warn{background:#e8890c!important;color:#1a1000!important}
 </style>
 
 
@@ -3123,6 +3130,41 @@ function run(fn){if(busy)return;busy=true;try{fn()}finally{busy=false}}
 run(()=>scan(document.body));
 new MutationObserver(ms=>{if(busy)return;run(()=>{for(const m of ms){
   if(m.type==='characterData'){wrap(m.target)}else m.addedNodes.forEach(scan)}})}).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+<script>
+/* Registro e Córrego: clique abre a configuração; botão fica vermelho (no ar) ou laranja (instável) */
+(function(){
+const $=s=>document.querySelector(s),bL=$('#bLive'),bR=$('#bRec'),pL=$('#pLive'),pR=$('#pRec');if(!bL||!bR)return;
+function abre(k){const g=document.querySelector('#bar .gear[data-p="'+k+'"]');if(g&&!g.classList.contains('act'))g.click()}
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('#bLive,#bRec');if(!b)return;
+  e.preventDefault();e.stopImmediatePropagation();abre(b.id==='bLive'?'live':'rec')},true);
+bL.title='Abre a configuração da transmissão (é lá que você inicia e encerra). Vermelho = no ar estável. Laranja = instável.';
+bR.title='Abre a configuração da gravação (é lá que você inicia e para). Vermelho = gravando.';
+let st={t:0,speed:1,kbps:null,alvo:null};
+try{const D=window.youmixDesktop;if(D&&D.onStreamStatus)D.onStreamStatus(s=>{st={t:Date.now(),speed:s.speed,kbps:s.kbps,alvo:s.alvo}})}catch(_){}
+let bad=0,good=0,warn=false,t0L=0,t0R=0;
+const mmss=ms=>{const s=Math.floor(ms/1e3);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function ruim(){
+  if(navigator.onLine===false)return true;
+  const c=navigator.connection;if(c&&((c.rtt&&c.rtt>1500)||(c.downlink!==undefined&&c.downlink>0&&c.downlink<0.4)||/^(slow-2g|2g)$/.test(c.effectiveType||'')))return true;
+  if(st.t&&Date.now()-st.t<8000){if(st.speed&&st.speed<0.95)return true;if(st.kbps&&st.alvo&&st.kbps<st.alvo*0.5)return true}
+  return false}
+function draw(){
+  const live=pL.classList.contains('on')||pL.classList.contains('warn'),rec=pR.classList.contains('rec');
+  if(live){if(!t0L)t0L=Date.now();if(ruim()){bad++;good=0}else{good++;bad=0}
+    if(bad>=2)warn=true;if(good>=3)warn=false}else{t0L=0;bad=good=0;warn=false}
+  if(rec&&!t0R)t0R=Date.now();if(!rec)t0R=0;
+  let h;
+  h=live?(warn?'! INSTÁVEL':'<i class="dot"></i>AO VIVO'):'Córrego';if(bL._h!==h){bL._h=h;bL.innerHTML=h}
+  bL.classList.toggle('on',live&&!warn);bL.classList.toggle('warn',live&&warn);
+  pL.classList.toggle('warn',live&&warn);if(live&&warn&&pL.textContent!=='INSTÁVEL')pL.textContent='INSTÁVEL';else if(live&&!warn&&pL.textContent==='INSTÁVEL')pL.textContent='AO VIVO';
+  h=rec?'<i class="dot"></i>REC '+mmss(Date.now()-t0R):'Registro';if(bR._h!==h){bR._h=h;bR.innerHTML=h}
+  bR.classList.toggle('on',rec);
+  bL.classList.remove('live');bR.classList.remove('live')}
+setInterval(draw,1000);draw();
+window.ymLiveWarn=()=>warn;
 })();
 </script>
 </body>
