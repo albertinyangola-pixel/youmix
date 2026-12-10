@@ -81,7 +81,7 @@ label{display:block;color:var(--mut);font-size:11px;margin:8px 0 3px;text-transf
 @keyframes spIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 @keyframes spOut{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.ymSp *{animation-duration:.01s!important;animation-delay:0s!important}}
-/* abertura mais limpa (1.0.9): sem barras de cor, grade, scanlines, ondas, órbita, brilho e selo AO VIVO; parte branca da logo bem sutil */
+/* abertura mais limpa (1.0.10): sem barras de cor, grade, scanlines, ondas, órbita, brilho e selo AO VIVO; parte branca da logo bem sutil */
 .ymSp .gr,.ymSp .sc,.ymSp .bars,.ymSp .shock,.ymSp .orb,.ymSp .fl,.ymSp .live,.ymSp .r2,.ymSp .halo{display:none!important}
 .ymSp .ymC{box-shadow:0 0 0 1px #1a2321,0 30px 90px rgba(0,0,0,.85)!important}
 .ymSp .vg{background:radial-gradient(ellipse at 26% 48%,rgba(30,143,95,.13),transparent 60%)!important}
@@ -113,7 +113,7 @@ label{display:block;color:var(--mut);font-size:11px;margin:8px 0 3px;text-transf
    <div class="tg">ESTÚDIO DE TRANSMISSÃO AO VIVO</div>
    <div class="by">SarTech Solutions</div>
   </div>
-  <div class="ver"><span class="dot"></span>VERSÃO <b>1.0.9</b></div>
+  <div class="ver"><span class="dot"></span>VERSÃO <b>1.0.10</b></div>
   <div class="live"><span></span>AO VIVO</div>
   <div class="pb"><div class="pf"></div></div>
   <div class="st"><span>Iniciando o estúdio…</span><span>Preparando câmeras e áudio…</span><span>Carregando seus projetos…</span><span>Tudo pronto!</span></div>
@@ -264,6 +264,7 @@ body{padding:0;overflow:hidden}
   <div class="logo" style="display:flex;align-items:center;gap:9px"><span class="sil" role="img" aria-label="YouMix"></span><img id="logoImg" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAABMSUlEQVR42u2deZxd8/3/n+/P55y7zJJMVrInJJYgYolQBKG2qn3SXxdUtbSqX1WlKCZjqWqL6uZb3/r221AqQ7UUsUssQZAgiS1E9m2STDLL3c7n8/n9ce4dE4Iss9yZOa/HY2RM7tyce87nvb3emxChqOBAJoEaDTIfXA2YTV4gAlrjcjn10O23J3htXt/1i94dVF9bOyhV39jfGLOD9vyBufr6Ch2LD8huqPN0WcmgbEOTyqUzntejrL8zAdYYsK75PZWnUdont7F+tR+PB35ZiTUNjcviFRWByWZX+OVldbkgWK5FViXKyleX9qhY1n/YzsvYab/ar04+Ny2+bzEGnNvkcitBFz7LVLACLnrKxQOJbkHHC3wNKIBJnxR2T+NygX7ovIt7rf3wzZHrl60YlWpsHKGdjDSZ9LBMJj3QBLm+YlwSa+PiLM46rDXgwGIBhcEACgFMXv7kE4/e5f+rkfz3Fo0GLAoFAkppUIIL/yfjtEpppWvj8fhynYwvCqxbkEiWLOy544D3S4fuusC/+8/rJ3mewWz6saaCziuHSCFECqD7WvhqCJr/QimUUtRceGH/ZU88s2fjxrq9lHP7pDZs3C2Xy47CmAptrMIajLFYHI5QYzjAIQ5wgrjCQ3UignOISF6qHTR//xmnwTkHAgLOOYcI4lzht3E4CX0GJ0IoyZJXL1op0JpAxDpP1cU8//1Eedk7FpmdLC1/a9gB+849/Z57VjtrN/EUqsDLezuWSCFECqArCv3kUFZsdXjIQxGyVv39K18ZsuK9D8aZVOrAbFPTvplcZiyZoJe2BmMMNm+1TWi1DaGASyiliHTcs3Qfew44CUXa5b/VCtBIqCC0woiGmF4f0/4cr6T0dc/TL5UNHTTrhy++uESU2MIbVYXekJoMJvIOIgXQaVE4yNUfG2nQmqnf/nbvla+8Nn7jqtUTTDYzIZtJ76VyphwTEDiXF3bJCzsOUJIX9s6m90KFgA2v3WmFw0PQAk5prFb1sVjsLWKxGaXlPWZU7Dry5e89+eQ6rG0+n1WfVJwRIgVQ7Ja+pdCL7/G/E48cXvvBwiNzGzce3dTUcCgZM0CCgMAZAgQLVhDbiYV9q5WCwykFygN8EazWOK1WJJIlz6lk8vGS/n2eumju3I9a8AdSBTryDCIFUHSozJNazYy91txz+um7fPTaa8fZjQ3HN22sP0gFuXIbGAIcAeLyFr6rC/zWKAStQXxAaU2gVH2yJDmTeOKRHXfZ+dFzX3zxvYJn8Kn7HSFSAB1o7YMCifc/X/nKDnVvv3tCem3tyZlMdqLKZktyQUCA4BCTv9kquu+fyytYByic9gCtFMb3m2Keelony/9VvuPQ//x43iurCiRiFXiRVxApgHaN7eeHqTsTmjDn/W7PPSfWr6n9Rqq+4XidC/oFQUA2DN8joW8FZSA47ReUgdZr/GT8kXhpj7sPunvK00cccUTQot7ARVxBpADaBFNBTyqkqbTmzhNPHLz09TlfS9et/3rQlN5PghxZBxZMPsceCX0beQYxBKsV2vNf0yWJe3oNHnjvhXPnLsW55jRrFB5ECqBV7s9UUJNaxPZ/2nu/AzeuWnFOw7p1p6hsrk/WBOTyMb18nBaP0La8gSEMESQmisBTa+OlpQ/ES8vvuGzFkpcKXMEmSjtCpAC2weIX3Hz1+933Oq5+zeofNDY2HKcyGZVx4EIiTyRfyReh3d0CG9YgOB0HjOfZWCL+qF9afltu5dJHq0XsJ59lhEgBbI3g69v23bdy3ZLlF6Q21B1MLiAT3rYgsvZF6RV4cQCtiCeSL8R69fjDTkuW1EwSMZEiiBTAFsf4zjn929F7nl6/YvlFucam8blcjhziVJir19HdKmqvwDicioF4WiOe/3KiPHnL5WvW3CehItg0rIsUAFHFHlANFs/j9v3HT1rz/nsXpTdsPDAXBOTCIh0iN7/zhQcOiOGUpxQ6EX+pR/8dbvnJ4oVT8xyBqio890gBdN+mnBoweB5/2m+/49Z98OHF2fqGI7OZDDmUzVfoRILfVRSBp1F+7Klk//43Xbbko0exlkrQ3blNWbp1nC/CnSefvO/SWa9VNdXWnmjSGdJgFQrBRYLf5RSBIw5KPA+/tOTBHgMGV//k3bdex3VffqBbxbNVVVVq+vTp1IB98vrrd9hzwYdVK+bO/XOmdu0eqcA4h1iFaIlCo65o6UQQsYjJWSsqk9mtaWPdWUeV9uj5zYMPevPMhQvr8x2Wano38gakO9XrF9z9P+6975lrF344OVdXN6LJGgQdCHiRmHQrjyAA5yVFoRKxhaW9e0++dMWyKVjbrbyBLq8AplZW6kk1NRZwfzvttH2WznzpF5na2mPT2Rw2LNWNKva6d/rQaqyOKY0uKZlWttOwK3765puzAansBhWF0h2svnMu9vux+15a++EHPzMNjWVphxFRSpyLBD8C+UEmNg6amN9Q0rv3jVc8uexXsqdku7o3IF01tVcNDhE35dSvjV/20vO3pFavOagplys06ES5/AibrSEAp0uUwisrnVk+aOhFF73z1ss4J1XhCDcbKYBOwvA75+TWPcdcvn7J4qszG+vjOcQoUYrI6kfYgrDAx2odT2SS5WXXXLFm1Q0i4pp5pEgBFHde/54zzth98XPP/6lh6dLDm4IAhWfARVY/wtbAOJxOiuD17PFsjxGjzr9o9stvTwXdlaYZSxdy+S1ac9uBB59ZO3/uTU3r6/pmI6sfoRW8gRhOe4l4bbJPn4svX750Cs59fOYiBVAcLv+cx+aUPv7dk3/ZsGbVBU3pNII2RLF+hFbiBgSrE9rDT5b+IXnyVy675K67GrsCQShdQfjvqKwcvfL5F/6aXrX6gCZrrRItkdWP0NqZAodzJSJKSpKvlA8bcvYl8+fP7+xKQDrxPD6p1tr+deKXKxe/8vIfMhs29M+gAhUV9ERoQ1gI4jhPx/zV5YMGX3DpRx/U4JwqLETobJ9HdcZ4X8BdE4vZ348Ze81HLz4/tWFDXf8s2hS78ItSiGxG58oX6GFpfT0tIijPQ2ndJu/fVaHAyyImk83237h06dTr++94DVpbAVfVCeVJdbaqvmqwb7/9dvnNQ4bfVTv3ravqG5usw7PSCVj+rM2Sc7lQ+LRuFkTnbFiErr1NhFFEQoXhLErr5t9pDbcvcDkagjQpk8E5gyj1xcpLqUgDhPdPW5RN5XI2s6b2qut69LzrL9/5Tnk12KmdjHfSncfyH+ZdMP8Rc9+PL9vpxZ9f9uCGxYuPazI20GgtFHu8H3qGA8aOJRZLUL9hHYEz+CgCAnQsTmANKZvDRxAJq5MtAQaDjsVpCjIEzuChm6335635+2zLr8iJpe+InTj4nO8SLy+nYfVqspmm/DLQz/gdl8U6gyceotU2/Lv5a/4sL6iTNhflHIFkMmM3Llhw5NfGjHv628sXr6sCb3onyRB0iidRddhhXvX06cFfTjxtn5UvTJ/atHb9yAwECin6eF+UImez9Bs5iotnvw4iLJw5k+duvoU3Hn+M3b50MKf/92001K5l3oMP8vzvfw85g8MR69mTb975N3qPGMGSV19j/n/+w5v33QdABocGYghaxcKNwFvi8ilFk81yTk0Ne59+OgC1Cxbwt9MrWfbGm/jKw328mgsRIety7LjbaJy1rHjvHRyQIFwnbk2wRWFPYDJk8nvCwusGT8dxzm3y73XWxqI4zvMTiQVlg4dO+umCt2dXgbfJ8tfIA9jmmN+rXrQo+NtJpx6/dPoz9zesXz8kQHUK4Se/5SZlAw76zncYfcIJIIp+o0bixRM8fe+9TPrlLxk58Qh6DxvGrkcfTb9ddmHOA/8ki+PQ73+fQ3/0I8r692fQ2L0ZO6mSVN16Vi9ezBHnnkdZ375sXLWaVLohFFznvkD4NWmbZchee3Pib34druWxhrJ+/dDaY/ZDDxJv8T6iFDln6LPTTlww/VkOu+jHDN1/HOIctR8soCmXJiZ6sxZdKRV6DjZLyhl67jiAcd/4BnsdcxzJigpS69ZT37gRnEGL16kH9wqoAAlsEPQ1DfWnnrjTqHlXrKt9tzN4AlL0wq91cPvhR5659OWZf041NCZAd6qqPhHIieNHzz7LiEMOxhoDIjTV1vKfyy7nuOuupceAAThrcc6hfZ9//fgnPHzrLVz54kyGHjAOmxdIpTXpujo2Ll/BDnuMBmDthwupOfdc3n7qSZI6Hr7/ZykAT9MYZPje/f9kzKmnYI0JhVeENe++y01j98NlMwihi689jwaT5vQbf81hP70Ya0wzD7HsjTeYfvMtvDrlb2g0ShTOOZTWOGtJuxwOGLTnnhzw7bPZ/5vfoHzHHZuvpWHNGuY//DBP3vBL1rz3LjGJ4Vyn9wSMxmnP89Jlgwefd/mihVOqnC1qT0CKvZPvlrH7/WDDBwv+1FC/0SGeE9d5JvUU3P8ddh/NT2fPRsdjX1B2Fmabg3Sap35xA0dcegnxHj02+1obBKAUSilS69dzy/iDqF3wPr54n3KpC6TjxiDNcZddzgk3/AJrLSpP6jlrERFuP+543npsGknxcS5UJCksP3jwIUaf8JXm9xWRZkLwzX/+kzu/+S0kFyAGUuTQKHY+4jC+dO657HXSSfjJZHjNxoBziP7Ya6hbspTfH3oodYsW4ymvK4QDVnCSjMVElZadP3n9mtuKuYegGC2pVIKu8Tzz31865IrVb8y5ubGpyQq6083nK7j/47/5TXY/4SuhxS0w6c7hnNvEfS6w/tr3GTlxIl48/plKQuWFyAYBsdJS+u+6K7PuugtfaVyeuFM6ZO6tNdTbHBPO+S6n/u5WnDGh8Of/bWcMojUml+Ptxx8nEYujPI9EeRm9R47kgDPPpOfAAc2fSURCj8UYdtxjDyoGDGDWvx8gFo8z5rRTOfW3v+W46moG7Lkn2vdDZSUShgV5TsA5h8lmKendm/S69cyf8Sxx7Xd6BSAgDnE5YxzZzAknDB2Wu7Vh44xK5/T8yAPYIuFXNZ42t+13wOTVc+dW1Tc2GkEr6HyVfSJCxgWc+5//MPorx2/iQn9RBbqzFtnCtF/hfe8562yen/J/lKsYOZslm3/AZRUV7PP/vs5pv/9d83tuLm4PshkaVq5qDg38klJKKipQMf+zL9VaRClev/se+u4yiqH777/pdbVQNJu7blGKtx54gL9OmkQc73NDmM5WOSg4WxrzdbxPv+rLVy2bXGmtrimyTUVSdMKvtfnj2H0nr543t6ohnTYKr9MKf+BylO84kEvnz6OkV0XYWtIGKbACadewZg1/PGIiq99bQN+hgxl28MHs+uUvM2riEfQcNOjj9pZWvoaWnkxzmLAFNQMF5bH41Vf51bhxxAFPxTYbalhrwXU6otA5rE1qXyd6967+ee2qyZWuuJSAFBXh5/nBbfvtP3nlG29UNabTndbyky/qaTJp9jntdM6+r6b5sLfdSQuFsH7lKuqWL2OHXXcjVlryKWHbUmWyyQHZAoVR8Bq26jPm/61cOs0zv/kNM/7wR5pWr8IXH0RhbJYMDgXE8ZpDh86nBJwt8bRO9tuh+vLVyycfZow3vUiIQV00wq9U8OcDD7l89ZtvXFufauq0lr9ZcLQiYwMOO+/7DD1wfBhnt6ECKAhHvLyMngMGoGM+zphQYLZCMAs8RHMV4hZ6C9tU4JN/f+377HzYYez7/77GgmeeZePqVQQ2R1n/HRhz8in0HDCA9Ys+wtoA1fkaPMOCIWusymaOOG7AwOwdGzfMKJYUoSqWVN8tY/b5wZJZL/1iY2Njpxf+kKXPkVAeww4+aItd4tZSAi7vLku+fLgzVN4FmQwVQ4aw96mnsd4GDBt3AD96bgZn3HUn339sGt9/6knivXtjleuMlYQiKNWUzZn6pct+cXWPPj+oVhJUFUHvSoeq03P328+/ecWK4I+HTzxz3by5f2lMNVklnV/4RSkCF9BnxE4cU1WF9v0tdqVbQwlsjeUuKjJKhPWLF7Pxo0Wc/9g0KoYMwQYBzlp6jxiBWMtbTz4RZgs6XyggIBLgnO/sCV8eMGhh1ca62eeC/1oHegLSoZYfgjuOO/m4xTOeur+hsSEueCJ0/j5+5WmaTJZ9Tzudb9dMbfP4n64ye0eE9IYNmGyW0n79mrMbhdRnuq6OX48Zy4Zlyz63ZqBwrwu/V4TZARf3dKZs6PDTLvvwvUc7smxYdWBXX/DX408au+zF6XemGhuTYZ6/qwzxEIxzDNprr02Y8Qhf3PKc6NmT0n79mqsKW4Y2yd69GXfWmWTYvEINw52w+Cprs81dlEVYJ0AuMMnGJYvv/NWwUWOrIajsIG9cdcR6rkk1NebRn1UNX/byi/c3bqjr02JBRxcQfcGYHGUlpexx8kntFv93JU/gkwVSLesW9vvWNymJl2BNLk+vhV2GAE0mQ8Zl6b/LrgzccwzO06RMpih7Bwxicrlcn4YVy+6/Ze/xw2vAdMQ8AWnvST4CsmruqpL/PWbc0/XLl47LOtWl1nIprWkyGfavnMSZU++N3P/WPD/5e3n7sccz//FpJHWCXJAiA8SVz24nHM/4s89mt6OPRmnFyrff5vk//pGX//IXfPmYNyikKzu6EzHsIsTTpaWz9jz+6ImTamqa2nuyUHueTJkESvm+vfOkQ//cuHz5uEwXE/6CK2uB8v79miv6IrSeAgDY5+tfI+UcmSBDsm8/Djr7bC54fgbf/fe/2Ovkk/BLkuh4nEFjx1L5p9uoGDSEID+IRQDjcjSZDDmbRZAOCxMEvDQEtqlx3NvTnvyzaG1r2nlVndeOPf26+vnng1tHj7lm3by530g512laerfFrUrVNzTnuSO00n3Nu/p7n34655eV4ScSDN1/f8p22KFZQTjnwvJj53CETVN+Mhn2RyhFzuToOXAwww49mFVvzWXV/PnkjCMpPuR7HNp7xFjauUA1Nnzjml79P5i0ftXVVbb9Ogi9dlzQGdw2ceLpK1965aqGIGsUWnfhCbL0Hzlyk2q3CK0Xr8ZKS9n7tNM+vt/5FmtRqvk1Lu/qmyBHrrERySuAjLEceN55HH31leRSKT6aOZMZt/6OuQ/+GxzE8HG49uaNdMpa4+rWXXXNgMFvXr1s8X3tNW1YtRfpd8/JX9t99auv39bY1OgET7rqXkJnDD7CsIO/1GYDPaNYwGGNweYrHUXrT/Es0oKTKTQz2SAg6cXY86QTcdbiJRKMmjiRc/79L86dNo0d9xpDILYjCo3EIZIxgcuuWnXbL4eN2n1SO5GCqq1Jv/nV1bJ48eLkgpkzpqQ3buzr0E5wXZIVExU2APUaOIgh++3XPBknQhvU1W1FlWPhFTmXY4c9RjNgj9HN3oKzFhsE7H7MMZxyy83YDhpKks8MOBsEfRtWLp9y04GVyfkgro0NZZuezhpQNUqZuw+e8OvsmjX755BAdZF03+YVgCYHDDvkYBI9e4bxZOQBdOAYVjC5HCaTRYtHTmCnQw5BPK95MlNzt6ExbFy2HIPLD2WlI3LyKosEksnsXzdn2q9rBFPTxvKi2nprzx8OPPCbqdWrfthkXSCI7gaL5tnliIlRAVCRQPs+5EuzPafY+bDDNtUQLSYmffj88+GPlXToyPEULiCb+eG1vft/cxKYthw1rtos7g+39O5SO//dPzRl0laJ0l017qe5JTYgoX0Gj9s/KgAqgnkMzlr8khKOuaYaVVZGaa/ejDzi8Dw38PFkJtGabGMjC558ihjhoNQOLhbUGWtsun7jH36x2267tCUfoNoq7nfOeQufnfE/2br1FQ7PdfVdfSLhHP9ESWnz+KzI/e/4piycY/w53+Gy11/nzPvupbRv302eTWHQyIcznmP1wg/xlI+zrsPLhS3iyOYqUouX/09VVZU3PzSeUvQKoBD33zR6z0tTy5dPyCBGOtEU3+19dM5abC6IpK+ICENnLX1HjWKXiRM3n5YV4Y377gvjf6WLZvtQGjE0NU3gllsvrRExlW0gr636hi7v+v/tlEn7NyxddnWTMVbRPfxg5xwaTTqdYsOKFVENQJF5AoUhpi29skLDUWPtWt5++BHiooqKt1GgUjhrUumrbxwxYv8aMK6VZVa1pus/KXT9E0tefO5P6foNcUED3WdNtyhNxuSoXfB+/oBFJGBRLWb9RO2Zyw8gffvhR1izagXiAGubl6YWweARAcHkcvH65av/9NezqhKTWjk1qFrV9Rcxv91zzMW5NbXjcijTVfP9n303w119K99861NMc4Ti5Qhm338f5b370nPwIHLY5qWpgct1eB2HgMqBUZnMuEX//v3FNbRualBaa2V3Ndgpp0za8/3Hp81MNzYkCV3/bsWCKaVJ2Qy7fflofvDYYzhcl1iE2aVhLUvfeJNegwbixeMseWMOi16YyUevvMLy116ndskiEiqG0jqsPOyYEMEJznraS5UOGHTQz5d+OLcgcxRDL8B8EPE0i2e+cJNtbCxzYX+/dL8KVYsHrH7jTVJ160n26tVmo8AjtJrWZvA+Y5v/d+SEwxg5IawVyNTXM/N//sI/L/4JxkIc8DtmhZlYBDGmrHH1qpsQOWZ+K2XVdGut8Lp17/3OaFj00U/T1pouX/DzedStaJqaGtj9uGPpPXw4NpoH0GnajJsHkuS5AS+RYPhBB9Fv550ZtvdYMvUNrF2+BK8Djne4gBTjWzNqYs9eH/4pnZpTCXr+dgaasr3EH8BDVVV9Xr/1D7Ob6tYPsl241n/L5gF6NARpTv/Vrzn8kp9ig6B5Yk2ETjqdKK/AM/UN3HHSSbz37DMkVKzdtxg5sBon2veX+SP22Gfye6+tzQux6xASsAaUKOXm/e+Un9mNGwdblO3Owt/sVinFolmzomrALlBDIEphjSHIZIiXl3HkZT/LR+SuoxqGrJcLBpsl7/5MELe9hKDaHuJvEpj/O+WUMam1tT9sssYKoqIzI2Sspc/OO0e1AF1ozJsXi+GcY8j+4+jZrx9WhenCbVqIsp1KIIWzNpv74fWDho/Z3jJhtb0TWpa/NOuaoKkpCcp1p5z/Zx2UjbkUE759NsdWXR3OoIs8gK4ztdhaSnr3YrevHM96E5AJ0mRsFpNPF7aTtycOccoEyaba1ddsL8Gst5X4+xPYPx548NF1H3xwTdoETnVX4i+vl5XWNJgMR174Yyb9922hdfiMLbwROvfo8uHjD8QzltJ+/Snt3RubDahv2IBxBq8dut3ztQHWc27Xo3v1fqkq1bRgWwlB2Vb3f7JzUt2n7zPZdXWHZhDblfv8t8TyN5oMx15xBV+5/vqQ+S9s6InQpeGMIVVXx3vPPMMLf/oTC5+Zjhbd5puLLNg4KHz93NiTTzxiXk2N25a6AL2t1r//w9MmNSxZcnHKWKu6ceyvtUeDyfDli3/KV2/8ZbjNpp3jwgjt3/dRGPYiSuGXlLDj6NEkSst4peZeYu2wukxAArAxZPja5SvmV6eb5m6LF7DVgjsa3Ny5Lrb6gwU/y2bDscrdVvg9j3qT5qBvncFJv/l1s/BHhT9dn+ht2StQ2F+4+OWXQ+lrp+cvgLGWzMb6n1WNHh0bvQ0hgNraKT/VYB89cZdT7caGfXKIlW7q+iutaQzS7HboBCbd/uePF4BEwt/tvAHleQTpNHMffCg/UMS2W0YgC1Ybu495f9Gp1WC3dsXYVgnvPHBz586N1a+pvSRnct3W+iulyJgs/UbsxBn/uAc/mdxkfVWE7ldF+Nrf72bZe+8Q0/F27RcQwOAITHDJtngBamti/2qwT3/9W6e5VGrf7mr9RQSDxSsp4ax77qHnwIE4Y6KCn25aKShKkWts4qkbf4XfAcRvwQvwnN1XFq04bWu9ALUVVX/WOafWL1324yDovrG/KEXGBpz+u98xdPwB2CD4VJ95hO5lEHLpNH123gnnHOkg3e6SIYB1jkw29eOqqio1dSuyAWpLrT/gbt1rn2Oz9RvHZbup9df5XP9h5/+Q8ed8JyT9ojr/bl8XUNKnN99/bBrnP/00w8aNJ4dt9+rALFgJgnHm5puPFXBb6gWoLWX+RWs2rFj+IwIjEs5Oobv1+jeZDCPHj+fEPOMfuf0RWm4qGnXEERx5+WUEdMh2IScOMencjxBhS7kAtQUdSKoa7G37jt8/U19/VCYc76u7l6JXBM5Q2qs33/i/v+Enk1GhT4RNPYG8Elj7wQeh/93+XIDOgnOBOaqqvHz/arBb0iPwhS+YBIJSrF225DyVy3kgtvvF/ULWBZz2u9/Rf7ddI+sf4dNnJL+q7J3HHsNXOj9X0GvX1LALy4M9m86dB+Ggnu1SAA6kBsxfTpg0MLV+3SkZZ+lusX+hzPeQc77Hft/6Zhj3R6RfhE+UA4sIs++5h3lPPYWxho2ZRhpNmqzN4lyAaodx43kugCAXnFLVp8/A/BRh2eZS4D3CaT9ufGPjubZu/ck5h+lOLb+iNFmbZcDuozlr6r3oWKzd2z8jdI5MACIke/VirxNOYNfDj2DE/vvTe+hQtO+T3rCRVLYJD9U8iLTtOgUxCaE0F7DieZObWZDhbW0GkldffdX79xFHvZKrrx8bdCP2XyQcbRIo4UdPPcWIQw+JrH+ErYYNAtYvWcrcBx7gP5deijEBHh7K83D59eatHQb4oKxSc9bvkz3gz68RfN7EIPV5Zb+Ae/Zb3z3cpdNjc9CtUn9KKZpMji//7GeR8EfY8hFi+XXjNgia08R9RgznsJ9cxKhjjqXnkGHgh2PjAtf61bSFVmHt3Ngd5vY4XMB93nJR73MKf0AJTbWrvkkQICH5p7rNeG+TYaf9x3HUz6/4uM4/QoQvGiHWYuX4x+XCDucs5zxwPzYwrHp7Pu898SQv3XEHaxd8iKd0a5cPW+WcCkzmm8ATWz0PID/I2k055ZT+7057fF4ule7rwty/dIuUjoD1Nf81fXpY7Wdthy+IiND1cN8Pf8izf/oTZV4CG7TqPkmnQFBSm0j23qO6cdXqvOy6LQoBJuddhuVz3vqqzuX6WsR0lyUfWimabI6JP/lJKPyFFt8IEVohRCjUC9ggYPnsN/DapntQDBjf0jcI6r8KUPUZYYD6zIEjWpOuW3eKCUy3GfSnlCJtsgwZvQdHXXF55PpHaHXv0lqL0pqlr89m8auziIvXJt2Dobl3zubMKfk6BLtFCsCBVIOdcuqpI4NMbmI2HPTZPTb8Svh10k2/IVZWFs6Ej1J+EVrTAwCsMTx06aXkctm2XEeusiAON/EXffuOrAa7uZoAtVn3X4RVr805XmUySddN3H+lNU0my/5f+3/sduyxuIj1j9DKKGSS/n3xJbwz/VmSuk2Xi4gD41ubbGhoOr5laP9FCsA4ayVVX39iYILu0fYrgrGG8h4VHHfddWFuNrL8EVpb+D2PJ667nqduvYVSHceatq+qtzgkMCfinEwG87kKoAqUgPvrMccMTtXXj8+18grxYo79Uy5gwo8vDPu6o9g/QitPDVJa8/Id/8uDV13ZbsIf1gQIQWDG/zzZe7CA+2SDkNqcQqj9YOGxXi5X5lBd3v0XpcjZHDsMGcaECy/cZBdchAitIfyiFCvemsv9//VfJJQH1gKunbYKY3znynCZYzcn82pz7H+2vvHofGziusUqL2c57CcXUdK7V/jAIvc/Qis3Cz1y5ZWkmxrx2mFnwKd5fcDao/Om3H6WApBqsA9864KKdH39wbl8j3FX3w2fNVkGDN+J8d85O7L+EdpmhmQQsHbBB2FtfTvvihTQOSAIzMFVPXpW5JeHyKcUwNT89wteefoggtwAE2qOLm0KlSiyOA4893vEe/SIrH+EVoe1Fi8e55Tf3Yp4Pq79nWoJwGkYkEvZg1rK+iYKYB4IIqTWr58gYe2/oYtr5sBkqajozf5nfCuc8BoJf4Q2SC87axl15ER2P/poUjbX7kNkBYznHNZkJzTL+icVQHU+/Uc2PSEIB39IV5/gksGy23HH0nPw4Mj9j9CmRKBzjl2PPDL0v9t/XJgEgMJNcM5JdYt0oCpU/wFuylcnDUmnUmOCbpD+c9YhwOjjj29u44wQoU0GhgZBvgegw86YCgBj3ZjJvXsPoUV4rwBq8n+ufufNA3QuKLNh62/X9QAEnA1I+gkG7btP2MYZVf1FaKMiMy+RQJRi7kMPhs0/rv15AAPWgzLTmD6gJQ/gNccESpFNZw7CmC7f+y8oArJU9BtIxZAh274nPUKEz9kZKCLULVnCK3f8Lw2r17Do+ReIoXHGdITNs8o5ZZwchHDfvNABDhVANRhnjFzbu98+gXPQxef+iYTTEsuHDSFWWhqd1ghthnhZOdNv/R3r69ZRLjEcHRMGOPJVfcbug3VSLSHJrwrx/+M/mNwvmwvGGlyXJwARwQC9hg5FlGre9R4hQmtmmawxJHtVMO7bZ+F7GtEdZ1cVSIAjJ3bsr3feuV++N1FUIf5/b+Z/RrtMpqI75P8RwQF9Bg/ZZMNrhAhtgd2OOQYJbIe4/puWBYvT1lU0LFs1GmASKFXI/zfWrx+rrREJPYVugV7Dh0WnM0KbNpkBjDjkYPoNHR4OAVUdaluN55zkHGMBRoOo+eBQCjHsY6zpFmSYMxYNlA0csMmSxwgRWt3TtJZ4WRmDxo8jB4h0bLbJAVrYBxHmg1M1YKYGgc5s3LircQ7XHab/SPifWLKkLZc0RIgQFgFZS9+hQ/M7AzvWKTGAzeV2nXr66boGjAJIXXBBRSabHZlP/ku3WPqBY/Y//tE8yjlChDYbFa4UG1auCgWrAw2O5Bd7BriRC154oaK5EMh+sHgUxvQ2dI+UuDWGpPKZddddfDhjBqJUR1ZpRejig0CWzHqVNx/8F4k2GgC6lfMBECe9bX16VLMCWL9k0ShtrHT1BqBP7v0zzjDjd38gqgSK0BaFQIhQv2oVU77+DbL19ShUR1QBfpIDMD5OssbmFYAIqcaGEWJNfo5gd3lC4ZjUWGlJJP8R2mYSkAj/uexyln/wPgkvgXO2WIZfY2wwIlQAnofvGGmM6TZCICIYF1BW3oOjLvtZdFojtM3GYGDIfvu11fKPbea/rbMo50YignLZrMql08MM3SQDACjPo8kGHH3llfTffXesMVErcIRWVgBhhekhF/yQPY89niabLYox84WSYJwb5uzVSj1+553JTCY9yNIBjcodAM/3acilGH3oBA778YXR6q8Ibddxmv/2mKqr8T0fZ02RXJmQM8Gg3xz9YlJlXn21j8kFfRyuSzMASimU1mzIpRg6Zm++efff0bFYaPmjNGCENjpzzjmGHjiekYdOIO2Comg7z3v7fczcD/qo+sUrBmFtid388tAuEYsprcnYLE0mw4Hf+hbnP/EEFYMHRzMAI7TLRGDnHMMPHI8pAidbAIsgjhJr0oO8DSuWDRRjPIe4LlUEJIJWmqxJkzEwYvx4jr3ySvY44YRN5rVHiNDWeydEhNqFHzWP3yqC4MQpnJfLpAd6TfX1O+Kc4hPjgjv3IEYPa3LUmxx9hwzllMt+xpfOPRflec2tv5HwR2ivoSAbl6/g3cceI4YqEh5AnDiUcXZHz5mgH+EQUNdpSy0L5bwi2CCgyaRJlpRw1Pe/z8SLf0qPfNOPjRZ+RmjvWgCtee2uu6hbv5YyncCaoEiqYBzGuX6e8v1BzthOuQRUaY01OTLOYvMuTEL77HfqJL788ysYuPfemwh+JPwR2tX6K0VmwwZeuO2/iSNYVzy1AM6BFj3Iy9Y3VLhOOANEKU3aZEgkSxm+9xh6Dx/OwD33ZJdjjmbo/vs3C77k2f8IETqiD+DFP9/Oyo8+pEzH23IV+LaRgZl0hef5/o7GWZx4Ip2kNVZpTcpk2PmgL3HabbcxYI/RKM/b5OYXXhchQkctBG1YvZpnb7mFhChsEcmWAzE4ErH4jl66br0vITHYaSx/ymQYeegEvvfwf0iUl+NwzX3XolRE8EXocPdfKcVzv/s9tStXUF48sf8mPkC2sdFXXmnp4ACLdIKEuIiQcwG9Bg7mzLvvJlFeHrr5hKy+8rxI+CN0+MIZpTUbV6xk5p9vJymqaGL/lqWABocuLRmssvWNIp2kBSBUAIaTfvNreg4ehA2CyM2PUHTuP8Brd93FutrVeCoGRTh0VhByDY2ictmMpoMnlWyx62+z7DrhcPb5f1/DGbNJ3B8hQnHsnFQ4Y5gztQZP6PD+/89jApygldejrL/tFCFAmKs49L9+1DzWO0KEYpwBsPrdd1n55pv4rlgKfzY3GcjhlZT0Vy4IBIpboESEnM3Sf9gIdjvm6E1GLkeIUGzu/4q35pLOptHKL2apwgSBKBuEJFoxawDRmiyw8xGHEysrizb5RChqrP3gg3D/tpKiHoztjEF1lq04Dhiyzz7RJp8Ixb10EljzwYJOUVbnrOsk9L/NL/LYcYdokUeEYk3+hxkp51iz4AM0hEMnixyqM/XDi0Rxf4TiRtO69ayd/w46P3uvuFuVBaU8HfLrUtQ5QAxQv3JlmFaJtvlEKDonNaxEXfTKy9TVrsFXsaI+py6fslTi+a7ox2K7MFZZ8MwzzW2/ESIUW5gqSvHalLswdAaS2qE9z6lgw8bVCsEVb8UCzhgSopn36KMsefU1lNaYXC46dBGKQ/aDAOX7vDG1htfvq6FE+UXV+bc5kVIIQVNqtfIS8aLfCObyW1WDdJp7vv1tNixbhvb96ORFKIo1c8rzePmO/2XKt85AG9dJRusIOGdUrKzUFT0HkE/9xZXP8nlz+eORR/H+009jgyDiAyJ0WFhaGDTzzG9u4u7vnoPKGfLedCdIqztiZaVOBfVNS71wZ5nrDERLQsdZ9+673Hzkkbz96LSwLNiY6EBGaF/hz6f9plVV889LfkpCxVHSWYQfpxFMY2qpSvTqmess80CV1lhryeA4/LzvM/Lww5pHL0WI0G7Cby1KKf518cU8dM1kSnQcnO0Uwt9SDXjJZM4L0rmVShRS5FevtUfKpNF+jJOuuYGjLrssOowROizmf+K663n85pvp4SXCUJTOtbRII5ggt9Lzy0vrZIUU9Vx1nKPepNnpgAM45eZbGHHwlz5e6hGlBCO0s/C//fAjPFxVRbkXL3a2/3OJdR2P1Xk2yC0TpQgnAxef8Ac2h1OK46+8kqOv+DleIhGN947QYUM+1364kLvP+S7a5Ut9OyEJ7fJ9StaYZZ74eg1KcMZJMY0GF1EENiDRrx9nTJnCbsceswnzGiFCe874c85h0mnu+tYZbFi1ghLdea0/IA5Bo9d4ybKylRtFiooFFBGsWHRJknPuu5+dJhyCCQJ0NNs/Qgda/39deBHvz3yBci+OCTpz5smJQ6z21ErVo2ef5U7pQHBFsx1UlCZtAw4597xQ+HM5tOdF8X6EDhP+V+74K8/+8feU6c4u/DgQsSKBr7zlKjlw2DKnpKmY3H9nDZ4oRp/41WiJZ4SOnfAjwsq587j/wv8irvK7JTu39KPC9r8mldDLVM8xo9Zq7a0NfyhFUqFo8T2fZK9ezdtVI0ToqHD0sepqmhob0OJ1slz/5qHDGWBrdb9+a9XRP/1pKh6LL1PFMhrYhQRgLsjRuGZNMwkTIQLtXHUqSvHRizN544F/5Rt8gq7w0Rw4fE8v++kbp6SU+L7V8dgiFRpfWywzAHPOsmTWq3SGkeURuqDlz//55HXXE5hcVxpGYzUCohaJusYqjCHALdBKF00Tk7MOD3jrnw80r1iOEKE9C35EKd59/AnmTnuEEhXrzCm/T0EBgciCcM6GcyTKyheiNISZgKIgAePKZ9Hrr/HOtMeQqOEnQjvm/AGCdJqHfnYZ0vWcT7Ei+EoWFpQBPfv1fz/QygFFY2q155OxhmdvvbUwECA6nRHavNHH5QvNHr7i5yya8zpxHcNa25VCGx2AE+2/36wA4v2Gvo+SderjTEGHd/3VZ5vYYfhwjr7iiuhgRmifaj9rUZ7Hs7+5iadvuZkSFe9Srn84CQicsC5O4mMFkHxgSp3v+wtUgSLs4Pr/JpNhv8pKLpw+nZ0PmwBELb8R2n6ll2jNw1ddle/vjxXrWq/tov9VmAZcMPvYg+sAVCXoSZ5nYqVl73rSsZkAUULG5jjphl/y7alTqRg6NNTAkfsfgbYi/MJ0X7ahgTvPOJNHr7uOpI531cyT1YB4+t2a+2pMJWg1GgRrEKVnK1EdZv6V9miyOQ4+9zyOvOxn2MA0l2FGiNB2Zb6KDUuWctvRx/DyXXdS7sVxxnTZ2hMBjGU2DkaDeHvk1+4mE4k5jUo7Z3O6I8qCrcmRjCeZcOGP8uW/Ern9Edo05helWLtwIbcffzwr3nmHci+BCYKu/LF1ILi4s3MA5oNTlXmXf+hBR8x3Ma9Od0BTkIhgMJT37kXF4CFR+W+Etk/1OUdj7Vr+8tWTWPHOO5R6ya4u/E6BGFF1ZX0HzQeYClbl9wLLqXfetiamvDleuCq8nf0fh0LTVLeB+lUrm/uvI0Roq3SfKMVDl17K4nlvUeonMUHX3jNhwXmA79ycS1Z9uCafWHcKoAq0KOVUaelsHVpe287PA619GlKNvFFTExb+RAogQhvW+C966WVemTKFMh3rFktmJE8AWqVmA64qX/OjAEIewKE9PdMpjcsrhnav/hPNM7fcyvpFi1BaE60Bj9BWNf7P/uYmAhMgdI9Q04EKpUnNbJb5ggIo8AB9h+/yivF0gw5/7to7LvOUx8ba1dz3g/M/XgMeeQIRWtn6L33tdd568EESyutqhT6fKV4aVE6kIea7VwAm5WVeFVrwATn3+SeW+H7sTd0cNrR/E0apl+CNRx/h8euua35oESK0pvV/+sZfkcllUNJtUszWAzTyZnUqvSS/B+xjD2ATHsCPzfBFOqwiMDABsXiCufc/QGbDhrAOIPICIrSS9V/4wgvMeeCfnWGBZytvAgKLm4HgJrfo+WlWAAUeINGjbIbRGhf+TvsOAsWQ7FXBsVdcwbmPTyPRs2co/FFKMEIrWH/nHI9XVWOCLtXfz5bl/wWtZEbL+H8TBVCICXYYu9dMtFrhtXAT2g1K2GHX3Rg8Zm+SFRWh4EfCH6GV+vvfe+IJ3n7qSZLdyPoTpv/EwArfJGe2lPVNFEA+NaDOfuihulhJ6Qt+KP2m/UhAi+fHGTh+HDuM2TNa/x2hNd1LAGb9398wOMLZF3QX9994gCfqhWo21FV9guD/pB+ksBavpORxCW9SO5pfwWZzvPg/d1Dzgx9Qv2JF2J8dxf8RtrPIRClFav16PnjmWeJ0u+EyImEa4PHNybz6dMEQVAzoPy3wdIMKeQDXfipAoHEj7zz+OE11dVEaMEKrkH8AH854jnUrl+MpvzsZFadAZ0QaVE6msZns3iYKoDrcdibnz5q1NF6SfNlv53SgKE0K+NJ3z2WH3XePdgJEaDW88/jj+cS36k7uv/UBT/TL17vUUgdS/XkKAGAyaFHiYsmyB9t1UKgIgc3Rq29/jr76qujERmgd919rcqkU7z/xBH5h2Uc3ggJQ9kFENkn/fZ4CMDjot8uIRwLfT0lYQtzmekArRdoZvvzzK6gYMriZuY0QYXvd/yWvzGL1ggX44nUnBeAU6JxIyi9JPNIs21+kACSfDfjec88t8Dz9dCyci9qmd00pRdpkGL73Pnzp+9+PXP8IrddlBrw9bRpZZxHtdSv954eG++nqjRsXVIUbwd0XKoCW2YB4jx4PKK3FtbED4AhV0zFVV+ElwnFM0TyACK0xXNYGAe88Oi3v/rvuFP8jiIioBz5P1jf7w4Kr0Gv4kIeM1rUqjB1cWw0Bzdgsow76EnuceGK0CCRC6whAfpbk0tdfZ8Vbb+Xd/+5T/KNB56A2m/QeAqj+jJoe9Vn7OaeCPv+ll1b7yZKHY+GQkDa5e5KPLw750Y/CFuAo7RehlSwgwLwHHyJtA1Q3cv8dGB9Q4h6+qbFx9dTPMeDqi2KoZI8ef7e6bWYEiFJkbZYddxrJHl/9arPbFiHC9rv/CpPNMe/fD3ZH9l9ZwCj99y3KEmwOk0KLL72uvOxZ8f05PijXymSgKEUWGHPaqcTKSrtTfXYE2rb2HwcLX3iBZfPmEhO/2yiAfO5fGXFz6sbu+awDmfQ53vvnWvWpoM4777xcvLTsrljIyrvWjtN8Uex27LFRxV+EVq8rmX3vveRct+OUnBeu2L7r9tdey9V8gYx/7l8WJgX12nWne4z21rZmabAoIXA5eu04gMH77gsiqCj1F6EVJksppWhYvYa5/3ygW9X+5zf/6ADWJqy+p6UMb5MCEHCVoH80c+byRI8eD8TCQSGt4ksJigDoO3r3sO+faAFohNZZ9oEIc+69l3VrVuHrWHcilm0cQKsHqkktrwQtX2Cwv9Dkjs4PCintW/Fn63kBrUUGKsECFYMHhSNLo/g/QiuN+842pXjxtv/Go3tNlxZQOQhE9J+bZXdbSUBaNAhVgfrJ+++/6iUST8ZBWjMlGE+WRAc3QuuN/RJh9t33sOTtecR1tyL/TAzEiTz5iyD1ahWo6i3w1rfIms8HwVpKe/f+PVq71pwTEHSDmewR2s/651Ippt9yM55Id+OVxYETJb9vltktbRb6ItTkU4JNH30wTZeUzPJx258StA4B6lasaE4JRoiwvdb/9bvvYcn8ecRV90r9xUA5pWbFTXaaA6nZQi99i6WuElS1iC3t3fu3nt7+NmGHxQdWv/kWmfr6sPY/SgVG2F7rf3P3s/4uL8hKq99Wg520FXK9xS+sAVMFasS3z7jfxeKvx7bTC3DW4SmftUuX8tGLL+Kci3YARNi+2P+ef3RL6x8HFeBe93Lp+6tA1WwFR7dVfvd8kEnV1dlkj56/9lphWIiIwmCZ9X9TEOkuS5oitI31T/PsTd3X+otSv66G7Pyt5Oe2SgEUvIBRvz/nnyQTs7fbCzCGpHjM+ef9LH31VUTryAuIsE3Wf84//sGS+XO7lfW3+dg/EGbHdhv1z621/lutAJq9gEnV2Z6DhtzoeR7bMyvAAUppgmyGf1/803wNt4u4gAhbZ/3T3dP6Q9jmp+PxG6vnz99q679NCqDgBVz87tz7JJ54Lh52HtntadxI6Dhvz5jOE9deHw5xiIqCImyN9b/3XhbPe6vbWf8EqEDkub2/evx922L9t0kBFLwAETFlQwZfpzzfbm97gLWWUh3j0WuqeaPmPpTnYXNBdMIjfK77KEoRpNM8+5ubup31F8CJWB1LXjeppsbM38banG1SAAUv4NL33348Vl7+UCJsFTbbNbvNOnwUf//O2Sx49lmU72GCSAlE+CyjYULm/957WTz3re7G/JsEKCfqoeuzGx/fVuu/zQqgGcbSZ49dr5Z4IgVuu3YJOudQojANjfzltNP4cMZzaM/DfkIJWGM2fdAFziDiDbrXvDulCDIZZvz2VjyRDtpl3TEfX0CsSCqW9K7e3s+9zQqgGuxU0D984YU3Y+Vlf0yKKIez29vJ5asYuXXr+fOJJ/LOo9PCcMAYbC7AWYvS+uOqwcLm4MKXczhrsUGADcLXR4qhi5J/IuSaUtQvW47uRivkHNgkKIf6Y3Vj45tTQVdvBwe3XR5AJVjnnOx86kk3UlqyVLdCibC1Bl/5mA0b+MuppzLrb39DaY3yPUQpXr3zTlbOm9fcPmyDvHLID4EUpVCeh/LC1yMSKpBChiFCl4h/AWKlpST79Qt9327QSu7AalA5pZbGSnvf6EAqt1PetvuuVYKuAXPj8J3PaFiyZErKGCOIphWKhKwz5DCMPfk0dj5sAivmvsWMO/5CWbKUIQcdCCJkN2zAGoPyPGLl5ZT360fvIUPpN3o3Bo4Zw467745fUrLpqui8oojQuQd/iAi3f+UE5j36CEkV6/LZo3zsr50fO/P6XNOdBdnrUAVQUAL3KWWuKu/1mNlQd3QGMbKZNURbrwTCy0u7HCbvrpSoGMYGZPOKT7WICwtfNv/BEl6MXsOHsdOEQ9n9uOPY5aijSFZUfDw4ImpC6rSwQYDyPKZdXcVD115DuZf4FF/U1YQ/Dtoq9fgNNntMawg/tIKQ5hWAPOuc+9q+B8ypr111pg0CP++TtYqCiWmfmPbxRedzv4qY8vHFQ4tGi8YTjS8aX3nh60WDsTSsq+Wj2bOZU1PD7Hv+wfoliynv358eAwciIs08QbSIpDOO/RMqhgxlzpQ7CdKprvwMnQKnRJpiJWWTpufSqytBprcC9dkqCmB6fo/At5cuXnXcgMFKGhuOyjprBVGt5e45azchelyB+GnxVfhZ82sFdF4h+Cia6tbx/ksv8dpf/8aKt96k58AB9Bo2DMnzBFIgEyN0CuF3xlDatw/1q1bx3ksvEtcxnLNdsuinRETbuH/Ndan6+6eCvqDVRvO1Yl3GJFC/WrjQ/9u+42ak168bF6CsbG+qsZUPjeTXRaUJ8EWx96RJHHXF5QwcM6aZI4h2E3Se+X8iwpr33uM3++yHS6WRcIlNl+v1R+tZ/iEHTpg/fXpuKtjWSnyqVmRm3VRwI0aMSO+4+y7nx5IlmbyScsVEHNkgAIESncBDM+vef3Drlw7mocsvp2ndunA70Se8jQhF6gUohXOOfrvuyuivHE8K09VGgDtwiFIZv7Ts/Orp09OjwzoA15q9BK2G6nwocNaypcuO7j/ASkPDUVlcq4UCrasMQg8q7sVwmQzvPP8cc//9b3oOHMiOo0d/HBZEJGGn8AKU9pg9dWq4A7CLKO8w5y/a+H7VdU0b760E/SdaeTlPWyjmSlDnOycz+u7wVGbt2gnZVsoKtOUSCa00GZMmAMZ9/Rt89Ze/pGLokE3qCyIU6QpwEZrWruPG3UfTsGYVWvxOX/NRYP2d9mf4hxxw5Pzp011NKPyt+sHa4lS70eCOEAl6j93re7qkpE6w4oq5WNM5jAnwVYwSFeeVe+7mt4cewux770XylYdRh2Jxo6RPb/rutisBoDo5kRsu+HDitKrze5V+r3r69CA/4tu1RTtxq6OQFfjOwoW1J+40YqndUH9azlojrZgabCtF4JwjoWOk6tby+n33se6jjxg0Zgylffo0u5ZRyrC4vDfnwjBg7oMPsfKdd/BVpw4DHGDiojSx5Hev3bj+2dZk/dtFAQDU5JXA99ate2Niz4p+OpM5MAemmLICn8cPaPHwleajOa/z+j334MfjDDvggCgUKFYeQCnee/wxFs+ZQ6wT7wNwYJLgBVr98YZc041TQU9qxT0c7REC0LJXoNI5vfuVl1+iy8pfjeE820aarC2UgLWWEp0gs6aWmgsv5NZDJ7Duo0XNGYUIRcQDAGW9+3TqFGB+xJcXaPVqvwH9L6kEXdnG8qLauGnDjQY36eKLU/1G73Wml4jXqpAPsJ1n1XSAVj4lymfxiy+Q2lC3yaGLUDwo22GHzt7oI6JUre5ZdubFS5emWjvl1+4KAFq0Db884+3ynXb+QSIWLywAcJ3JwhhrKOvRi7K+/aJFpkWKkt69Q4Kp8ylnJ+B8EbElyR9ct27d29vb5ls0CgBgEpgqDvMueWfefWUDBl5bopW2bRjXtJmDphXai6oEKUIiECDRqwLVCcMzizNJQatE4tobGjfeVwXepHaSj3ZjtKqZbqZaqy9b+tHVib797k4KnoWg83ajRyimEu9CKlCLAus6k1kJkojnfP/ua9MNV091Tle3o3FsT0rbVYJ1xqiDrrrivFivXrMSOM91GiUguMBEcwqLGKW9++B5Pg7bKUI0B0ECPOt7s9TIEedVOacq26DYp1gUAAKuqqqKIy64oGHIoRMn+aVlH3pYzxV5OBCuQxZMLkeQTkckYLGGAD164vsxbCfgmB0YH+eJlg/93j0nVc+f31CQkfa8jnZPaldXV9vKykp99r/v/ajvyF1OiydK1iqcLu7MgEMQAhOQaaiPBK5IkezZk1h5GQ5X1IFanvHXWum1Ol5yWvWqVR9VthPp1+EKAKCmpsZUgXfBG7PmVOy5xxnxmJ8SLEVbLuxAUARBjsZ16yJJK9YZgSVJEr16hVJUpCGAy4/P9oSUlJaeUd20YU4VeDUd5AV3WFlbNQTn7reff9GrLz9aMWqX75ckk6qY04OiFYGzNKxctclIsQjFEwKI55HsW7zFQKGBcy6hlJKyHt+/tn79o+eCX92BPFiH1rXe/tpruSrwLn577hSvV+/z41oVRou7YjxkFqhbtCgSuCKt3BSlKOnbN5wJWXwegBOwMUQFSs6/rmHdlCrwbodcR15Uhxe2V0NQZa131Yqlt/UdNeqKsnhcW2xRKgEBludHkkc9AcXWDxAel9IePcKDU1wKwDmcLdFKJyp6XHFDkLntMIdXXQQZsKI4xdUQHOacd9H7795QOnhQdanv62LzBJy1+MDil18mSKVCBRBlAooO8dKSYvT8bVKUJhGvvnrD+hsOA296kaS/i8aMTQdTaYy+ZOGCyaU7Dqwu8T3tisgTcNbiiUftgg9Y9sabEQ9QpA1Bor1ich2dw9mEKE0sVl3dWD+50jk9vYjS3sXkx7oasJXW6Z8tWzS559Ch1WXxuKaIPAGlPbLieP/JJ6OOwCIlAotlcEue8LMlWmuVKKm+Nts0OT/Lv6g822ILZPNKwOqLP/pwco/hw38e00pbrCuGOgElisBa3n9uRsQDFClUEYyfzJ9V5yPaL+/x8+r0xsmVzhWd8BejAigoAVNpjP7Ju2//ItFvx/NLE0lFh7YRC6IVDbkmhu01hiMvuTSStCINAWLJkg4XfsFJQislnn/+VXW1v8gLvylGYrtoTVgNmCrwrlq97LaeOw8/Kx6LZRRW0c7xU7hLQNFkshxx8U+4eOaL7HLUkZEHUKSwznRYCtCB0aB8pTKUl5x1vUnf1pFFPp1aAcDHKcKL582b0m/0HqeVJJJrNFa3WwORCChFk8nw1euu45Tf3IRfWhoNCC1iDiAIchjX/qXADgIfdEyrNX7PnqddV1c3pcq5okj10REzAWm97ICt4jDv8pUz3z1l9N5PBvUbjySX62uQoK3nCyqtaTQZTqy+hqOvujIUfBFUZPmLUwE4x5D99mfxjOdZs2QRvvbbhai1+a4+rdUCvyx50uS69c9VQdELf6dQAKESWGSrwLts1fLlZ0w49OGm9esO0pnMkBwEbbV0RGtNvclwzCWXcvx114Yrw5SKJgIX865Aa4mXl9N3552Zdeed6HborXMQlIBHzHultPcOJ1+5bvXbnUX4iz4E+GQ4MBX0OU899eHe3/vuUYk+ff9eopVnwxqwViUHtedRbzIcfOZZnPirG5uFPxoDVuSHOb/WbacJExiy91gyLmgznsaBDZd24qlY7O+ZEcOOunz14g/zo7w6zdCITjXfqgZcFagfvPhi5ulM5p/H7zhIu0zqcGsCceH2IdUah6jJZNjtsCM46957EKXCr0j4OwesRXka8TRvPPggsTbYERCSfU7HlBKdKL22Otv4oxdra7NVoC7oRANvO+18q3AZFIJS9qZRu1XWfbTwDyaT7Z9BAgXeNgu/UmRslj4jR3HhjOmUDxjQPHM+QudJBzrnMLkcfzh0Ah/NeoWEimFbqWrTQRAHT5Ss9kvKL6hqXF9T5Zya3A4TfLt1CPDJyUKAnWqtvvjd+TU9dt71iFhZ2SslQiEkcNsSQxosfmkZZ919dyj80XLQTksGevE4J9z4S0RpXCvIpQtLUm0JeKL1K7qi/IiqhnU1+Rl+tjMKf6dVALSYNjwV9CXz58zf6eTvTvTLev6hRGuV30VotlYBZGzAqTffxJBx+2ODoKutmu4+OkBrnDGMPOII9q2cRJPNobbjWTowCiQpKOt7f0j13XVi9bp18yvbeGtPFAJsIapAVYNFhBsGDjsztW71TUEq0zf7MS8gXxT3p0yGsSedwtn/+ic2CFCeF0lSF1gbXrvgA27ab3+ChkYE2doOTufAxkGL1rU6Hru4uql+yiZnrpOjS5i46fkl0XuA/n593ZyT99r3PyaT2kNn0zvlnBO+gCAUUeSc4SvXXsuOo3fHORe5/l0gLWitpbRvX4JUivnTnyGxFXUBDozgVEJEqYT/bKxPxemT1697airoqcAR4LrSOLUug3zHlXHOyS92GHh5asOGq00mE899ljcgYVefeJofvzqLgXuPiYi/LsMHhjKa2biRm/bZj7UfLcQX74vauF24o89ppb2M8v1rrknV3yAirnC2utI96nKnPN9DoESEn69Z+Ys+u448LN6jfGaJEu1wn+IGBMFiSPboQc+BA6O1X11tYYi1JHr25JjJVeScDcOAz7H6gJQKWvuxmbGeFYddm274hYhQBaqrCX+XVAAQ7iME3FTn9EVvvvny6RuePzzet89V8ZjfEMdphzMfZwoEByR69SJeXh7t/umihOC+3/g6u3zpYFI2g1L6Uwy/AxMH7StpkHjJVWNOvvTwqnWrXp4ahsmuK8T73UYB0CJLUAl6T9kz9/PVK6/rtfMuE3RZ2bSkUloXvAEJaSGvtBSlI7e/q0J5Hsddd10+LWhbknzGA0kIWnxvWqJ3zwnV6Y3XTaqpznUFlr9bK4BCSAC4qaB/+vabs69pqj+upH//sxKJxMISQeOcOAj8ZAKiuL+LpwUPZ5+TT6HJ5hCtA3CSBO1ptVAnY2ddl8scd3Vt7eyC1a/p4sLfLRTAphuKUc5auXzlsim9vjT+IF1e9ms/5qdj4KG1U4iJOICuCZcvEPpy1VUm5secbwPPUzqN7/862WfQQdVNTVMcTqpATeoGgt+tMbVF+vPm/Q7c91Kl/v0/Xz7aOeeccc6Ef0ToYjBBLmecc+4/F13sfgz/vnHnnffd3JmI0B0sAkhl4aGL4uFLLz3OOfdkywMTKYKuIfifeI5PpteuPS7sJhEqQbtuzPt2e1+3Kh8GFVhe59wk4CLgQJrnPXSvcKmL4JPP7SXgFhGZurnnHqG7hwWVldo5J3kloJ1zX3POvdTCcljnXBAZ1KJHkH9WBbyUf5Y6/2zFTZ0aufuRB/CZ1WNaJCQD84emErgAOLjFywLC8CG6f0UT0WHYtBX8BeAPQE3L51n4PkKkALZGESjgOOAH+T8LbqXJ38MoPOg4N9+16GmxwKPAbcCjImIjwY8UwPYoASEsKzYtfnYgcA5wCtDnExYo8graz9q3vNdrgQeAO0TkpZZKHLAiEq1wihTA9nsELQ+Tc24w8DXg68B+H0+ksiY/NVgVOIUvrFf/gmaW7aqF38732dz1tfaIrS+6zvw9t5/sYLXWvqaUuge4V0SWfpbSjhApgNZUBCo8k83hgQdMtNZ+Qyl1PNCv8FpjjMkfbiVfMFSwLQStNRTA5q6vPRSAC//HOufQepNpHmuAR4C7gadFJGihoF3B7Y8QKYD2CA904QDmf7aDMeYEETkZmKiUKmnpGVBYX/cZyuCTP+5uCsBa22zp1aYdO03A08C/gP+IyKoW1+IBJnLzIwXQ0eEBn+AKdjHGHKe1Pt5ae5BSqryFMijEsQVvQopdAbTF++WtvFNK2U/yJ9baeqXUTGPMI1rrR0Xkvc+73xEiBVA0XsEnLVIqlRqeSCSOBI4GDgUGsMkka2vzlk8ppaTwXLqaAigIfIvP+snsyQrgOeDxdDr9VDKZ/OiL7m2ESAEUM1egPnlgnXO9gfHW2gnABGCvlt5BC5hwtJ3dxEvYEvJwa7iErfU6vujfLfx+S+tujBGllN7M79Zba99SSs0AZgAvi8i6zQi9jWL7SAF0Bc9gk4OcVxJDgHHAgdbafZVSY4FemxMs51xhxbS09BS+6Fm2kQJo+cKCZXfWWhER/RmKYj0wB3idsDR3FrBkM/dERZY+UgBdurYgb9WDzfx9f2BPYC9gH2vtbs65USJSoT5/K6lr8bXJ87XWSgsB/iJPwhWWaCilCt+7FstTCopHPns5j7XOuToReV8p9Q4wG3gLmCsiqzfzmb1CaBAJfaQAuqtC2Cyp5ZzT9fX1vcrLy0caY0YBI7TWI4FhwECgL5AE4tsSDmzHyrMMkAJqgeXAImABsBB4v76+fkF5efn6z/pMBV0RCXykACJ8hoeQz2ubz+EYEnkFMCj/1R/YIa8YKgjJRg8YlOcSPKB/S6HfjAJYba0N8sz8svz3K4A6a+1ypdQqYDWwLP9VC6Q/K0bPC7tEFr448f8BV0Ye0gW6YX8AAAAASUVORK5CYII=" style="width:34px;height:34px;border-radius:50%"><span>You<b>Mix</b></span><small>Studio · SarTech Solutions</small></div>
   <span class="pill" id="projName" role="button" tabindex="0" title="Projeto aberto. Clique para abrir a aba Projetos." style="cursor:pointer">Sem título</span>
   <div id="status"><span id="timer">00:00:00</span><span class="pill" id="pRec">GRAVAÇÃO OFF</span><span class="pill" id="pLive">OFFLINE</span></div>
+  <button id="bCfg" title="Configurações do estúdio: Exibir, Saídas, Opções, Gravação, Áudio, Atalhos e mais" style="padding:4px 12px">⚙ Configurações</button>
 </header>
 
 <div id="app">
@@ -297,7 +298,7 @@ body{padding:0;overflow:hidden}
     <span class="bg"><button class="gear" data-p="rec" title="Configurar gravação">⚙</button><button id="bRec">Registro</button></span>
     <span class="bg"><button class="gear" data-p="tela2" title="Configurar segunda tela">⚙</button><button id="bExt">Externo</button></span>
     <span class="bg"><button class="gear" data-p="live" title="Configurar transmissão ao vivo">⚙</button><button id="bLive">Córrego</button></span>
-    <span class="bg"><button class="gear" data-p="tela2" title="Câmeras em janela grande">⚙</button><button id="bMulti">MultiCorder</button></span>
+    <span class="bg"><button class="gear" data-p="multi" title="Configurar o MultiCorder (câmeras em janela grande)">⚙</button><button id="bMulti">MultiCorder</button></span>
     <span class="bg"><button class="gear" data-p="cenas" title="Cenas salvas">⚙</button><button data-p="cenas">PlayList</button></span>
     <span style="margin-left:auto"></span>
     <button data-p="prod" title="Replay, gravação separada, planilha e recado">Produção</button>
@@ -312,6 +313,12 @@ body{padding:0;overflow:hidden}
   </div>
   <div id="stat"><span id="fpsT">FPS: --</span><span id="stRt" title="Tempo que o estúdio leva para montar cada quadro. Abaixo de 16 ms (60 fps) ou 33 ms (30 fps) é bom.">Render Time: -- ms</span><span id="stGpu" title="Estimativa da memória de vídeo usada pelas imagens do estúdio. O navegador não informa o valor real da placa de vídeo.">GPU Mem: -- MB</span><span id="stCpu" title="Estimativa: quanto do tempo o estúdio gasta montando a imagem. Não é o total do processador do computador.">CPU: --%</span><span id="stMem" title="Memória usada pela página do estúdio (só aparece no Chrome).">Mem: -- MB</span><span id="stOut" style="display:flex;align-items:center;gap:4px" title="Resolução da imagem que vai para a gravação e para a transmissão">Saída:<select id="outRes" style="font-size:11px;padding:0 2px;height:18px"><option value="640x360">640×360</option><option value="854x480">854×480</option><option value="960x540">960×540</option><option value="1024x576">1024×576</option><option value="1280x720" selected>1280×720 (HD)</option><option value="1600x900">1600×900</option><option value="1920x1080">1920×1080 (Full HD)</option><option value="2560x1440">2560×1440 (2K)</option><option value="3840x2160">3840×2160 (4K)</option></select></span><span id="dkVer" style="display:none;cursor:pointer" title="Clique para procurar atualização"></span><span id="nSrc">0 fontes</span><span style="margin-left:auto"><b style="color:#f08a1c">Laranja</b> = Preview · <b style="color:#27b97c">Verde</b> = ao vivo · Atalhos: 1-9 escolhe fonte, Espaço corta, Q W E R transições, T título</span></div>
 </div>
+<div id="stg" role="dialog" aria-label="Configurações do estúdio"><div id="stgBox">
+  <div class="mh" id="stgHead" style="background:#1d2427"><b>Configurações</b><span style="margin-left:10px;font-weight:400;color:var(--mut);font-size:11px">As mudanças valem na hora. Cancelar desfaz tudo que você mudou nesta janela.</span><button id="stgX" style="margin-left:auto;padding:2px 10px" title="Fechar (as mudanças ficam)">✕</button></div>
+  <div id="stgMain"><div id="stgMenu"></div><div id="stgBody"></div></div>
+  <div id="stgFoot"><button id="stgImp" title="Carregar as configurações de um arquivo .json">Importar</button><button id="stgExp" title="Guardar as configurações em um arquivo .json">Exportar</button><button id="stgDef" title="Voltar tudo ao padrão do YouMix">Omissão</button><input type="file" id="stgFile" accept=".json,application/json" style="display:none"><span style="margin-left:auto"></span><button id="stgCan">Cancelar</button><button class="pri" id="stgOk">OK</button></div>
+</div></div>
+<div id="drBk"></div>
 <div id="amxEq" role="dialog" aria-label="Equalizador do canal"><div class="box"></div></div>
 <aside id="drawer">
   <div class="mh" style="background:#1d2427"><b id="drTitle"></b><button id="drClose" style="margin-left:auto;padding:2px 10px">Fechar ✕</button></div>
@@ -422,7 +429,7 @@ body{padding:0;overflow:hidden}
         </div>
       </div>
     </div>
-    <div class="pnl" data-pn="audio" data-t="Áudio · Fones, limitador e PFL">
+    <div class="pnl" data-pn="audio" data-w="560" data-t="Áudio · Fones, limitador e PFL">
       <div class="card">
         <h3>Saída de fones (monitor)</h3>
         <label style="display:flex;gap:6px;align-items:center;margin-top:0"><input type="checkbox" id="auMon" style="width:auto"> Ouvir o som da mesa no fone</label>
@@ -534,23 +541,29 @@ body{padding:0;overflow:hidden}
       </div>
       <p style="color:var(--mut);font-size:11px;margin:8px 0 0">No cronômetro/contagem, use <b>Iniciar / continuar</b> (vira “Pausar” quando está rodando). O relógio do placar segue o mesmo tipo escolhido no quadro do relógio.</p>
     </div></div>
-    <div class="pnl" data-pn="trans" data-t="Botões de transição">    <div class="card">
+    <div class="pnl" data-pn="trans" data-w="600" data-t="Botões de transição">    <div class="card">
       <h3>Botões de transição (edite o tipo e a duração de cada um)</h3>
       <div id="trRows" style="display:grid;gap:8px"></div>
       <p style="color:var(--mut);font-size:11px;margin:8px 0 0">Suas escolhas ficam guardadas neste navegador. A <b>Barra T</b> fica na coluna do meio, entre Preview e Programa. Teclas: <b>Q W E R</b> acionam os botões 1 a 4 (F e Enter acionam o 1).</p>
     </div></div>
-    <div class="pnl" data-pn="tela2" data-t="Externo · Segunda tela e janelas">    <div class="card" style="border-color:#3a4a50">
-      <h3>Segunda tela e janelas extras</h3>
+    <div class="pnl" data-pn="tela2" data-w="520" data-t="Externo · Segunda tela">    <div class="card" style="border-color:#3a4a50">
+      <h3>Tela de retorno (segundo monitor)</h3>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:end">
-        <div><label style="margin-top:0">Tela de retorno (para quem está sendo filmado) mostra</label>
+        <div><label style="margin-top:0">Mostra</label>
           <select id="rtSrc"><option value="prog">Programa (o que está ao vivo)</option><option value="pv">Preview</option></select></div>
         <button id="rtOpen" class="pri">Abrir tela de retorno</button>
-        <label>Modelo da janela de câmeras</label><select id="mvLay"><option value="grid">Grade igual</option><option value="big">Uma grande (a do ar) + pequenas ao lado</option></select>
+      </div>
+      <p style="color:var(--mut);font-size:11px;margin:8px 0 0">Abre uma janela separada. Arraste para o outro monitor e dê <b>dois cliques</b> dentro dela para ficar em tela cheia (dois cliques de novo para sair). Você pode trocar entre Programa e Preview a qualquer momento, com a janela aberta.</p>
+    </div></div>
+    <div class="pnl" data-pn="multi" data-w="520" data-t="MultiCorder · Câmeras em janela grande">    <div class="card" style="border-color:#3a4a50">
+      <h3>Câmeras em janela grande</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:end">
+        <div><label style="margin-top:0">Modelo da janela de câmeras</label><select id="mvLay"><option value="grid">Grade igual</option><option value="big">Uma grande (a do ar) + pequenas ao lado</option></select></div>
         <button id="mvOpen" class="pri">Abrir câmeras em janela grande</button>
       </div>
-      <p style="color:var(--mut);font-size:11px;margin:8px 0 0">Cada botão abre uma janela separada. Arraste a janela para o outro monitor e dê <b>dois cliques</b> dentro dela para ficar em tela cheia (dois cliques de novo para sair). Você pode trocar entre Programa e Preview a qualquer momento, com a janela aberta.</p>
+      <p style="color:var(--mut);font-size:11px;margin:8px 0 0">Abre uma janela separada com todas as câmeras. Arraste para o outro monitor e dê <b>dois cliques</b> dentro dela para ficar em tela cheia.</p>
     </div></div>
-    <div class="pnl" data-pn="cenas" data-t="PlayList · Cenas salvas">    <div class="card">
+    <div class="pnl" data-pn="cenas" data-w="560" data-t="PlayList · Cenas salvas">    <div class="card">
       <h3>Cenas salvas</h3>
       <div id="slots" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"></div>
       <p style="color:var(--mut);font-size:11px;margin:8px 0 0">Clique numa cena vazia para guardar o que está no Preview. Clique numa cena guardada para trazê-la ao Preview. Botão direito apaga.</p>
@@ -558,7 +571,7 @@ body{padding:0;overflow:hidden}
   </section>
 
 </div>
-    <div class="pnl" data-pn="rec" data-t="Registro · Gravar">    <div class="card">
+    <div class="pnl" data-pn="rec" data-w="440" data-t="Registro · Gravar">    <div class="card">
       <h3>Gravar</h3>
       <button id="recBtn" style="width:100%">Iniciar gravação</button>
       <div id="recOut" style="margin-top:6px"></div>
@@ -619,6 +632,11 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
 <script>
 (()=>{
 const W=1280,H=720,$=s=>document.querySelector(s);
+const ymStDef={theme:'charcoal',pvC:'#f08a1c',pgC:'#27b97c',fpsCap:0,tally:true,hiPerf:false,confirmStop:true,qov:true,hint:true,stats:true,recBr:5,recName:'YouMix-{data}-{hora}',fpsA:true,fpsMin:20,cpuA:true,cpuMax:90,camA:true};
+const ymSt=window.ymSt=Object.assign({},ymStDef);window.ymStDef=ymStDef;
+try{const o=JSON.parse(localStorage.getItem('ym_stg')||'{}');Object.keys(ymStDef).forEach(k=>{if(k in o&&typeof o[k]===typeof ymStDef[k])ymSt[k]=o[k]})}catch(_){}
+ymSt.pvH=ymSt.pvC==='#f08a1c'?'#c96a0a':ymSt.pvC;ymSt.pgH=ymSt.pgC==='#27b97c'?'#0a6b3f':ymSt.pgC;
+window.ymFileName=ext=>{const d=new Date(),z=n=>String(n).padStart(2,'0');let n=String(ymSt.recName||'YouMix-{data}-{hora}').replace(/\{data\}/g,d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())).replace(/\{hora\}/g,z(d.getHours())+'-'+z(d.getMinutes())+'-'+z(d.getSeconds())).replace(/\{ano\}/g,d.getFullYear()).replace(/\{mes\}/g,z(d.getMonth()+1)).replace(/\{dia\}/g,z(d.getDate()));n=n.replace(/[^\w\- .À-ÿ]+/g,'').trim().slice(0,80)||'YouMix';return n+'.'+ext};
 const prog=$('#prog'),pv=$('#pv'),pc=prog.getContext('2d'),vc=pv.getContext('2d');
 let OW=1280,OH=720;
 let sources=[],nextId=1,ac,master,dest,analyser,outStream,anL,anR,masterMono=false;var masterLim=null;
@@ -892,6 +910,7 @@ function drawScene(x,sc,w,h,alpha){
 function drawOverlay(){
 }
 function frame(t){
+  if(ymSt.fpsCap){const mi=1000/ymSt.fpsCap-2;if(t-(frame._lt||0)<mi){requestAnimationFrame(frame);return}frame._lt=t}
   const _t0=performance.now();
   sources.forEach(s=>{if(s.draw)s.draw(t)});
   vc.fillStyle='#000';vc.fillRect(0,0,W,H);drawScene(vc,preview,W,H,1);if($('#tPrev').checked)drawLower(vc,1);
@@ -906,10 +925,10 @@ function frame(t){
   pc.setTransform(1,0,0,1,0,0);
   drawVert();
   sources.forEach(s=>{if(s.card){const live=s.id===program.a||(program.layout!=='full'&&s.id===program.b),pre=s.id===preview.a||(preview.layout!=='full'&&s.id===preview.b);
-    s.card.style.borderColor=live?'#27b97c':pre?'#f08a1c':'#2b3438';s.card.style.borderWidth=(live||pre)?'2px':'1px';s.head.style.background=live?'#0a6b3f':pre?'#c96a0a':'#1d2427'}});
+    const ty=ymSt.tally;s.card.style.borderColor=ty&&live?ymSt.pgC:ty&&pre?ymSt.pvC:'#2b3438';s.card.style.borderWidth=(ty&&(live||pre))?'2px':'1px';s.head.style.background=ty&&live?ymSt.pgH:ty&&pre?ymSt.pvH:'#1d2427'}});
   {const pn=(find(preview.a)||{}).name||'',gn=(find(program.a)||{}).name||'';if(frame.pn!==pn){frame.pn=pn;$('#pvName').textContent=pn}if(frame.gn!==gn){frame.gn=gn;$('#pgName').textContent=gn}
    frame.n=(frame.n||0)+1;if(!frame.t0)frame.t0=t;if(t-frame.t0>=1000){$('#fpsT').textContent='FPS: '+Math.round(frame.n*1000/(t-frame.t0));frame.n=0;frame.t0=t}}
-  sources.forEach(s=>{if(s.thumb){const x=s.thumb.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,160,90);coverS(x,s,0,0,160,90)}});
+  if(!ymSt.hiPerf||(frame.n&3)===0)sources.forEach(s=>{if(s.thumb){const x=s.thumb.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,160,90);coverS(x,s,0,0,160,90)}});
   meterLoop();
   if(mvWin)drawMV();if(rtWin)frameRetorno();
   {const b=performance.now()-_t0;frame.busy=(frame.busy||0)+b;frame.cnt=(frame.cnt||0)+1;frame.last2=frame.last2||t;
@@ -1269,9 +1288,9 @@ function timerUpdate(){const on=rec||pcLive||dkRec;if(on&&!tick){t0=Date.now();t
 $('#recBtn').onclick=()=>{
   if(rec){rec.stop();return}
   try{const st=getOut();const mt=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
-    chunks=[];rec=new MediaRecorder(st,{mimeType:mt,videoBitsPerSecond:5e6});rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+    chunks=[];rec=new MediaRecorder(st,{mimeType:mt,videoBitsPerSecond:Math.round((ymSt.recBr||5)*1e6)});rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
     rec.onstop=()=>{const url=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));const d=new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');
-      $('#recOut').innerHTML=`<a href="${url}" download="youmix-${d}.webm" style="color:var(--g2)">Baixar gravação (.webm)</a>`;rec=null;$('#recBtn').textContent='Iniciar gravação';$('#pRec').className='pill';$('#pRec').textContent='GRAVAÇÃO OFF';timerUpdate()};
+      $('#recOut').innerHTML=`<a href="${url}" download="${window.ymFileName('webm')}" style="color:var(--g2)">Baixar gravação (.webm)</a>`;rec=null;$('#recBtn').textContent='Iniciar gravação';$('#pRec').className='pill';$('#pRec').textContent='GRAVAÇÃO OFF';timerUpdate()};
     rec.start(1000);$('#recBtn').textContent='Parar gravação';$('#pRec').className='pill rec';$('#pRec').textContent='GRAVANDO';timerUpdate()}
   catch(e){toast('Não foi possível gravar neste ambiente.')}
 };
@@ -1567,12 +1586,18 @@ document.querySelectorAll('#audMode button').forEach(b=>b.onclick=()=>setMasterM
 let openP=null;
 function openPanel(k){
   openP=(openP===k)?null:k;
-  $('#drawer').style.display=openP?'flex':'none';
-  document.querySelectorAll('.pnl').forEach(p=>{const on=p.dataset.pn===openP;p.style.display=on?'grid':'none';if(on)$('#drTitle').textContent=p.dataset.t});
+  const dw=$('#drawer');dw.style.display=openP?'flex':'none';$('#drBk').style.display=openP?'block':'none';
+  if(openP){dw.style.left='';dw.style.top='';dw.style.transform='';dw.style.width=''}
+  document.querySelectorAll('.pnl').forEach(p=>{const on=p.dataset.pn===openP;p.style.display=on?'grid':'none';if(on){$('#drTitle').textContent=p.dataset.t;if(p.dataset.w)dw.style.width='min('+p.dataset.w+'px,96vw)'}});
   document.querySelectorAll('#bar [data-p]').forEach(b=>b.classList.toggle('act',b.dataset.p===openP));
 }
 document.querySelectorAll('#bar [data-p]').forEach(b=>b.onclick=()=>openPanel(b.dataset.p));
 $('#drClose').onclick=()=>{if(openP)openPanel(openP)};
+$('#drBk').onpointerdown=()=>{if(openP)openPanel(openP)};
+(function(){const dw=$('#drawer'),hd=dw.querySelector('.mh');let d=null;
+  hd.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=dw.getBoundingClientRect();d={x:e.clientX-r.left,y:e.clientY-r.top};dw.style.transform='none';dw.style.left=r.left+'px';dw.style.top=r.top+'px';hd.setPointerCapture(e.pointerId)});
+  hd.addEventListener('pointermove',e=>{if(!d)return;dw.style.left=Math.max(0,Math.min(innerWidth-120,e.clientX-d.x))+'px';dw.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-d.y))+'px'});
+  hd.addEventListener('pointerup',()=>{d=null})})();
 $('#bRec').onclick=()=>$('#recBtn').click();
 $('#bExt').onclick=()=>$('#rtOpen').click();
 $('#bMulti').onclick=()=>$('#mvOpen').click();
@@ -2536,6 +2561,259 @@ document.querySelector('#bar [data-p=prod]').addEventListener('click',()=>setTim
   window.ymMakeIp=r=>/^(rtsps?|https?):\/\//i.test(r.url||'')?addIp(r.url):null;
 })();
 
+/* ===== Configurações do estúdio (janela no meio da tela, como o vMix) ===== */
+(function(){
+const S=window.ymSt,DEF=window.ymStDef,YM_VER='1.0.10';
+const save=()=>{try{localStorage.setItem('ym_stg',JSON.stringify(S))}catch(_){}};
+const dark=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return '#0a6b3f';const n=parseInt(m[1],16);const f=.62;return '#'+[n>>16&255,n>>8&255,n&255].map(v=>Math.round(v*f).toString(16).padStart(2,'0')).join('')};
+function stgApply(){
+  document.documentElement.dataset.theme=S.theme||'charcoal';
+  S.pvH=dark(S.pvC);S.pgH=dark(S.pgC);
+  [['#pvBox',S.pvH,S.pvC],['#pgBox',S.pgH,S.pgC]].forEach(([id,h,c])=>{const b=$(id);if(!b)return;const m=b.querySelector('.mh'),v=b.querySelector('.mv');if(m)m.style.background=h;if(v)v.style.borderColor=c});
+  const q=$('#qov');if(q){q.style.display=S.qov?'':'none';if(q.previousElementSibling&&q.previousElementSibling.tagName==='LABEL')q.previousElementSibling.style.display=S.qov?'':'none'}
+  ['#fpsT','#stRt','#stGpu','#stCpu','#stMem'].forEach(i=>{const e=$(i);if(e)e.style.display=S.stats?'':'none'});
+  const lg=document.querySelector('#stat span[style*="margin-left:auto"]');
+  if(lg){lg.style.display=S.hint?'':'none';const bs=lg.querySelectorAll('b');if(bs.length>=2){const d=S.pvC===DEF.pvC&&S.pgC===DEF.pgC;bs[0].style.color=S.pvC;bs[1].style.color=S.pgC;bs[0].textContent=d?'Laranja':'●';bs[1].textContent=d?'Verde':'●'}}
+}
+window.ymStApply=stgApply;
+/* ----- ajuda para montar as abas ----- */
+const row=(l,c)=>`<div class="sg"><label>${l}</label><div>${c}</div></div>`;
+const opt=(a,v)=>a.map(([x,y])=>`<option value="${x}"${String(x)===String(v)?' selected':''}>${y}</option>`).join('');
+const chk=(id,l,v)=>`<label class="stgChk"><input type="checkbox" id="sg-${id}"${v?' checked':''}> ${l}</label>`;
+const soon='<span class="stgSoon">em breve</span>';
+const q=(B,id)=>B.querySelector('#sg-'+id);
+function bind(B,id,key,o){o=o||{};const e=q(B,id);if(!e)return;const t=e.type==='checkbox'?'change':(e.type==='color'||e.type==='text'||e.type==='number'||e.type==='range')?'input':'change';
+  e.addEventListener(t,()=>{let v=e.type==='checkbox'?e.checked:e.value;if(o.num)v=+v;if(o.min!=null&&!(v>=o.min))return;S[key]=v;save();stgApply();o.cb&&o.cb(v)})}
+const goPanel=k=>{stgClose();setTimeout(()=>{if(typeof openPanel==='function'&&openP!==k)openPanel(k)},0)};
+let timer=0,cur='exibir';
+const clr=()=>{if(timer){clearInterval(timer);timer=0}};
+/* ----- abas ----- */
+const TABS=[
+['exibir','Exibir',B=>{
+  const ro=[...$('#outRes').options].map(o=>[o.value,o.textContent]);
+  B.innerHTML='<div class="stgH">Aparência</div>'
+   +row('Tema',`<select id="sg-theme">${opt([['charcoal','Charcoal (padrão)'],['preto','Preto'],['azul','Azul-petróleo']],S.theme)}</select>`)
+   +row('Cor do Preview',`<input type="color" id="sg-pvC" value="${S.pvC}"> <button id="sg-pvR" title="Voltar à cor padrão">Padrão</button>`)
+   +row('Cor da saída (ao vivo)',`<input type="color" id="sg-pgC" value="${S.pgC}"> <button id="sg-pgR" title="Voltar à cor padrão">Padrão</button>`)
+   +'<p class="stgN">As duas cores pintam o cabeçalho dos monitores, a moldura e a luz tally dos cards das entradas.</p>'
+   +'<div class="stgH">Vídeo</div>'
+   +row('Mestre Frame Rate',`<select id="sg-fps">${opt([[0,'Automático (taxa da tela)'],[60,'60 fps'],[30,'30 fps'],[25,'25 fps'],[24,'24 fps']],S.fpsCap)}</select>`)
+   +row('Tamanho de saída',`<select id="sg-res">${opt(ro,$('#outRes').value)}</select>`)
+   +row('Proporção de saída','<select disabled><option>Widescreen 16:9</option></select> <span class="stgN">fixa nesta versão</span>')
+   +'<div class="stgH">Tela cheia</div>'
+   +row('Tela cheia 1','<button id="sg-fs1" class="pri">Programa em tela cheia aqui</button> <span class="stgN">Esc sai</span>')
+   +row('Tela cheia 2','<button id="sg-fs2" class="pri">Abrir tela de retorno (2º monitor)</button>')
+   +'<div class="stgH">Entradas</div>'
+   +row('Tamanho de entrada (cards)',`<select id="sg-card"><option value="">Personalizado</option><option value="140">Pequeno</option><option value="212">Padrão</option><option value="300">Grande</option><option value="400">Muito grande</option></select>`);
+  bind(B,'theme','theme');bind(B,'pvC','pvC');bind(B,'pgC','pgC');bind(B,'fps','fpsCap',{num:true});
+  q(B,'pvR').onclick=()=>{S.pvC=DEF.pvC;q(B,'pvC').value=S.pvC;save();stgApply()};q(B,'pgR').onclick=()=>{S.pgC=DEF.pgC;q(B,'pgC').value=S.pgC;save();stgApply()};
+  q(B,'res').onchange=e=>{const o=$('#outRes');o.value=e.target.value;o.dispatchEvent(new Event('change'));e.target.value=o.value};
+  q(B,'fs1').onclick=()=>{const b=$('#pgBox');try{(b.requestFullscreen||b.webkitRequestFullscreen).call(b)}catch(_){toast('Este navegador não deixou abrir a tela cheia.')}};
+  q(B,'fs2').onclick=()=>{stgClose();$('#rtOpen').click()};
+  q(B,'card').onchange=e=>{const v=+e.target.value,lr=$('#lowRow');if(!v)return;lr.style.height=v+'px';try{localStorage.setItem('ym_lowH',String(v))}catch(_){}if(typeof ymLowZoom==='function')ymLowZoom()}
+}],
+['saidas','Saídas / NDI / SRT',B=>{
+  const pl=(on,t)=>`<span class="pl ${on?'on':''}">${t}</span>`;
+  const draw=()=>{const rec=$('#pRec').classList.contains('rec'),live=$('#pLive').classList.contains('on');
+    B.innerHTML='<div class="stgH">Saídas do YouMix</div><table class="stgT"><tr><th>Saída</th><th>Fonte</th><th>Estado</th><th></th></tr>'
+    +`<tr><td>Tela cheia 1</td><td>Programa</td><td>${pl(!!document.fullscreenElement,document.fullscreenElement?'aberta':'fechada')}</td><td><button data-a="fs">Abrir</button></td></tr>`
+    +`<tr><td>Tela cheia 2 (retorno)</td><td><select id="sg-rt"><option value="prog">Programa</option><option value="pv">Preview</option></select></td><td>${pl(false,'janela externa')}</td><td><button data-a="rt">Abrir</button></td></tr>`
+    +`<tr><td>Registro (gravação)</td><td>Programa · ${OW}×${OH}</td><td>${pl(rec,rec?'gravando':'parada')}</td><td><button data-a="rec">${rec?'Parar':'Iniciar'}</button></td></tr>`
+    +`<tr><td>Córrego (transmissão ao vivo)</td><td>Programa · ${OW}×${OH}</td><td>${pl(live,live?'ao vivo':'offline')}</td><td><button data-a="live">Configurar</button></td></tr>`
+    +'<tr><td>Vertical 9:16</td><td>Programa recortado</td><td>'+pl(false,'painel')+'</td><td><button data-a="vert">Configurar</button></td></tr>'
+    +'<tr><td>MultiCorder</td><td>Todas as câmeras</td><td>'+pl(false,'janela externa')+'</td><td><button data-a="multi">Configurar</button></td></tr></table>'
+    +`<div class="stgH">NDI® e SRT ${soon}</div><p class="stgN">NDI não existe dentro do navegador, e a saída SRT ainda não foi feita no programa do Windows. Hoje o YouMix envia por WHIP (Cloudflare Stream), por RTMP (programa do Windows) e grava em arquivo.</p>`;
+    const rs=q(B,'rt');rs.value=$('#rtSrc').value;rs.onchange=()=>{$('#rtSrc').value=rs.value;$('#rtSrc').dispatchEvent(new Event('change'))};
+    B.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+      if(a==='fs'){const x=$('#pgBox');try{x.requestFullscreen()}catch(_){}}
+      else if(a==='rt'){stgClose();$('#rtOpen').click()}
+      else if(a==='rec'){$('#recBtn').click();setTimeout(draw,300)}
+      else goPanel(a)})};
+  draw();timer=setInterval(()=>{if(!B.contains(document.activeElement)||document.activeElement.tagName==='BUTTON')draw()},1500)
+}],
+['opcoes','Opções',B=>{
+  B.innerHTML='<div class="stgH">Geral</div>'
+   +row('Idioma','<select disabled><option>Português (Brasil)</option></select>')
+   +'<div class="stgH">Segurança durante a produção</div>'
+   +chk('conf','Pedir um segundo clique para parar a gravação ou a transmissão',S.confirmStop)
+   +chk('pj','Salvar o projeto automaticamente (a última tela volta na próxima vez)',$('#pjAuto')&&$('#pjAuto').checked)
+   +'<div class="stgH">O que aparece na tela</div>'
+   +chk('qov','Mostrar os botões de sobreposição rápida (1–8)',S.qov)
+   +chk('hint','Mostrar a legenda de cores e atalhos na barra de baixo',S.hint)
+   +chk('stats','Mostrar FPS, Render Time, GPU, CPU e memória na barra de baixo',S.stats)
+   +'<p class="stgN">As opções valem na hora e ficam guardadas neste computador.</p>';
+  bind(B,'conf','confirmStop');bind(B,'qov','qov');bind(B,'hint','hint');bind(B,'stats','stats');
+  q(B,'pj').onchange=e=>{const p=$('#pjAuto');p.checked=e.target.checked;if(p.onchange)p.onchange()}
+}],
+['atuacao','Atuação',B=>{
+  let gpu='n/d';try{const c=document.createElement('canvas'),g=c.getContext('webgl'),x=g&&g.getExtension('WEBGL_debug_renderer_info');gpu=x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):(g?'WebGL ativo':'sem WebGL')}catch(_){}
+  B.innerHTML='<div class="stgH">Placa de vídeo</div>'+row('Adaptador gráfico',`<input type="text" readonly value="${String(gpu).replace(/"/g,'')}" style="max-width:none">`)
+   +'<div class="stgH">Desempenho</div>'
+   +chk('perf','Modo de alto desempenho (computador mais fraco): atualiza as miniaturas dos cards com menos frequência',S.hiPerf)
+   +'<p class="stgN">Para aliviar ainda mais: escolha 30 fps em <b>Exibir › Mestre Frame Rate</b> e uma resolução de saída menor.</p>'
+   +'<div class="stgH">Agora</div><table class="stgT" id="sg-live"></table>';
+  bind(B,'perf','hiPerf');
+  const up=()=>{const t=q(B,'live');if(!t)return;t.innerHTML=['#fpsT','#stRt','#stCpu','#stGpu','#stMem'].map(i=>{const e=$(i);return e?'<tr><td>'+e.textContent.split(':')[0]+'</td><td>'+(e.textContent.split(':').slice(1).join(':')||'--')+'</td></tr>':''}).join('')};
+  up();timer=setInterval(up,1000)
+}],
+['decod','Decodificadores',B=>{
+  B.innerHTML='<div class="stgH">Formatos que este computador abre</div><p class="stgN">É o que o navegador (ou o programa do Windows) sabe tocar. Se um vídeo não abre, converta para H.264 (MP4) ou VP9 (WebM).</p><table class="stgT" id="sg-dec"><tr><th>Formato</th><th>Toca</th><th>Placa de vídeo ajuda</th></tr></table>'
+   +'<div class="stgH">Formatos de gravação</div><table class="stgT" id="sg-rf"><tr><th>Formato</th><th>Grava</th></tr></table>';
+  const v=document.createElement('video'),T=[['H.264 (MP4)','video/mp4; codecs="avc1.640028"','v'],['H.265 / HEVC','video/mp4; codecs="hvc1.1.6.L93.B0"','v'],['VP8 (WebM)','video/webm; codecs="vp8"','v'],['VP9 (WebM)','video/webm; codecs="vp9"','v'],['AV1','video/mp4; codecs="av01.0.08M.08"','v'],['AAC (áudio)','audio/mp4; codecs="mp4a.40.2"','a'],['MP3','audio/mpeg','a'],['Opus','audio/webm; codecs="opus"','a'],['Vorbis (OGG)','audio/ogg; codecs="vorbis"','a']];
+  const tb=q(B,'dec');T.forEach(([n,m,k])=>{const tr=document.createElement('tr'),ok=v.canPlayType(m);tr.innerHTML=`<td>${n}</td><td>${ok?'<b style="color:var(--g2)">sim</b>':'<span style="color:var(--red)">não</span>'}</td><td class="hw">${k==='a'?'—':'…'}</td>`;tb.appendChild(tr);
+    if(k==='v'&&navigator.mediaCapabilities&&ok)navigator.mediaCapabilities.decodingInfo({type:'file',video:{contentType:m,width:1920,height:1080,bitrate:8e6,framerate:30}}).then(r=>{tr.querySelector('.hw').textContent=r.powerEfficient?'sim':'não (usa o processador)'}).catch(()=>{tr.querySelector('.hw').textContent='n/d'});
+    else if(k==='v')tr.querySelector('.hw').textContent=ok?'n/d':'—'});
+  const rt=q(B,'rf');[['WebM VP9 + Opus','video/webm;codecs=vp9,opus'],['WebM VP8 + Opus','video/webm;codecs=vp8,opus'],['MP4 H.264 + AAC','video/mp4;codecs=avc1,mp4a.40.2']].forEach(([n,m])=>{const ok=window.MediaRecorder&&MediaRecorder.isTypeSupported(m);const tr=document.createElement('tr');tr.innerHTML=`<td>${n}</td><td>${ok?'<b style="color:var(--g2)">sim</b>':'<span style="color:var(--red)">não</span>'}</td>`;rt.appendChild(tr)})
+}],
+['gravacao','Gravação',B=>{
+  B.innerHTML='<div class="stgH">Arquivo</div>'
+   +row('Formato do nome',`<input type="text" id="sg-rn" value="${S.recName.replace(/"/g,'')}"> `)
+   +'<p class="stgN">Use <span class="stgK">{data}</span> <span class="stgK">{hora}</span> <span class="stgK">{ano}</span> <span class="stgK">{mes}</span> <span class="stgK">{dia}</span>. Exemplo agora: <b id="sg-rx"></b></p>'
+   +row('Qualidade do vídeo',`<select id="sg-br">${opt([[2,'2 Mbps (leve)'],[4,'4 Mbps'],[5,'5 Mbps (padrão)'],[8,'8 Mbps'],[12,'12 Mbps'],[20,'20 Mbps (máxima)']],S.recBr)}</select>`)
+   +row('Formato do arquivo','<select disabled><option>WebM (VP9 ou VP8 + Opus)</option></select>')
+   +'<div class="stgH">Onde fica o arquivo</div><p class="stgN">Quando você para a gravação, aparece o link <b>Baixar gravação</b> no painel do botão <b>Registro ⚙</b>. O arquivo vai para a pasta de downloads do navegador. Para escolher a pasta, ligue <b>Perguntar onde salvar cada download</b> nas configurações do navegador.</p>'
+   +'<div class="stgBtns"><button id="sg-gr">Abrir o painel Registro</button></div>';
+  const ex=()=>{q(B,'rx').textContent=window.ymFileName('webm')};ex();
+  q(B,'rn').addEventListener('input',e=>{S.recName=e.target.value;save();ex()});bind(B,'br','recBr',{num:true});
+  q(B,'gr').onclick=()=>goPanel('rec')
+}],
+['externa','Saída externa',B=>{
+  B.innerHTML='<div class="stgH">Tela de retorno (segundo monitor)</div>'
+   +row('Mostra',`<select id="sg-rs"><option value="prog">Programa (o que está ao vivo)</option><option value="pv">Preview</option></select>`)
+   +'<div class="stgBtns"><button class="pri" id="sg-ro">Abrir tela de retorno</button></div>'
+   +'<div class="stgH">MultiCorder (câmeras em janela grande)</div>'
+   +row('Modelo da janela',`<select id="sg-ml"><option value="grid">Grade igual</option><option value="big">Uma grande (a do ar) + pequenas ao lado</option></select>`)
+   +'<div class="stgBtns"><button class="pri" id="sg-mo">Abrir câmeras em janela grande</button></div>'
+   +'<p class="stgN">Cada botão abre uma janela separada. Arraste a janela para o outro monitor e dê dois cliques dentro dela para ficar em tela cheia.</p>';
+  const rs=q(B,'rs'),ml=q(B,'ml');rs.value=$('#rtSrc').value;ml.value=$('#mvLay').value;
+  rs.onchange=()=>{$('#rtSrc').value=rs.value;$('#rtSrc').dispatchEvent(new Event('change'))};ml.onchange=()=>{$('#mvLay').value=ml.value;$('#mvLay').dispatchEvent(new Event('change'))};
+  q(B,'ro').onclick=()=>{stgClose();$('#rtOpen').click()};q(B,'mo').onclick=()=>{stgClose();$('#mvOpen').click()}
+}],
+['audio','Áudio',B=>{
+  const a=window.__ym&&window.__ym.ac;let sr='--',bl='--',ol='--';try{if(a){sr=a.sampleRate+' Hz';bl=Math.round((a.baseLatency||0)*1000)+' ms';ol=a.outputLatency?Math.round(a.outputLatency*1000)+' ms':'n/d'}}catch(_){}
+  const mono=document.querySelector('#audMode button.on,#audMode button.act')&&document.querySelector('#audMode button.on,#audMode button.act').dataset.m==='mo';
+  B.innerHTML='<div class="stgH">Mesa de áudio</div>'
+   +row('Saída do mixer',`<select id="sg-am">${opt([['st','Estéreo'],['mo','Mono']],mono?'mo':'st')}</select>`)
+   +chk('lim','Ligar o limitador do som geral (evita estourar)',$('#auLim')&&$('#auLim').checked)
+   +row('Limite do limitador',`<input type="range" id="sg-lt" min="-24" max="0" value="${$('#auLimT')?$('#auLimT').value:-3}" style="max-width:280px"> <b id="sg-lv"></b>`)
+   +'<div class="stgH">Motor de áudio</div><table class="stgT"><tr><td>Taxa de amostragem</td><td>'+sr+'</td></tr><tr><td>Latência de base</td><td>'+bl+'</td></tr><tr><td>Latência de saída</td><td>'+ol+'</td></tr></table>'
+   +'<p class="stgN">Equalizador, compressor, atraso e fader de cada entrada ficam no bloco <b>Mixer de Áudio</b>, embaixo da tela. Clique no título dele para ocultar ou mostrar.</p>'
+   +'<div class="stgBtns"><button id="sg-mx">Mostrar o Mixer de Áudio</button></div>';
+  const lv=()=>{q(B,'lv').textContent=q(B,'lt').value+' dB'};lv();
+  q(B,'am').onchange=e=>{const b=document.querySelector('#audMode button[data-m="'+e.target.value+'"]');if(b)b.click()};
+  q(B,'lim').onchange=e=>{const l=$('#auLim');l.checked=e.target.checked;l.dispatchEvent(new Event('change'))};
+  q(B,'lt').oninput=e=>{const t=$('#auLimT');t.value=e.target.value;t.dispatchEvent(new Event('input'));lv()};
+  q(B,'mx').onclick=()=>{if(typeof amxOpen==='function')amxOpen(true);stgClose()}
+}],
+['saudio','Saída de Áudio',B=>{
+  B.innerHTML='<div class="stgH">Fone / monitor</div>'
+   +chk('mon','Ouvir o som da mesa no fone',$('#auMon')&&$('#auMon').checked)
+   +row('Saída de áudio do fone','<select id="sg-sk" style="max-width:none"><option value="">Padrão do computador</option></select> <button id="sg-sr" title="Atualizar a lista">↻</button>')
+   +'<p class="stgN">O monitor é separado da transmissão: o que você ouve aqui não muda o que vai ao ar. Use fone para não dar microfonia. Para ouvir só uma entrada, use o botão <b>PFL</b> do canal no mixer.</p>';
+  const fill=()=>{$('#auSinkR').click();setTimeout(()=>{const s=q(B,'sk');if(!s)return;s.innerHTML=$('#auSink').innerHTML;s.value=$('#auSink').value},450)};fill();
+  q(B,'sr').onclick=fill;
+  q(B,'sk').onchange=e=>{const s=$('#auSink');s.value=e.target.value;s.dispatchEvent(new Event('change'))};
+  q(B,'mon').onchange=e=>{const m=$('#auMon');m.checked=e.target.checked;m.dispatchEvent(new Event('change'))}
+}],
+['web','Controlador Web',B=>{
+  const D=window.youmixDesktop,has=D&&D.remoteStart;
+  B.innerHTML='<div class="stgH">Controle pelo celular</div>'+(has?'<div class="stgBtns"><button class="pri" id="sg-rm"></button></div><div id="sg-rst" class="stgN"></div><p class="stgN">O celular precisa estar no mesmo Wi-Fi do computador. Se o Windows perguntar sobre o firewall, permita redes privadas.</p>'
+   :'<p class="stgN">O controle pelo celular (cortar, trocar entrada, título e macros) funciona <b>no programa para Windows</b>. Aqui no navegador ele ainda não está disponível.</p>');
+  if(has){const up=()=>{q(B,'rm').textContent=$('#rmGo').textContent;q(B,'rst').innerHTML=$('#rmSt').innerHTML};up();q(B,'rm').onclick=()=>{$('#rmGo').click();setTimeout(up,600)};timer=setInterval(up,900)}
+}],
+['tally','Luzes Tally',B=>{
+  B.innerHTML='<div class="stgH">Luz tally dos cards</div>'
+   +chk('ty','Mostrar a luz tally nos cards das entradas (moldura e cabeçalho coloridos)',S.tally)
+   +'<table class="stgT"><tr><th>Estado da entrada</th><th>Cor</th></tr><tr><td>No Programa (ao vivo)</td><td><span style="display:inline-block;width:46px;height:14px;background:'+S.pgC+';border-radius:2px"></span></td></tr><tr><td>No Preview (próxima)</td><td><span style="display:inline-block;width:46px;height:14px;background:'+S.pvC+';border-radius:2px"></span></td></tr><tr><td>Fora do ar</td><td><span style="display:inline-block;width:46px;height:14px;background:#2b3438;border-radius:2px"></span></td></tr></table>'
+   +'<p class="stgN">As cores são as mesmas de <b>Exibir</b>.</p><div class="stgBtns"><button id="sg-te">Mudar as cores em Exibir</button></div>';
+  bind(B,'ty','tally');q(B,'te').onclick=()=>stgTab('exibir')
+}],
+['atalhos','Atalhos',B=>{
+  let sel=-1;const fix=[['Espaço','Cortar (Cut)'],['F ou Enter','Transição 1 (Fade)'],['Q  W  E  R','Transições 1, 2, 3 e 4'],['T','Mostrar/ocultar o título'],['1 a 9','Põe a entrada de mesmo número no Preview'],['Alt + 1 a 8','Liga/desliga a sobreposição'],['Shift + Alt + 1 a 8','Troca a entrada da sobreposição'],['Ctrl + S','Salvar o projeto']];
+  const taken=new Set(['space','f','enter','t','q','w','e','r','1','2','3','4','5','6','7','8','9','ctrl+s']);
+  const draw=()=>{B.innerHTML='<div class="stgH">Atalhos do teclado (macros)</div><table class="stgT" id="sg-mt"><tr><th style="width:130px">Tecla</th><th style="width:170px">Nome</th><th>Comandos</th></tr></table><div class="stgBtns"><button id="sg-ad" class="pri">Adicionar</button><button id="sg-cl">Clonar</button><button id="sg-rm2">Remover</button><button id="sg-ed">Editor de macros completo</button></div><p class="stgN">Comandos separados por <b>;</b> — <span class="stgK">cut</span> <span class="stgK">trans:0</span> <span class="stgK">src:2</span> <span class="stgK">title</span> <span class="stgK">ovl:3</span> <span class="stgK">replay</span> <span class="stgK">scene:1</span> <span class="stgK">wait:2000</span>. Exemplo: <span class="stgK">src:2;wait:1000;trans:0</span></p><div class="stgH">Atalhos fixos</div><table class="stgT">'+fix.map(([k,f])=>`<tr><td><span class="stgK">${k}</span></td><td>${f}</td></tr>`).join('')+'</table>';
+    const tb=q(B,'mt');
+    if(!MAC.length){const tr=document.createElement('tr');tr.innerHTML='<td colspan="3" style="color:var(--mut)">Nenhum atalho ainda. Clique em Adicionar.</td>';tb.appendChild(tr)}
+    MAC.forEach((m,i)=>{const tr=document.createElement('tr');if(i===sel)tr.className='on';
+      const dup=m.key&&(taken.has(m.key.toLowerCase().replace(/\s/g,''))||MAC.some((o,j)=>j!==i&&o.key&&o.key.toLowerCase()===m.key.toLowerCase()));
+      tr.innerHTML=`<td><input type="text" class="k" value="${esc(m.key||'')}" placeholder="F1"${dup?' style="border-color:var(--red)" title="Esta tecla já tem outra função"':''}></td><td><input type="text" class="n" value="${esc(m.name)}"></td><td><input type="text" class="c" value="${esc(m.cmds)}"></td>`;
+      tr.onclick=()=>{sel=i;tb.querySelectorAll('tr').forEach(r=>r.classList.remove('on'));tr.classList.add('on')};
+      tr.querySelector('.k').oninput=e=>{m.key=e.target.value.trim();macSave()};tr.querySelector('.n').oninput=e=>{m.name=e.target.value;macSave()};tr.querySelector('.c').oninput=e=>{m.cmds=e.target.value;macSave()};
+      tr.querySelector('.k').onchange=draw;tb.appendChild(tr)});
+    q(B,'ad').onclick=()=>{if(MAC.length>=30)return toast('O máximo são 30 macros.');MAC.push({name:'Macro '+(MAC.length+1),key:'',cmds:'src:1;trans:0'});sel=MAC.length-1;macSave();draw()};
+    q(B,'cl').onclick=()=>{if(sel<0||!MAC[sel])return toast('Clique numa linha da lista para escolher qual clonar.');if(MAC.length>=30)return toast('O máximo são 30 macros.');MAC.splice(sel+1,0,{name:MAC[sel].name+' (cópia)',key:'',cmds:MAC[sel].cmds});sel++;macSave();draw()};
+    q(B,'rm2').onclick=()=>{if(sel<0||!MAC[sel])return toast('Clique numa linha da lista para escolher qual remover.');MAC.splice(sel,1);sel=-1;macSave();draw()};
+    q(B,'ed').onclick=()=>goPanel('prod')};
+  draw()
+}],
+['ativ','Ativadores',B=>{
+  B.innerHTML='<div class="stgH">Ativadores (triggers) '+soon+'</div><p class="stgN">Aqui vão ficar as regras do tipo “quando acontecer X, faça Y”: por exemplo, quando uma entrada for ao ar, ligar o título; quando a transmissão começar, rodar uma macro.</p><p class="stgN">Por enquanto, para automatizar use as macros em <b>Atalhos</b> e o <b>Scripting</b>.</p><div class="stgBtns"><button id="sg-t1">Ir para Atalhos</button><button id="sg-t2">Ir para Scripting</button></div>';
+  q(B,'t1').onclick=()=>stgTab('atalhos');q(B,'t2').onclick=()=>stgTab('script')
+}],
+['script','Scripting',B=>{
+  let sv='';try{sv=localStorage.getItem('ym_stg_script')||''}catch(_){}
+  B.innerHTML='<div class="stgH">Executar comandos</div><p class="stgN">Um comando por linha (ou separados por <b>;</b>). Comandos: <span class="stgK">cut</span> <span class="stgK">trans:0 a 3</span> <span class="stgK">src:número da entrada</span> <span class="stgK">title</span> <span class="stgK">ovl:1 a 8</span> <span class="stgK">replay</span> <span class="stgK">scene:número</span> <span class="stgK">macro:número</span> <span class="stgK">wait:milissegundos</span></p><textarea id="sg-script" spellcheck="false" placeholder="src:2&#10;wait:1500&#10;trans:0"></textarea><div class="stgBtns"><button class="pri" id="sg-run">▶ Executar</button><span id="sg-rs2" class="stgN"></span></div>';
+  const ta=q(B,'script');ta.value=sv;ta.oninput=()=>{try{localStorage.setItem('ym_stg_script',ta.value)}catch(_){}};
+  q(B,'run').onclick=async()=>{const ok=['cut','trans','src','title','ovl','replay','scene','macro','wait'],P=ta.value.split(/[;\n]/).map(x=>x.trim()).filter(Boolean);const st=q(B,'rs2');
+    for(const p of P){const c=p.split(':')[0].trim();if(!ok.includes(c)){st.textContent='Comando desconhecido: '+c;return}}
+    st.textContent='Executando…';
+    try{for(const p of P){const[c,a]=p.split(':').map(x=>x.trim());if(c==='wait')await sleep(Math.min(60000,+a||0));else if(c==='macro')await runMacro((parseInt(a,10)||1)-1);else ymAct(c,a)}st.textContent='Pronto.'}catch(e){st.textContent='Parou: '+(e&&e.message||e)}}
+}],
+['alertas','Alertas',B=>{
+  B.innerHTML='<div class="stgH">Avisos na tela</div>'
+   +chk('af','Avisar quando o FPS ficar baixo',S.fpsA)+row('FPS abaixo de',`<input type="number" id="sg-fm" min="5" max="60" value="${S.fpsMin}" style="max-width:90px">`)
+   +chk('ac','Avisar quando o uso de CPU ficar alto',S.cpuA)+row('CPU acima de (%)',`<input type="number" id="sg-cm" min="30" max="100" value="${S.cpuMax}" style="max-width:90px">`)
+   +chk('ak','Avisar quando uma câmera ou microfone perder o sinal',S.camA)
+   +'<p class="stgN">O mesmo aviso só aparece de novo depois de 30 segundos.</p><div class="stgBtns"><button id="sg-at">Testar um aviso</button></div>';
+  bind(B,'af','fpsA');bind(B,'fm','fpsMin',{num:true,min:5});bind(B,'ac','cpuA');bind(B,'cm','cpuMax',{num:true,min:30});bind(B,'ak','camA');
+  q(B,'at').onclick=()=>toast('⚠ Este é um aviso de teste.')
+}],
+['sobre','Sobre',B=>{
+  const D=window.youmixDesktop,nav=navigator;
+  B.innerHTML='<div class="stgH">YouMix Studio</div><table class="stgT" id="sg-ab"><tr><td>Versão do estúdio</td><td>'+YM_VER+'</td></tr><tr><td>Programa do Windows</td><td id="sg-dv">'+(D?'…':'não (você está no navegador)')+'</td></tr><tr><td>Feito por</td><td>SarTech Solutions · Albertiny</td></tr><tr><td>Saída</td><td>'+OW+'×'+OH+'</td></tr><tr><td>Processador</td><td>'+(nav.hardwareConcurrency||'n/d')+' núcleos lógicos</td></tr><tr><td>Memória do computador</td><td>'+(nav.deviceMemory?'≈ '+nav.deviceMemory+' GB':'n/d')+'</td></tr><tr><td>Navegador</td><td style="word-break:break-all">'+String(nav.userAgent).replace(/</g,'')+'</td></tr></table>'
+   +(D&&$('#dkVer')?'<div class="stgBtns"><button id="sg-up" class="pri">Procurar atualização</button></div>':'');
+  if(D&&D.getVersion)D.getVersion().then(v=>{const e=q(B,'dv');if(e)e.textContent=v}).catch(()=>{});
+  const u=q(B,'up');if(u)u.onclick=()=>$('#dkVer').click()
+}]
+];
+/* ----- abrir, fechar, trocar de aba ----- */
+let snap='';const W_=$('#stg');
+function stgTab(k){const t=TABS.find(x=>x[0]===k)||TABS[0];cur=t[0];clr();
+  $('#stgMenu').querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.k===cur));
+  const B=$('#stgBody');B.scrollTop=0;try{t[2](B)}catch(e){console.error('stg',e);B.innerHTML='<p class="stgN">Não consegui montar esta aba: '+String(e.message||e)+'</p>'}}
+function stgOpen(k){snap=JSON.stringify(S);if(openP&&typeof openPanel==='function')openPanel(openP);W_.style.display='flex';const bx=$('#stgBox');bx.style.cssText='';stgTab(k||cur)}
+function stgClose(){clr();W_.style.display='none'}
+TABS.forEach(([k,t])=>{const b=document.createElement('button');b.dataset.k=k;b.textContent=t;b.onclick=()=>stgTab(k);$('#stgMenu').appendChild(b)});
+$('#bCfg').onclick=()=>stgOpen();
+$('#stgOk').onclick=stgClose;$('#stgX').onclick=stgClose;
+$('#stgCan').onclick=()=>{try{Object.assign(S,JSON.parse(snap))}catch(_){}save();stgApply();stgClose();toast('As mudanças desta janela foram desfeitas.')};
+W_.addEventListener('pointerdown',e=>{if(e.target===W_)stgClose()});
+$('#stgDef').onclick=()=>{Object.assign(S,JSON.parse(JSON.stringify(DEF)));save();stgApply();stgTab(cur);toast('Configurações voltaram ao padrão.')};
+$('#stgExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='youmix-configuracoes.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
+$('#stgImp').onclick=()=>$('#stgFile').click();
+$('#stgFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(!o||typeof o!=='object')throw 0;Object.keys(DEF).forEach(k=>{if(k in o&&typeof o[k]===typeof DEF[k])S[k]=o[k]});save();stgApply();stgTab(cur);toast('Configurações carregadas.')}catch(_){toast('Esse arquivo não é de configurações do YouMix.')}};
+/* arrastar a janela pelo título */
+(function(){const h=$('#stgHead'),bx=$('#stgBox');let d=null;
+  h.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=bx.getBoundingClientRect();d={x:e.clientX-r.left,y:e.clientY-r.top};h.setPointerCapture(e.pointerId)});
+  h.addEventListener('pointermove',e=>{if(!d)return;bx.style.position='fixed';bx.style.margin='0';bx.style.left=Math.max(0,Math.min(innerWidth-120,e.clientX-d.x))+'px';bx.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-d.y))+'px'});
+  h.addEventListener('pointerup',()=>{d=null})})();
+/* ESC fecha a janela que está por cima */
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(W_.style.display==='flex'){stgClose();e.stopPropagation()}else if(openP&&$('#inSel').style.display!=='flex'&&$('#cfg').style.display!=='flex'){openPanel(openP)}},true);
+/* segundo clique para parar gravação/transmissão */
+[['#recBtn',()=>$('#pRec').classList.contains('rec')],['#liveBtn',()=>$('#pLive').classList.contains('on')],['#dkBtn',()=>$('#pLive').classList.contains('on')]].forEach(([id,on])=>{const b=$(id);if(!b)return;
+  b.addEventListener('click',e=>{if(!S.confirmStop||!on())return;if(b._arm){clearTimeout(b._arm);b._arm=0;return}
+    e.stopImmediatePropagation();e.preventDefault();b._arm=setTimeout(()=>{b._arm=0},4000);toast('Para parar, clique de novo no mesmo botão em até 4 segundos.')},true)});
+/* alertas */
+const lastAl={};const al=(k,m)=>{const n=Date.now();if(n-(lastAl[k]||0)<30000)return;lastAl[k]=n;toast('⚠ '+m)};
+setInterval(()=>{
+  if(S.fpsA&&sources.length){const f=parseInt((($('#fpsT').textContent.match(/\d+/))||[])[0],10);if(f&&f<S.fpsMin)al('fps','FPS baixo ('+f+'). Feche entradas que você não usa ou escolha uma resolução de saída menor.')}
+  if(S.cpuA){const m=(($('#stCpu').textContent.match(/(\d+)%/))||[])[1];if(m&&+m>=S.cpuMax)al('cpu','Uso de CPU alto ('+m+'%).')}
+  if(S.camA)sources.forEach(s=>{const st=s.stream;if(st&&st.getTracks&&st.getTracks().some(t=>t.readyState==='ended'))al('cam'+s.id,'A entrada "'+s.name+'" perdeu o sinal (câmera ou microfone desconectado).')})
+},1000);
+stgApply();
+window.ymStOpen=stgOpen;
+})();
+
 window.ymChain=ymChain;window.ymCfgTab=ymCfgTab;window.amxAdd=amxAdd;window.amxRemove=amxRemove;window.amxSync=amxSync;window.amxSyncAll=amxSyncAll;
 window.__ym={get sources(){return sources},get preview(){return preview},get program(){return program},get ovl(){return ovl},get titles(){return titles},get ac(){return ac},get trBtns(){return trBtns},get lower(){return lower},drawTrans,get W(){return W},get H(){return H},ymEl,applyFx,ensureMon,get mon(){return monN},addCamDev,removeSource,adjDef,saveT,openPanel};
 window.YMProj={capture,apply,render,dbAll,dbGet};
@@ -2703,6 +2981,46 @@ header img,header svg{height:26px;width:auto}
 .pjA{display:flex;gap:4px}.pjM{grid-column:1/4;display:flex;gap:4px;flex-wrap:wrap}.pjM button{font-size:11.5px;padding:4px 8px}
 .pjE{color:var(--mut);font-size:12px;padding:6px 0}
 .pjAt{display:flex;gap:8px;align-items:center;padding:4px 0}.pjAt span{flex:1;font-size:12.5px}
+/* ===== janelas no meio da tela (configurações de cada botão) ===== */
+#drBk{display:none;position:fixed;inset:0;background:rgba(4,5,7,.6);z-index:29}
+#drawer{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:min(760px,96vw);height:auto;max-height:min(680px,90vh);border:1px solid var(--line2);border-radius:4px;box-shadow:0 24px 70px rgba(0,0,0,.65);z-index:31;background:#111317}
+#drawer .mh{cursor:move;user-select:none;touch-action:none}
+#drBody{min-height:0}
+/* ===== Configurações do estúdio ===== */
+#stg{display:none;position:fixed;inset:0;background:rgba(4,5,7,.72);z-index:52;align-items:center;justify-content:center}
+#stgBox{width:min(960px,97vw);height:min(680px,94vh);background:#111317;border:1px solid var(--line2);border-radius:4px;box-shadow:0 24px 70px rgba(0,0,0,.65);display:flex;flex-direction:column}
+#stgBox .mh{cursor:move;user-select:none;touch-action:none}
+#stgMain{flex:1;min-height:0;display:grid;grid-template-columns:196px 1fr}
+#stgMenu{background:#0c0e11;border-right:1px solid var(--line);overflow:auto;display:flex;flex-direction:column}
+#stgMenu button{text-align:left;border:0;border-radius:0;background:transparent;padding:8px 14px;color:#b3bbc7;border-left:3px solid transparent}
+#stgMenu button:hover{background:#171a1f;color:#fff}
+#stgMenu button.sel{background:#0b3b29;color:#fff;border-left-color:var(--g2)}
+#stgBody{overflow:auto;padding:16px 20px;min-width:0}
+#stgFoot{display:flex;gap:8px;padding:8px 12px;border-top:1px solid var(--line);align-items:center}
+#stgFoot button{min-width:96px}
+.sg{display:grid;grid-template-columns:200px 1fr;gap:8px 14px;align-items:center;margin:9px 0}
+.sg>label{color:var(--mut);font-size:12px;margin:0;text-transform:none;letter-spacing:0}
+.sg select,.sg input[type=text],.sg input[type=number]{width:100%;max-width:340px}
+.sg input[type=color]{width:56px;height:26px;padding:0;border:1px solid var(--line2);background:#000}
+.stgH{font-size:13px;font-weight:700;margin:16px 0 4px;color:#cfd6df;border-bottom:1px solid var(--line);padding-bottom:4px}
+.stgH:first-child{margin-top:0}
+.stgN{color:var(--mut);font-size:12px;line-height:1.5;margin:6px 0}
+.stgChk{display:flex;gap:8px;align-items:center;margin:7px 0;font-size:12.5px;color:var(--tx);text-transform:none;letter-spacing:0}
+.stgChk input{width:auto;margin:0}
+.stgSoon{display:inline-block;font-size:10.5px;font-weight:700;color:#e8a317;border:1px solid #6b5212;border-radius:3px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.stgT{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0}
+.stgT th{text-align:left;color:var(--mut);font-weight:600;padding:5px 8px;border-bottom:1px solid var(--line2);background:#0c0e11}
+.stgT td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.stgT tr.on td{background:#10261c}
+.stgT input[type=text]{width:100%;padding:3px 5px}
+.stgT .pl{display:inline-block;padding:1px 7px;border-radius:3px;font-size:11px;font-weight:700;background:#222831;color:#9aa5b3}
+.stgT .pl.on{background:#0b5a35;color:#fff}.stgT .pl.rec{background:var(--red);color:#fff}
+.stgBtns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#sg-script{width:100%;height:120px;font:12px/1.5 Consolas,monospace;background:#0a0b0d;color:#cfe;border:1px solid var(--line2);padding:8px;resize:vertical}
+.stgK{font-family:Consolas,monospace;background:#0a0b0d;border:1px solid var(--line2);border-radius:3px;padding:0 5px}
+/* temas */
+html[data-theme=preto]{--bg:#000;--panel:#060708;--panel2:#0b0c0e;--raise:#121418;--line:#1b1e23;--line2:#2a2f37}
+html[data-theme=azul]{--bg:#09111a;--panel:#0e1824;--panel2:#132031;--raise:#1a2b40;--line:#223348;--line2:#31475f}
 </style>
 
 
