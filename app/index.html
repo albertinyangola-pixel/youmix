@@ -81,6 +81,18 @@ label{display:block;color:var(--mut);font-size:11px;margin:8px 0 3px;text-transf
 @keyframes spIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 @keyframes spOut{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.ymSp *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* abertura mais limpa (1.0.7): sem barras de cor, grade, scanlines, ondas, órbita, brilho e selo AO VIVO; parte branca da logo bem sutil */
+.ymSp .gr,.ymSp .sc,.ymSp .bars,.ymSp .shock,.ymSp .orb,.ymSp .fl,.ymSp .live,.ymSp .r2,.ymSp .halo{display:none!important}
+.ymSp .ymC{box-shadow:0 0 0 1px #1a2321,0 30px 90px rgba(0,0,0,.85)!important}
+.ymSp .vg{background:radial-gradient(ellipse at 26% 48%,rgba(30,143,95,.13),transparent 60%)!important}
+.ymSp .r1{stroke-width:1.5!important;filter:none!important;opacity:.85}
+.ymSp .head{background:#fff!important;opacity:.16;filter:none!important;animation:spHead 1.4s cubic-bezier(.5,0,.2,1) 1.5s forwards!important}
+.ymSp .nm .m{text-shadow:none!important}
+.ymSp .nm{text-shadow:none!important}
+.ymSp .ver{transform:none!important;background:transparent!important;border:1px solid rgba(255,255,255,.16)!important;color:#b9cbc3!important;animation:spFade .7s ease-out 3.3s forwards!important}
+.ymSp .ver .dot{box-shadow:none!important}
+.ymSp .pf{background:var(--g)!important;box-shadow:none!important}
+.ymSp .pb{height:2px!important;background:rgba(255,255,255,.08)!important}
 </style>
 </head>
 <body>
@@ -101,7 +113,7 @@ label{display:block;color:var(--mut);font-size:11px;margin:8px 0 3px;text-transf
    <div class="tg">ESTÚDIO DE TRANSMISSÃO AO VIVO</div>
    <div class="by">SarTech Solutions</div>
   </div>
-  <div class="ver"><span class="dot"></span>VERSÃO <b>1.0.5</b></div>
+  <div class="ver"><span class="dot"></span>VERSÃO <b>1.0.7</b></div>
   <div class="live"><span></span>AO VIVO</div>
   <div class="pb"><div class="pf"></div></div>
   <div class="st"><span>Iniciando o estúdio…</span><span>Preparando câmeras e áudio…</span><span>Carregando seus projetos…</span><span>Tudo pronto!</span></div>
@@ -152,6 +164,7 @@ body{padding:0;overflow:hidden}
 .icard{flex:0 0 172px;background:var(--panel2);border:1px solid var(--line);display:flex;flex-direction:column;cursor:pointer;overflow:hidden}
 .icard .ih{display:flex;gap:6px;padding:2px 6px;font-size:11px;font-weight:700;background:#1d2427}
 .icard .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icard.empty{background:transparent;border:2px dashed #3a4a50;color:var(--mut)}.icard.empty:hover,.icard.empty.over,.icard.empty:focus{border-color:var(--g2);color:var(--tx);outline:none}.icard.empty .ih{background:transparent;color:var(--mut)}.icard.empty .eb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:12px;padding:10px 6px;min-height:96px}.icard.empty .pl{font-size:30px;line-height:1;color:var(--g2)}.icard.empty small{font-size:10px;opacity:.7}
 .icard canvas{width:100%;aspect-ratio:16/9;background:#000;display:block}
 .icard .ir,.icard .ir2{display:flex;gap:2px;padding:2px}
 .icard button{flex:1;padding:3px 0;font-size:10px;border-radius:3px;min-width:0}
@@ -305,7 +318,7 @@ body{padding:0;overflow:hidden}
           <div style="flex:1;min-width:260px">
             <label style="display:flex;gap:6px;align-items:center;margin-top:0"><input type="checkbox" id="vOn" style="width:auto"> Ligar a saída vertical</label>
             <label>O que aparece no vertical</label>
-            <select id="vSrc"><option value="prog">Programa (o que está no ar)</option></select>
+            <select id="vSrc"><option value="prog">Ao vivo (acompanha as trocas de câmera do programa)</option></select>
             <label>Como encaixar o vídeo</label>
             <select id="vMode"><option value="fit">Caber inteiro (não corta, sobram faixas em cima e embaixo)</option><option value="fill">Preencher a tela (corta as laterais)</option></select>
             <label>Fundo das faixas</label>
@@ -322,6 +335,15 @@ body{padding:0;overflow:hidden}
           </div>
         </div>
         <div id="vPre" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button data-v="fit">Caber inteiro</button><button data-v="center">Preencher: centro</button><button data-v="left">Preencher: lado esquerdo</button><button data-v="right">Preencher: lado direito</button><button data-v="face">Aproximar (rosto)</button></div>
+      </div>
+      <div class="card">
+        <h3>Imagens do fundo e das faixas (cima e embaixo)</h3>
+        <p style="color:var(--mut);font-size:12px;margin:0 0 6px">Adicione uma ou várias imagens para compor o vertical: uma imagem de <b>fundo total</b>, imagens nas <b>faixas de cima e/ou de baixo</b> (onde sobra espaço quando o vídeo está em "Caber inteiro") ou posição livre. Cada imagem pode ser desfocada, ficar transparente e ir <b>atrás</b> ou <b>na frente</b> do vídeo ao vivo.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <select id="vlPos" style="flex:1;min-width:180px"><option value="full">Colocar como: fundo total</option><option value="top">Colocar como: faixa de cima</option><option value="bottom">Colocar como: faixa de baixo</option><option value="both">Colocar como: cima e embaixo (a mesma imagem)</option><option value="free">Colocar como: posição livre</option></select>
+          <button class="pri" id="vlAdd">Adicionar imagem…</button><input type="file" id="vlFile" accept="image/*" multiple style="display:none">
+        </div>
+        <div id="vlList" style="margin-top:8px"></div>
       </div>
       <div class="card">
         <h3>Gravar o vertical</h3>
@@ -579,7 +601,9 @@ function meterLoop(){
 }
 
 /* ---------- fontes ---------- */
-function addSource(o){const s={id:nextId++,gain:null,...o};sources.push(s);renderSources();if(!preview.a){preview.a=s.id;syncSel()}return s}
+function addSource(o){const s={id:nextId++,gain:null,...o};sources.push(s);renderSources();if(!preview.a){preview.a=s.id;syncSel()}
+  if(!program.a&&s.el&&(s.el instanceof HTMLVideoElement||s.el instanceof HTMLCanvasElement||s.el instanceof HTMLImageElement)&&s.type!=='miss')program={layout:'full',a:s.id,b:null};
+  return s}
 function renderSources(){
   const l=$('#srcList');l.innerHTML='';
   sources.forEach((s,i)=>{
@@ -601,6 +625,13 @@ function renderSources(){
     };
     d.ondblclick=e=>{if(!e.target.closest('button'))openCfg(s,'pos')};
     l.appendChild(d)});
+  if(!sources.length){
+    const e=document.createElement('div');e.className='icard empty';e.id='emptyCard';e.tabIndex=0;
+    e.innerHTML='<div class="ih"><b>1</b><span class="nm">Entrada vazia</span></div><div class="eb"><div class="pl">+</div><div>Clique aqui para adicionar<br>câmera, imagem, vídeo…</div><small>ou arraste um arquivo para cá</small></div>';
+    e.onclick=()=>$('#bAdd').click();e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();$('#bAdd').click()}};
+    e.ondragover=ev=>{ev.preventDefault();e.classList.add('over')};e.ondragleave=()=>e.classList.remove('over');
+    e.ondrop=ev=>{ev.preventDefault();e.classList.remove('over');const fs=ev.dataTransfer&&ev.dataTransfer.files;if(fs&&fs.length){try{$('#fileIn').files=fs;$('#fileIn').dispatchEvent(new Event('change'))}catch(_){toast('Use Adicionar Entrada para escolher o arquivo.')}}};
+    l.appendChild(e)}
   $('#nSrc').textContent=sources.length+' fontes';
   syncSel();if(typeof refreshOvl==='function')refreshOvl();
 }
@@ -1285,8 +1316,7 @@ async function phoneCf(name,whep){
 }
 
 /* ---------- início ---------- */
-addSource(demoSource(++demoN));addSource(demoSource(++demoN));
-preview.a=sources[0].id;preview.b=sources[1].id;program={...preview};preview.a=sources[1].id;preview.b=sources[0].id;syncSel();
+renderSources();
 
 (function(){const sel=$('#outRes');if(!sel)return;
   const apply=(v)=>{const [w,h]=v.split('x').map(Number);OW=w;OH=h;prog.width=w;prog.height=h};
@@ -1489,6 +1519,24 @@ const vApplyRes=()=>{const [w,h]=VS.res.split('x').map(Number);if(vOut.width!==w
 vApplyRes();
 const vAxis=(size,canvas,p)=>(canvas-size)/2+p/100*Math.abs(size-canvas)/2;
 const vGeo=(sw,sh)=>{const Wv=vOut.width,Hv=vOut.height,base=VS.mode==='fit'?Wv/sw:Hv/sh,sc=base*VS.zoom/100,dw=sw*sc,dh=sh*sc;return{Wv,Hv,dw,dh,x:vAxis(dw,Wv,VS.px),y:vAxis(dh,Hv,VS.py)}};
+const VL=[];
+function vlMake(o){const L=Object.assign({id:'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:'Imagem',src:'',x:0,y:0,w:100,h:100,fit:'cover',blur:0,op:100,z:'back'},o);L.el=new Image();L.el.onload=()=>{L.key=''};L.el.src=L.src;return L}
+try{JSON.parse(localStorage.getItem('ym_vert_img')||'[]').forEach(o=>VL.push(vlMake(o)))}catch(_){}
+function vlSave(){try{localStorage.setItem('ym_vert_img',JSON.stringify(VL.map(L=>({id:L.id,name:L.name,src:L.src,x:L.x,y:L.y,w:L.w,h:L.h,fit:L.fit,blur:L.blur,op:L.op,z:L.z}))))}catch(_){toast('As imagens são grandes demais para ficarem salvas; valem só até fechar o programa.')}}
+function vlDraw(L){
+  if(!L.el.complete||!L.el.naturalWidth)return;
+  const Wv=vOut.width,Hv=vOut.height,k=Wv/720;
+  const px=Math.round(L.x/100*Wv),py=Math.round(L.y/100*Hv),pw=Math.max(1,Math.round(L.w/100*Wv)),ph=Math.max(1,Math.round(L.h/100*Hv));
+  const m=Math.ceil(L.blur*k*2),key=[pw,ph,L.fit,L.blur,Wv].join('|');
+  if(L.key!==key){
+    const c=L.cache||(L.cache=document.createElement('canvas'));c.width=pw+2*m;c.height=ph+2*m;const x=c.getContext('2d');
+    const iw=L.el.naturalWidth,ih=L.el.naturalHeight,sc=L.fit==='cover'?Math.max(c.width/iw,c.height/ih):Math.min(pw/iw,ph/ih);
+    x.clearRect(0,0,c.width,c.height);x.filter=L.blur?'blur('+(L.blur*k)+'px)':'none';
+    x.drawImage(L.el,(c.width-iw*sc)/2,(c.height-ih*sc)/2,iw*sc,ih*sc);x.filter='none';L.key=key;
+  }
+  vx.save();vx.beginPath();vx.rect(px,py,pw,ph);vx.clip();vx.globalAlpha=Math.max(0,Math.min(1,L.op/100));
+  vx.drawImage(L.cache,m,m,pw,ph,px,py,pw,ph);vx.restore();
+}
 function drawVert(){
   const open=openP==='vert';
   if(!VS.on&&!open&&!vRec&&!vLive)return;
@@ -1500,7 +1548,9 @@ function drawVert(){
     if(VS.bg==='blur'){const k=Math.max(72/sw,128/sh);vbx.drawImage(src,(72-sw*k)/2,(128-sh*k)/2,sw*k,sh*k);vx.imageSmoothingEnabled=true;vx.drawImage(vBgCv,0,0,g.Wv,g.Hv);vx.fillStyle='rgba(0,0,0,.35)';vx.fillRect(0,0,g.Wv,g.Hv)}
     else{vx.fillStyle=VS.bg==='color'?VS.bgc:'#000';vx.fillRect(0,0,g.Wv,g.Hv)}
   }
+  VL.forEach(L=>{if(L.z==='back')vlDraw(L)});
   vx.drawImage(src,g.x,g.y,g.dw,g.dh);
+  VL.forEach(L=>{if(L.z!=='back')vlDraw(L)});
   if(open){const pv2=$('#vPv');if(pv2){const c=pv2.getContext('2d');c.drawImage(vOut,0,0,pv2.width,pv2.height);
     if(VS.guide){c.strokeStyle='rgba(255,210,0,.85)';c.setLineDash([5,4]);c.lineWidth=1;const t=pv2.height*.12,b=pv2.height*.78;c.beginPath();c.moveTo(0,t);c.lineTo(pv2.width,t);c.moveTo(0,b);c.lineTo(pv2.width,b);c.stroke();c.setLineDash([]);c.fillStyle='rgba(255,210,0,.9)';c.font='10px sans-serif';c.fillText('topo do Instagram',4,t-3);c.fillText('comentários / botões',4,b+11)}}}
 }
@@ -1510,7 +1560,7 @@ function vSync(){
   $('#vZv').textContent=VS.zoom+'%';$('#vXv').textContent=Math.round(VS.px);$('#vYv').textContent=Math.round(VS.py);
   $('#vBgC').style.display=VS.bg==='color'?'':'none';
 }
-function vFillSrc(){const sel=$('#vSrc'),cur=VS.src;sel.innerHTML='<option value="prog">Programa (o que está no ar)</option>'+sources.map(s=>`<option value="${s.id}">${String(s.name||('Entrada '+s.id)).replace(/[<>&"]/g,'')}</option>`).join('');sel.value=[...sel.options].some(o=>o.value===String(cur))?cur:'prog';VS.src=sel.value}
+function vFillSrc(){const sel=$('#vSrc'),cur=VS.src;sel.innerHTML='<option value="prog">Ao vivo (acompanha as trocas de câmera do programa)</option>'+sources.map(s=>`<option value="${s.id}">${String(s.name||('Entrada '+s.id)).replace(/[<>&"]/g,'')}</option>`).join('');sel.value=[...sel.options].some(o=>o.value===String(cur))?cur:'prog';VS.src=sel.value}
 vFillSrc();vSync();$('#vUrl').value=VS.url||'';$('#vBr').value=String(VS.vbr||3500);
 setInterval(()=>{if(openP==='vert'&&document.activeElement!==$('#vSrc')){const n=sources.map(s=>s.id+'|'+s.name).join(',');if(vFillSrc.n!==n){vFillSrc.n=n;vFillSrc()}}},1500);
 const vSet=(k,v)=>{VS[k]=v;vSync();vSave()};
@@ -1534,6 +1584,30 @@ document.querySelectorAll('#vPre button').forEach(b=>b.onclick=()=>{const k=b.da
   const end=()=>{if(d){d=null;pv2.style.cursor='grab';vSave()}};pv2.addEventListener('pointerup',end);pv2.addEventListener('pointercancel',end);
   pv2.addEventListener('wheel',e=>{e.preventDefault();VS.zoom=Math.max(100,Math.min(400,VS.zoom+(e.deltaY<0?8:-8)));vSync();vSave()},{passive:false});
 })();
+const VLP={full:[0,0,100,100,'back'],top:[0,0,100,30,'front'],bottom:[0,70,100,30,'front']};
+function vlRender(){
+  const B=$('#vlList');if(!VL.length){B.innerHTML='<div style="color:var(--mut);font-size:12px">Nenhuma imagem ainda. Escolha como colocar e clique em <b>Adicionar imagem…</b></div>';return}
+  const rg=(k,l,min,max,v,u)=>`<label style="margin-top:6px">${l}: <span class="vlv" data-k="${k}" style="color:var(--tx);text-transform:none">${Math.round(v)}${u||''}</span></label><input type="range" data-k="${k}" min="${min}" max="${max}" value="${v}">`;
+  B.innerHTML=VL.map((L,i)=>`<div class="vl" data-i="${i}" style="border:1px solid #2b3438;border-radius:6px;padding:8px;margin-top:6px">
+    <div style="display:flex;gap:6px;align-items:center"><img src="${L.src}" style="width:44px;height:44px;object-fit:cover;border-radius:4px;background:#000"><input data-k="name" value="${String(L.name).replace(/[<>&"]/g,'')}" style="flex:1"><button data-a="up" title="Subir (desenha depois)">↑</button><button data-a="dn" title="Descer">↓</button><button data-a="del" title="Remover">✕</button></div>
+    <div style="display:flex;gap:6px;margin-top:6px"><select data-k="z" style="flex:1"><option value="back" ${L.z==='back'?'selected':''}>Atrás do vídeo ao vivo</option><option value="front" ${L.z!=='back'?'selected':''}>Na frente do vídeo ao vivo</option></select><select data-k="fit" style="flex:1"><option value="cover" ${L.fit==='cover'?'selected':''}>Preencher o espaço (corta)</option><option value="contain" ${L.fit==='contain'?'selected':''}>Caber inteira</option></select></div>
+    ${rg('blur','Desfoque',0,40,L.blur)}${rg('op','Transparência (100 = sólida)',0,100,L.op,'%')}
+    <details style="margin-top:6px"><summary style="cursor:pointer;color:var(--mut);font-size:12px">Posição e tamanho (em % da tela vertical)</summary>${rg('x','Esquerda',0,100,L.x,'%')}${rg('y','Topo',0,100,L.y,'%')}${rg('w','Largura',1,100,L.w,'%')}${rg('h','Altura',1,100,L.h,'%')}</details></div>`).join('');
+}
+$('#vlList').addEventListener('input',e=>{const r=e.target.closest('.vl');if(!r)return;const L=VL[+r.dataset.i],k=e.target.dataset.k;if(!k)return;
+  if(['blur','op','x','y','w','h'].includes(k)){L[k]=+e.target.value;const sp=r.querySelector('.vlv[data-k='+k+']');if(sp)sp.textContent=Math.round(L[k])+(k==='blur'?'':'%')}
+  else L[k]=e.target.value;if(k==='fit')L.key='';vlSave()});
+$('#vlList').addEventListener('click',e=>{const a=e.target.dataset.a,r=e.target.closest('.vl');if(!a||!r)return;const i=+r.dataset.i;
+  if(a==='del')VL.splice(i,1);else if(a==='up'&&i<VL.length-1)[VL[i],VL[i+1]]=[VL[i+1],VL[i]];else if(a==='dn'&&i>0)[VL[i],VL[i-1]]=[VL[i-1],VL[i]];vlSave();vlRender()});
+$('#vlAdd').onclick=()=>$('#vlFile').click();
+const vlRead=f=>new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const m=Math.min(1,1280/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*m);c.height=Math.round(im.naturalHeight*m);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL(f.type==='image/png'?'image/png':'image/jpeg',.88))};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('imagem inválida'))};im.src=u});
+$('#vlFile').onchange=async e=>{const files=[...e.target.files];e.target.value='';let pos=$('#vlPos').value;
+  for(let n=0;n<files.length;n++){try{const src=await vlRead(files[n]),nm=files[n].name.replace(/\.[^.]+$/,'').slice(0,40);let p=pos;
+    if(p==='both'){VL.push(vlMake({name:nm+' (cima)',src,x:0,y:0,w:100,h:30,z:'front'}));VL.push(vlMake({name:nm+' (baixo)',src,x:0,y:70,w:100,h:30,z:'front'}))}
+    else{if(files.length>1&&pos==='top'&&n===1)p='bottom';const q=VLP[p]||[10,10,80,30,'front'];VL.push(vlMake({name:nm,src,x:q[0],y:q[1],w:q[2],h:q[3],z:q[4]}))}
+  }catch(err){toast('Não consegui abrir a imagem: '+(err.message||err))}}
+  vlSave();vlRender();if(files.length&&!VS.on){VS.on=true;vSync()}};
+vlRender();
 function getVOut(){ensureAudio();if(!vOutStream)vOutStream=new MediaStream([...vOut.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]);return vOutStream}
 $('#vRecBtn').onclick=()=>{
   if(vRec){vRec.stop();return}
@@ -1567,7 +1641,7 @@ $('#vRecBtn').onclick=()=>{
     }catch(e){await D.streamStop('v');vEnd();out('Erro: '+esc(e.message||e))}
   };
 })();
-window.__ymVert={VS,vOut,get live(){return !!vLive}};
+window.__ymVert={VS,VL,vOut,get live(){return !!vLive}};
 
 /* ---------- programa instalado (Windows): transmissão direta, versão e atualização ---------- */
 (function(){const D=window.youmixDesktop;if(!D)return;
