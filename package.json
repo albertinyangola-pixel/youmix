@@ -1,9 +1,9 @@
 {
   "name": "youmix",
   "productName": "YouMix",
-  "version": "1.0.12",
-  "description": "YouMix - estúdio de transmissão ao vivo (SarTech Solutions)",
-  "author": "SarTech Solutions",
+  "version": "1.0.13",
+  "description": "YouMix - estúdio de transmissão ao vivo",
+  "author": "Albertiny",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -21,7 +21,7 @@
   "build": {
     "appId": "br.com.sartech.youmix",
     "productName": "YouMix",
-    "copyright": "SarTech Solutions",
+    "copyright": "Albertiny",
     "directories": { "output": "dist" },
     "files": ["main.js", "preload.js", "stream.js", "stats.js", "extras.js", "splash.html", "app/**/*", "package.json"],
     "asarUnpack": ["node_modules/ffmpeg-static/**"],
