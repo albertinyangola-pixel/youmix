@@ -253,6 +253,9 @@ body{padding:0;overflow:hidden}
       <label>Qualidade (velocidade de envio por destino)</label>
       <select id="dkBr"><option value="2500">2.500 kbps (720p, internet fraca)</option><option value="4500" selected>4.500 kbps (720p bom)</option><option value="6000">6.000 kbps (1080p)</option><option value="9000">9.000 kbps (1080p alta)</option><option value="13000">13.000 kbps (1440p/4K)</option></select>
       <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="dkNv" checked style="width:auto"> Usar a placa de vídeo NVIDIA para codificar, se tiver</label>
+      <label>Placa de rede (por onde o vídeo sai)</label>
+      <div style="display:flex;gap:6px"><select id="dkNet" style="flex:1"><option value="">Automática (o Windows escolhe)</option></select><button id="dkNetR" title="Atualizar a lista de placas de rede">↻</button></div>
+      <div id="dkNetI" style="color:var(--mut);font-size:11px;margin-top:3px"></div>
       <button class="live" id="dkBtn" style="width:100%;margin-top:10px">Iniciar transmissão direta</button>
       <div id="dkOut" style="margin-top:8px;color:var(--mut);font-size:12px">Parado.</div>
     </div>
@@ -1234,7 +1237,15 @@ new MutationObserver(()=>{$('#bRec').classList.toggle('live',$('#pRec').classLis
   let dests=[];try{dests=JSON.parse(localStorage.getItem('ym_dk')||'[]')}catch(_){}
   if(!dests.length)dests=[{on:true,pre:'yt',name:'YouTube',url:PRE.yt[1],key:''}];
   try{const q=localStorage.getItem('ym_dkbr');if(q)$('#dkBr').value=q;const nv=localStorage.getItem('ym_dknv');if(nv!==null)$('#dkNv').checked=nv==='1'}catch(_){}
-  const save=()=>{try{localStorage.setItem('ym_dk',JSON.stringify(dests));localStorage.setItem('ym_dkbr',$('#dkBr').value);localStorage.setItem('ym_dknv',$('#dkNv').checked?'1':'0')}catch(_){}};
+  let netSel='';try{netSel=localStorage.getItem('ym_dknet')||''}catch(_){}
+  async function loadNets(){
+    let list=[];try{list=await D.netList()}catch(_){}
+    const sel=$('#dkNet');sel.innerHTML='<option value="">Automática (o Windows escolhe)</option>'+list.map(n=>`<option value="${esc(n.name)}">${esc(n.name)} — ${esc(n.address)}</option>`).join('');
+    if(netSel&&!list.some(n=>n.name===netSel))sel.insertAdjacentHTML('beforeend',`<option value="${esc(netSel)}">${esc(netSel)} — desconectada</option>`);
+    sel.value=netSel;
+    $('#dkNetI').textContent=list.length?(list.length+' placa(s) de rede com internet encontrada(s).'):'Nenhuma placa de rede ativa encontrada.';
+  }
+  const save=()=>{try{localStorage.setItem('ym_dknet',netSel);localStorage.setItem('ym_dk',JSON.stringify(dests));localStorage.setItem('ym_dkbr',$('#dkBr').value);localStorage.setItem('ym_dknv',$('#dkNv').checked?'1':'0')}catch(_){}};
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   function draw(){
     $('#dkDests').innerHTML=dests.map((d,i)=>`<div class="dk" data-i="${i}" style="border:1px solid #2b3438;border-radius:6px;padding:6px;margin-top:6px">
@@ -1251,6 +1262,7 @@ new MutationObserver(()=>{$('#bRec').classList.toggle('live',$('#pRec').classLis
   $('#dkDests').addEventListener('click',e=>{if(!e.target.classList.contains('dkDel'))return;const r=e.target.closest('.dk');dests.splice(+r.dataset.i,1);draw();save()});
   $('#dkAdd').onclick=()=>{dests.push({on:true,pre:'ot',name:'Outro',url:'',key:''});draw();save()};
   $('#dkBr').onchange=save;$('#dkNv').onchange=save;
+  $('#dkNet').onchange=()=>{netSel=$('#dkNet').value;save()};$('#dkNetR').onclick=loadNets;loadNets();
   const out=h=>$('#dkOut').innerHTML=h;
   function dkEnd(){dkRec=null;$('#pLive').className='pill';$('#pLive').textContent='OFFLINE';$('#dkBtn').textContent='Iniciar transmissão direta';$('#dkBtn').disabled=false;timerUpdate()}
   D.onStreamStatus(s=>{if(dkRec)out(`<b style="color:var(--g2)">No ar</b> em ${s.destinos} destino(s)<br>Envio: ${s.kbps?Math.round(s.kbps)+' kbps':'alvo '+s.alvo+' kbps'} · ${Math.round(s.fps)} quadros/s · velocidade ${s.speed.toFixed(2)}x<br>Codificador: ${esc(s.encoder)}${s.speed<0.97?'<br><span style="color:#f08a1c">Atenção: o computador não está conseguindo acompanhar. Baixe a qualidade ou a resolução de saída.</span>':''}`)});
@@ -1261,7 +1273,7 @@ new MutationObserver(()=>{$('#bRec').classList.toggle('live',$('#pRec').classLis
     if($('#pRec').classList.contains('rec')){/* gravação local pode continuar em paralelo */}
     $('#dkBtn').disabled=true;out('Conectando…');
     const vbr=+$('#dkBr').value;
-    const r=await D.streamStart({dests:act.map(d=>({name:d.name,url:d.url,key:d.key})),vbr,fps:30,nvenc:$('#dkNv').checked});
+    const r=await D.streamStart({dests:act.map(d=>({name:d.name,url:d.url,key:d.key})),vbr,fps:30,nvenc:$('#dkNv').checked,netName:$('#dkNet').value||''});
     if(!r.ok){out('Erro: '+esc(r.error));$('#dkBtn').disabled=false;return}
     try{
       const st=getOut();const mt=['video/webm;codecs=vp8,opus','video/webm;codecs=vp9,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
