@@ -1,0 +1,111 @@
+const { app, BrowserWindow, ipcMain, session, desktopCapturer, dialog, shell, Menu } = require('electron');
+const path = require('path');
+const { startStream } = require('./stream');
+const stats = require('./stats');
+let autoUpdater = null;
+try { autoUpdater = require('electron-updater').autoUpdater; } catch (_) {}
+
+let win = null, stream = null;
+
+function ffmpegPath() {
+  let p = require('ffmpeg-static');
+  return p.replace('app.asar' + path.sep, 'app.asar.unpacked' + path.sep).replace('app.asar/', 'app.asar.unpacked/');
+}
+
+const lock = app.requestSingleInstanceLock();
+if (!lock) { app.quit(); }
+else app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
+
+function send(ch, data) { if (win && !win.isDestroyed()) win.webContents.send(ch, data); }
+
+function createWindow() {
+  win = new BrowserWindow({
+    width: 1500, height: 900, minWidth: 1100, minHeight: 700,
+    backgroundColor: '#0e1214', title: 'YouMix', autoHideMenuBar: true,
+    icon: path.join(__dirname, 'build', 'icon.png'),
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, backgroundThrottling: false }
+  });
+  Menu.setApplicationMenu(null);
+  win.loadFile(path.join(__dirname, 'app', 'index.html'));
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^https?:/i.test(url)) { shell.openExternal(url); return { action: 'deny' }; }
+    return { action: 'allow', overrideBrowserWindowOptions: { autoHideMenuBar: true, backgroundColor: '#000000' } };
+  });
+  win.on('close', e => {
+    if (stream && stream.running) {
+      const r = dialog.showMessageBoxSync(win, { type: 'warning', buttons: ['Continuar transmitindo', 'Fechar e encerrar'], defaultId: 0, cancelId: 0, title: 'YouMix', message: 'A transmissão está no ar.', detail: 'Se fechar agora, a transmissão será encerrada.' });
+      if (r === 0) e.preventDefault();
+    }
+  });
+  win.on('closed', () => { win = null; if (stream) { try { stream.stop(); } catch (_) {} stream = null; } });
+}
+
+function setupPermissions() {
+  const ses = session.defaultSession;
+  ses.setPermissionRequestHandler((wc, perm, cb) => cb(['media', 'display-capture', 'clipboard-sanitized-write', 'fullscreen', 'audioCapture', 'videoCapture', 'mediaKeySystem'].includes(perm)));
+  ses.setPermissionCheckHandler(() => true);
+  // Captura de tela / janela
+  ses.setDisplayMediaRequestHandler(async (_req, cb) => {
+    try {
+      const screens = await desktopCapturer.getSources({ types: ['screen'] });
+      const labels = screens.map((s, i) => s.name || ('Tela ' + (i + 1)));
+      const r = await dialog.showMessageBox(win, { type: 'question', title: 'Captura de tela', message: 'O que você quer capturar?', buttons: [...labels, 'Uma janela…', 'Cancelar'], cancelId: labels.length + 1, defaultId: 0, noLink: true });
+      if (r.response < screens.length) return cb({ video: screens[r.response], audio: 'loopback' });
+      if (r.response === screens.length) {
+        const wins = (await desktopCapturer.getSources({ types: ['window'] })).filter(w => w.name).slice(0, 15);
+        if (!wins.length) return cb({});
+        const r2 = await dialog.showMessageBox(win, { type: 'question', title: 'Captura de janela', message: 'Escolha a janela:', buttons: [...wins.map(w => w.name.slice(0, 60)), 'Cancelar'], cancelId: wins.length, noLink: true });
+        if (r2.response < wins.length) return cb({ video: wins[r2.response] });
+      }
+      cb({});
+    } catch (e) { cb({}); }
+  });
+}
+
+function setupIpc() {
+  ipcMain.handle('app:version', () => app.getVersion());
+  ipcMain.handle('stats:get', () => stats.get(app));
+
+  ipcMain.handle('stream:start', (_e, cfg) => {
+    if (stream && stream.running) return { ok: false, error: 'Já existe uma transmissão no ar.' };
+    try {
+      stream = startStream(cfg, ffmpegPath(), s => send('stream:status', s), r => { stream = null; send('stream:ended', r); });
+      return { ok: true };
+    } catch (e) { return { ok: false, error: e.message }; }
+  });
+  ipcMain.on('stream:chunk', (_e, buf) => { if (stream) stream.write(Buffer.from(buf)); });
+  ipcMain.handle('stream:stop', () => { if (stream) stream.stop(); return true; });
+
+  ipcMain.handle('update:check', async () => {
+    if (!autoUpdater || !app.isPackaged) return { ok: false, msg: 'A atualização automática só funciona no programa instalado.' };
+    try { const r = await autoUpdater.checkForUpdates(); return { ok: true, version: r && r.updateInfo && r.updateInfo.version }; }
+    catch (e) { return { ok: false, msg: String(e.message || e).slice(0, 200) }; }
+  });
+  ipcMain.handle('update:install', () => { if (autoUpdater) autoUpdater.quitAndInstall(false, true); });
+}
+
+function setupUpdater() {
+  if (!autoUpdater || !app.isPackaged) return;
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.on('checking-for-update', () => send('update:status', { state: 'checking' }));
+  autoUpdater.on('update-available', i => send('update:status', { state: 'available', version: i.version }));
+  autoUpdater.on('update-not-available', () => send('update:status', { state: 'none' }));
+  autoUpdater.on('download-progress', p => send('update:status', { state: 'downloading', pct: Math.round(p.percent) }));
+  autoUpdater.on('update-downloaded', i => {
+    send('update:status', { state: 'ready', version: i.version });
+    if (stream && stream.running) return; // nunca interrompe uma transmissão no ar
+    const r = dialog.showMessageBoxSync(win, { type: 'info', buttons: ['Reiniciar agora', 'Depois'], defaultId: 0, cancelId: 1, title: 'YouMix', message: 'Nova versão ' + i.version + ' pronta.', detail: 'Reinicie para instalar. Se escolher "Depois", ela é instalada quando você fechar o programa.' });
+    if (r === 0) autoUpdater.quitAndInstall(false, true);
+  });
+  autoUpdater.on('error', e => send('update:status', { state: 'error', msg: String(e.message || e).slice(0, 160) }));
+  const check = () => autoUpdater.checkForUpdates().catch(() => {});
+  setTimeout(check, 8000);
+  setInterval(check, 3 * 60 * 60 * 1000);
+}
+
+app.whenReady().then(() => {
+  setupPermissions(); setupIpc(); createWindow(); setupUpdater();
+  app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) createWindow(); });
+});
+app.on('window-all-closed', () => app.quit());
