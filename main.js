@@ -20,8 +20,25 @@ else app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.res
 
 function send(ch, data) { if (win && !win.isDestroyed()) win.webContents.send(ch, data); }
 
+let splash = null;
+function showSplash() {
+  try {
+    splash = new BrowserWindow({
+      width: 640, height: 360, frame: false, transparent: false, backgroundColor: '#070a0a', resizable: false, movable: false, minimizable: false,
+      maximizable: false, fullscreenable: false, center: true, alwaysOnTop: true, skipTaskbar: true, show: false, hasShadow: true,
+      webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false }
+    });
+    splash.once('ready-to-show', () => { if (splash) splash.show(); });
+    splash.on('closed', () => { splash = null; });
+    splash.loadFile(path.join(__dirname, 'splash.html'));
+  } catch (_) { splash = null; }
+}
+
 function createWindow() {
+  const t0 = Date.now();
+  showSplash();
   win = new BrowserWindow({
+    show: false,
     width: 1500, height: 900, minWidth: 1100, minHeight: 700,
     backgroundColor: '#0e1214', title: 'YouMix', autoHideMenuBar: true,
     icon: path.join(__dirname, 'build', 'icon.png'),
@@ -29,6 +46,14 @@ function createWindow() {
   });
   Menu.setApplicationMenu(null);
   win.loadFile(path.join(__dirname, 'app', 'index.html'));
+  let shown = false;
+  const reveal = () => {
+    if (shown || !win || win.isDestroyed()) return; shown = true;
+    const wait = Math.max(0, 5700 - (Date.now() - t0));
+    setTimeout(() => { if (splash) { splash.close(); splash = null; } if (win && !win.isDestroyed()) { win.show(); win.focus(); } }, wait);
+  };
+  win.once('ready-to-show', reveal);
+  setTimeout(reveal, 15000);
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https?:/i.test(url)) { shell.openExternal(url); return { action: 'deny' }; }
     return { action: 'allow', overrideBrowserWindowOptions: { autoHideMenuBar: true, backgroundColor: '#000000' } };

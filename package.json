@@ -1,7 +1,7 @@
 {
   "name": "youmix",
   "productName": "YouMix",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "YouMix - estúdio de transmissão ao vivo (SarTech Solutions)",
   "author": "SarTech Solutions",
   "main": "main.js",
@@ -23,7 +23,7 @@
     "productName": "YouMix",
     "copyright": "SarTech Solutions",
     "directories": { "output": "dist" },
-    "files": ["main.js", "preload.js", "stream.js", "stats.js", "extras.js", "app/**/*", "package.json"],
+    "files": ["main.js", "preload.js", "stream.js", "stats.js", "extras.js", "splash.html", "app/**/*", "package.json"],
     "asarUnpack": ["node_modules/ffmpeg-static/**"],
     "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png" },
     "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "perMachine": false, "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "YouMix" },
