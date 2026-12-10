@@ -7,7 +7,7 @@ const ex = require('./extras');
 let autoUpdater = null;
 try { autoUpdater = require('electron-updater').autoUpdater; } catch (_) {}
 
-let win = null, stream = null;
+let win = null, stream = null, vstream = null;
 
 function ffmpegPath() {
   let p = require('ffmpeg-static');
@@ -59,12 +59,12 @@ function createWindow() {
     return { action: 'allow', overrideBrowserWindowOptions: { autoHideMenuBar: true, backgroundColor: '#000000' } };
   });
   win.on('close', e => {
-    if (stream && stream.running) {
+    if ((stream && stream.running) || (vstream && vstream.running)) {
       const r = dialog.showMessageBoxSync(win, { type: 'warning', buttons: ['Continuar transmitindo', 'Fechar e encerrar'], defaultId: 0, cancelId: 0, title: 'YouMix', message: 'A transmissão está no ar.', detail: 'Se fechar agora, a transmissão será encerrada.' });
       if (r === 0) e.preventDefault();
     }
   });
-  win.on('closed', () => { win = null; if (stream) { try { stream.stop(); } catch (_) {} stream = null; } });
+  win.on('closed', () => { win = null; if (stream) { try { stream.stop(); } catch (_) {} stream = null; } if (vstream) { try { vstream.stop(); } catch (_) {} vstream = null; } });
 }
 
 function setupPermissions() {
@@ -108,7 +108,8 @@ function setupIpc() {
   ipcMain.handle('net:list', () => listNets());
 
   ipcMain.handle('stream:start', (_e, cfg) => {
-    if (stream && stream.running) return { ok: false, error: 'Já existe uma transmissão no ar.' };
+    const vid = !!(cfg && cfg.id === 'v');
+    if ((vid ? vstream : stream) && (vid ? vstream : stream).running) return { ok: false, error: vid ? 'Já existe uma live vertical no ar.' : 'Já existe uma transmissão no ar.' };
     try {
       cfg = Object.assign({}, cfg);
       if (cfg.netName) {
@@ -116,12 +117,14 @@ function setupIpc() {
         if (!n) return { ok: false, error: 'A placa de rede "' + cfg.netName + '" não está conectada agora. Escolha outra ou use Automática.' };
         cfg.localAddr = n.address;
       }
-      stream = startStream(cfg, ffmpegPath(), s => send('stream:status', s), r => { stream = null; send('stream:ended', r); });
+      const tag = vid ? 'v' : 'main';
+      const h = startStream(cfg, ffmpegPath(), s => send('stream:status', Object.assign({ id: tag }, s)), r => { if (vid) vstream = null; else stream = null; send('stream:ended', Object.assign({ id: tag }, r)); });
+      if (vid) vstream = h; else stream = h;
       return { ok: true };
     } catch (e) { return { ok: false, error: e.message }; }
   });
-  ipcMain.on('stream:chunk', (_e, buf) => { if (stream) stream.write(Buffer.from(buf)); });
-  ipcMain.handle('stream:stop', () => { if (stream) stream.stop(); return true; });
+  ipcMain.on('stream:chunk', (_e, buf, id) => { const h = id === 'v' ? vstream : stream; if (h) h.write(Buffer.from(buf)); });
+  ipcMain.handle('stream:stop', (_e, id) => { const h = id === 'v' ? vstream : stream; if (h) h.stop(); return true; });
 
   ipcMain.handle('ip:start', (_e, c) => { try { ex.ipStart(String(c.id), String(c.url), ffmpegPath(), b => send('ip:frame', { id: c.id, buf: b }), (code, msg) => send('ip:end', { id: c.id, code, msg })); return { ok: true }; } catch (e) { return { ok: false, error: e.message }; } });
   ipcMain.handle('ip:stop', (_e, id) => { ex.ipStop(String(id)); return true; });
@@ -148,7 +151,7 @@ function setupUpdater() {
   autoUpdater.on('download-progress', p => send('update:status', { state: 'downloading', pct: Math.round(p.percent) }));
   autoUpdater.on('update-downloaded', i => {
     send('update:status', { state: 'ready', version: i.version });
-    if (stream && stream.running) return; // nunca interrompe uma transmissão no ar
+    if ((stream && stream.running) || (vstream && vstream.running)) return; // nunca interrompe uma transmissão no ar
     const r = dialog.showMessageBoxSync(win, { type: 'info', buttons: ['Reiniciar agora', 'Depois'], defaultId: 0, cancelId: 1, title: 'YouMix', message: 'Nova versão ' + i.version + ' pronta.', detail: 'Reinicie para instalar. Se escolher "Depois", ela é instalada quando você fechar o programa.' });
     if (r === 0) autoUpdater.quitAndInstall(false, true);
   });
