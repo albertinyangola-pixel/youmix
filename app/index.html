@@ -113,7 +113,7 @@ label{display:block;color:var(--mut);font-size:11px;margin:8px 0 3px;text-transf
    <div class="tg">ESTÚDIO DE TRANSMISSÃO AO VIVO</div>
    <div class="by">Albertiny</div>
   </div>
-  <div class="ver"><span class="dot"></span>VERSÃO <b>1.0.13</b></div>
+  <div class="ver"><span class="dot"></span>VERSÃO <b>1.0.14</b></div>
   <div class="live"><span></span>AO VIVO</div>
   <div class="pb"><div class="pf"></div></div>
   <div class="st"><span>Iniciando o estúdio…</span><span>Preparando câmeras e áudio…</span><span>Carregando seus projetos…</span><span>Tudo pronto!</span></div>
@@ -2563,7 +2563,7 @@ document.querySelector('#bar [data-p=prod]').addEventListener('click',()=>setTim
 
 /* ===== Configurações do estúdio (janela no meio da tela, como o vMix) ===== */
 (function(){
-const S=window.ymSt,DEF=window.ymStDef,YM_VER='1.0.13';
+const S=window.ymSt,DEF=window.ymStDef,YM_VER='1.0.14';
 const save=()=>{try{localStorage.setItem('ym_stg',JSON.stringify(S))}catch(_){}};
 const dark=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return '#0a6b3f';const n=parseInt(m[1],16);const f=.62;return '#'+[n>>16&255,n>>8&255,n&255].map(v=>Math.round(v*f).toString(16).padStart(2,'0')).join('')};
 function stgApply(){
@@ -3091,8 +3091,39 @@ header img,header svg{height:26px;width:auto}
 /* temas */
 html[data-theme=preto]{--bg:#000;--panel:#060708;--panel2:#0b0c0e;--raise:#121418;--line:#1b1e23;--line2:#2a2f37}
 html[data-theme=azul]{--bg:#09111a;--panel:#0e1824;--panel2:#132031;--raise:#1a2b40;--line:#223348;--line2:#31475f}
+
+/* ícones verdes (1.0.14): emojis viram verde e símbolos usam o verde do Mix */
+.ymE{filter:grayscale(1) sepia(1) hue-rotate(100deg) saturate(3.2) brightness(.92);display:inline-block}
+.ymG{color:var(--g2)!important}
+#inSelMenu svg{stroke:var(--g2)!important}
+header svg,.pnl svg,#stg svg,#drawer svg,#cfg svg,#inM svg{stroke:var(--g2)}
 </style>
 
 
+<script>
+/* ícones verdes: envolve emojis e símbolos de botões em <span> para pintar de verde */
+(function(){
+const EMO=/[\u{1F300}-\u{1FAFF}\u23f1\u26bd]\uFE0F?/gu, GLY=/[\u2699\u2715\u21bb\u27f2\u270e\u25b6\u26a0\u25a0\u25b2\u25bc\u25c0\u2191\u2193\u22ef\u25be\u25b4]\uFE0F?/gu;
+const SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,OPTION:1,TITLE:1,INPUT:1,SELECT:1,CANVAS:1};
+let busy=false;
+function wrap(t){
+  const p=t.parentNode;if(!p||SKIP[p.nodeName]||(p.classList&&(p.classList.contains('ymE')||p.classList.contains('ymG'))))return;
+  const s=t.nodeValue;if(!s||(!EMO.test(s)&&!GLY.test(s))){EMO.lastIndex=GLY.lastIndex=0;return}EMO.lastIndex=GLY.lastIndex=0;
+  const re=/([\u{1F300}-\u{1FAFF}\u23f1\u26bd]\uFE0F?)|([\u2699\u2715\u21bb\u27f2\u270e\u25b6\u26a0\u25a0\u25b2\u25bc\u25c0\u2191\u2193\u22ef\u25be\u25b4]\uFE0F?)/gu;
+  const fr=document.createDocumentFragment();let last=0,m;
+  while((m=re.exec(s))){if(m.index>last)fr.appendChild(document.createTextNode(s.slice(last,m.index)));
+    const sp=document.createElement('span');sp.className=m[1]?'ymE':'ymG';sp.textContent=m[0];fr.appendChild(sp);last=m.index+m[0].length}
+  if(last<s.length)fr.appendChild(document.createTextNode(s.slice(last)));
+  p.replaceChild(fr,t)}
+function scan(n){
+  if(n.nodeType===3){wrap(n);return}
+  if(n.nodeType!==1||SKIP[n.nodeName])return;
+  const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT),a=[];let x;while((x=w.nextNode()))a.push(x);a.forEach(wrap)}
+function run(fn){if(busy)return;busy=true;try{fn()}finally{busy=false}}
+run(()=>scan(document.body));
+new MutationObserver(ms=>{if(busy)return;run(()=>{for(const m of ms){
+  if(m.type==='characterData'){wrap(m.target)}else m.addedNodes.forEach(scan)}})}).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
 </body>
 </html>
