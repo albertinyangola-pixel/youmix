@@ -113,7 +113,7 @@ label{display:block;color:var(--mut);font-size:11px;margin:8px 0 3px;text-transf
    <div class="tg">ESTÚDIO DE TRANSMISSÃO AO VIVO</div>
    <div class="by">SarTech Solutions</div>
   </div>
-  <div class="ver"><span class="dot"></span>VERSÃO <b>1.0.10</b></div>
+  <div class="ver"><span class="dot"></span>VERSÃO <b>1.0.11</b></div>
   <div class="live"><span></span>AO VIVO</div>
   <div class="pb"><div class="pf"></div></div>
   <div class="st"><span>Iniciando o estúdio…</span><span>Preparando câmeras e áudio…</span><span>Carregando seus projetos…</span><span>Tudo pronto!</span></div>
@@ -2563,7 +2563,7 @@ document.querySelector('#bar [data-p=prod]').addEventListener('click',()=>setTim
 
 /* ===== Configurações do estúdio (janela no meio da tela, como o vMix) ===== */
 (function(){
-const S=window.ymSt,DEF=window.ymStDef,YM_VER='1.0.10';
+const S=window.ymSt,DEF=window.ymStDef,YM_VER='1.0.11';
 const save=()=>{try{localStorage.setItem('ym_stg',JSON.stringify(S))}catch(_){}};
 const dark=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return '#0a6b3f';const n=parseInt(m[1],16);const f=.62;return '#'+[n>>16&255,n>>8&255,n&255].map(v=>Math.round(v*f).toString(16).padStart(2,'0')).join('')};
 function stgApply(){
@@ -2587,6 +2587,47 @@ function bind(B,id,key,o){o=o||{};const e=q(B,id);if(!e)return;const t=e.type===
 const goPanel=k=>{stgClose();setTimeout(()=>{if(typeof openPanel==='function'&&openP!==k)openPanel(k)},0)};
 let timer=0,cur='exibir';
 const clr=()=>{if(timer){clearInterval(timer);timer=0}};
+/* ----- controlador MIDI e aprender tecla ----- */
+const MM={on:false,maps:[]};try{Object.assign(MM,JSON.parse(localStorage.getItem('ym_midi')||'{}'))}catch(_){}
+if(!Array.isArray(MM.maps))MM.maps=[];MM.maps=MM.maps.filter(m=>m&&typeof m.a==='string').slice(0,64);
+const mmSave=()=>{try{localStorage.setItem('ym_midi',JSON.stringify(MM))}catch(_){}};
+let midi=null,mmLearn=-1,mmLast='',mmRefresh=null,keyLearn=-1,keyRefresh=null;const lastV={};
+const NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const mmName=m=>!m.t?'(sem botão)':(m.t==='note'?'Nota '+NN[m.n%12]+(Math.floor(m.n/12)-1)+' ('+m.n+')':m.t==='cc'?'Botão/knob CC '+m.n:'Fader (pitch bend)')+' · canal '+(m.ch||'qualquer');
+const ACT=[['cut','Cortar'],['trans:0','Transição 1 (Fade)'],['trans:1','Transição 2'],['trans:2','Transição 3'],['trans:3','Transição 4'],['title','Título: ligar/desligar'],['replay','Replay (repetir lance)']]
+  .concat([1,2,3,4,5,6,7,8,9].map(n=>['src:'+n,'Entrada '+n+' no Preview']),[1,2,3,4,5,6,7,8].map(n=>['ovl:'+n,'Sobreposição '+n+' liga/desliga']),[1,2,3,4,5,6,7,8].map(n=>['scene:'+n,'Cena '+n+' no Preview']));
+const MACT=[['mutemaster','Mudo do Master']].concat([1,2,3,4,5,6,7,8].map(n=>['mute:'+n,'Mudo da entrada '+n]));
+const FAD=[['fader:tbar','FADER · Barra T'],['fader:master','FADER · Volume do Master']].concat([1,2,3,4,5,6,7,8].map(n=>['fader:ch:'+n,'FADER · Volume da entrada '+n]));
+const volMap=v=>v<=106?Math.round(v/106*100):Math.round(100+(v-106)/21*50);
+function mmFader(k,v){
+  if(k==='tbar'){const t=$('#tbar');t.value=Math.round(v/127*100);t.dispatchEvent(new Event('input'));return}
+  const a=k==='master'?AX.master:(()=>{const s=sources[(+k.split(':')[1])-1];return s&&AX[s.id]})();if(!a)return;
+  const fd=a.d.querySelector('.fd');fd.value=volMap(v);fd.oninput&&fd.oninput()}
+function mmButton(a){
+  if(a==='mutemaster'){const b=AX.master&&AX.master.d.querySelector('.mu');b&&b.click();return}
+  if(a.startsWith('mute:')){const s=sources[(+a.split(':')[1])-1];const x=s&&AX[s.id]&&AX[s.id].d.querySelector('.m,.mu');x&&x.click();return}
+  const[c,r]=a.split(':');ymAct(c,r)}
+function mmMsg(e){const d=e.data;if(!d||d.length<2)return;const st=d[0],ty=st&0xF0,ch=(st&15)+1;let t,n,v;
+  if(ty===0x90&&d[2]>0){t='note';n=d[1];v=d[2]}else if(ty===0xB0){t='cc';n=d[1];v=d[2]}else if(ty===0xE0){t='pb';n=0;v=Math.round(((d[2]<<7)|d[1])/16383*127)}else return;
+  mmLast=mmName({t,n,ch})+' · valor '+v;
+  if(mmLearn>=0){const m=MM.maps[mmLearn];mmLearn=-1;if(m){m.t=t;m.n=n;m.ch=ch;mmSave();toast('Botão aprendido: '+mmName(m))}mmRefresh&&mmRefresh();return}
+  if(!MM.on){mmRefresh&&mmRefresh(1);return}
+  MM.maps.forEach(m=>{if(m.t!==t||m.n!==n||(m.ch&&m.ch!==ch))return;
+    if(m.a.startsWith('fader:')){if(t!=='note')mmFader(m.a.slice(6),v);return}
+    if(t==='pb')return;const key=t+n+':'+ch;if(t==='cc'){const p=lastV[key]||0;lastV[key]=v;if(!(v>0&&p===0))return}
+    try{mmButton(m.a)}catch(er){console.error('midi',er)}});
+  mmRefresh&&mmRefresh(1)}
+function mmBind(){if(!midi)return;midi.inputs.forEach(i=>{i.onmidimessage=mmMsg})}
+async function mmStart(){
+  if(midi){mmBind();return true}
+  if(!navigator.requestMIDIAccess){toast('Este navegador não tem suporte a MIDI. Use o Chrome ou o programa do Windows.');return false}
+  try{midi=await navigator.requestMIDIAccess({sysex:false})}catch(e){toast('Não consegui acessar o MIDI. Permita o acesso quando o navegador perguntar.');return false}
+  midi.onstatechange=()=>{mmBind();mmRefresh&&mmRefresh()};mmBind();return true}
+window.ymMidiMsg=mmMsg;
+if(MM.on)mmStart();
+addEventListener('keydown',e=>{if(keyLearn<0||['Control','Alt','Shift','Meta'].includes(e.key))return;e.preventDefault();e.stopPropagation();
+  if(e.key==='Escape'){keyLearn=-1;keyRefresh&&keyRefresh();return}
+  const m=MAC[keyLearn];keyLearn=-1;if(m){m.key=keyName(e);macSave();toast('Tecla aprendida: '+m.key)}keyRefresh&&keyRefresh()},true);
 /* ----- abas ----- */
 const TABS=[
 ['exibir','Exibir',B=>{
@@ -2731,20 +2772,49 @@ const TABS=[
 ['atalhos','Atalhos',B=>{
   let sel=-1;const fix=[['Espaço','Cortar (Cut)'],['F ou Enter','Transição 1 (Fade)'],['Q  W  E  R','Transições 1, 2, 3 e 4'],['T','Mostrar/ocultar o título'],['1 a 9','Põe a entrada de mesmo número no Preview'],['Alt + 1 a 8','Liga/desliga a sobreposição'],['Shift + Alt + 1 a 8','Troca a entrada da sobreposição'],['Ctrl + S','Salvar o projeto']];
   const taken=new Set(['space','f','enter','t','q','w','e','r','1','2','3','4','5','6','7','8','9','ctrl+s']);
-  const draw=()=>{B.innerHTML='<div class="stgH">Atalhos do teclado (macros)</div><table class="stgT" id="sg-mt"><tr><th style="width:130px">Tecla</th><th style="width:170px">Nome</th><th>Comandos</th></tr></table><div class="stgBtns"><button id="sg-ad" class="pri">Adicionar</button><button id="sg-cl">Clonar</button><button id="sg-rm2">Remover</button><button id="sg-ed">Editor de macros completo</button></div><p class="stgN">Comandos separados por <b>;</b> — <span class="stgK">cut</span> <span class="stgK">trans:0</span> <span class="stgK">src:2</span> <span class="stgK">title</span> <span class="stgK">ovl:3</span> <span class="stgK">replay</span> <span class="stgK">scene:1</span> <span class="stgK">wait:2000</span>. Exemplo: <span class="stgK">src:2;wait:1000;trans:0</span></p><div class="stgH">Atalhos fixos</div><table class="stgT">'+fix.map(([k,f])=>`<tr><td><span class="stgK">${k}</span></td><td>${f}</td></tr>`).join('')+'</table>';
+  const draw=()=>{B.innerHTML='<div class="stgH">Atalhos do teclado (macros)</div><table class="stgT" id="sg-mt"><tr><th style="width:150px">Tecla</th><th style="width:150px">Nome</th><th>Comandos</th><th style="width:170px">Ação rápida</th></tr></table><div class="stgBtns"><button id="sg-ad" class="pri">Adicionar</button><button id="sg-cl">Clonar</button><button id="sg-rm2">Remover</button><button id="sg-ed">Editor de macros completo</button></div><p class="stgN">Comandos separados por <b>;</b> — <span class="stgK">cut</span> <span class="stgK">trans:0</span> <span class="stgK">src:2</span> <span class="stgK">title</span> <span class="stgK">ovl:3</span> <span class="stgK">replay</span> <span class="stgK">scene:1</span> <span class="stgK">wait:2000</span>. Exemplo: <span class="stgK">src:2;wait:1000;trans:0</span></p><div class="stgH">Atalhos fixos</div><table class="stgT">'+fix.map(([k,f])=>`<tr><td><span class="stgK">${k}</span></td><td>${f}</td></tr>`).join('')+'</table>';
     const tb=q(B,'mt');
     if(!MAC.length){const tr=document.createElement('tr');tr.innerHTML='<td colspan="3" style="color:var(--mut)">Nenhum atalho ainda. Clique em Adicionar.</td>';tb.appendChild(tr)}
     MAC.forEach((m,i)=>{const tr=document.createElement('tr');if(i===sel)tr.className='on';
       const dup=m.key&&(taken.has(m.key.toLowerCase().replace(/\s/g,''))||MAC.some((o,j)=>j!==i&&o.key&&o.key.toLowerCase()===m.key.toLowerCase()));
-      tr.innerHTML=`<td><input type="text" class="k" value="${esc(m.key||'')}" placeholder="F1"${dup?' style="border-color:var(--red)" title="Esta tecla já tem outra função"':''}></td><td><input type="text" class="n" value="${esc(m.name)}"></td><td><input type="text" class="c" value="${esc(m.cmds)}"></td>`;
+      tr.innerHTML=`<td style="white-space:nowrap"><input type="text" class="k" value="${keyLearn===i?'Aperte a tecla…':esc(m.key||'')}" placeholder="F1"${dup?' style="border-color:var(--red)" title="Esta tecla já tem outra função"':''}></td><td><input type="text" class="n" value="${esc(m.name)}"></td><td><input type="text" class="c" value="${esc(m.cmds)}"></td><td><select class="qa"><option value="">escolher…</option>${opt(ACT,'')}</select></td>`;
+      {const kb=document.createElement('button');kb.textContent=keyLearn===i?'Cancelar':'Aprender';kb.title='Clique e aperte a tecla do teclado';kb.onclick=e=>{e.stopPropagation();keyLearn=keyLearn===i?-1:i;draw()};tr.firstChild.appendChild(kb)}
+      tr.querySelector('.qa').onchange=e=>{if(e.target.value){m.cmds=e.target.value;macSave();draw()}};
       tr.onclick=()=>{sel=i;tb.querySelectorAll('tr').forEach(r=>r.classList.remove('on'));tr.classList.add('on')};
-      tr.querySelector('.k').oninput=e=>{m.key=e.target.value.trim();macSave()};tr.querySelector('.n').oninput=e=>{m.name=e.target.value;macSave()};tr.querySelector('.c').oninput=e=>{m.cmds=e.target.value;macSave()};
+      tr.querySelector('.k').oninput=e=>{if(keyLearn===i)return;m.key=e.target.value.trim();macSave()};tr.querySelector('.n').oninput=e=>{m.name=e.target.value;macSave()};tr.querySelector('.c').oninput=e=>{m.cmds=e.target.value;macSave()};
       tr.querySelector('.k').onchange=draw;tb.appendChild(tr)});
     q(B,'ad').onclick=()=>{if(MAC.length>=30)return toast('O máximo são 30 macros.');MAC.push({name:'Macro '+(MAC.length+1),key:'',cmds:'src:1;trans:0'});sel=MAC.length-1;macSave();draw()};
     q(B,'cl').onclick=()=>{if(sel<0||!MAC[sel])return toast('Clique numa linha da lista para escolher qual clonar.');if(MAC.length>=30)return toast('O máximo são 30 macros.');MAC.splice(sel+1,0,{name:MAC[sel].name+' (cópia)',key:'',cmds:MAC[sel].cmds});sel++;macSave();draw()};
     q(B,'rm2').onclick=()=>{if(sel<0||!MAC[sel])return toast('Clique numa linha da lista para escolher qual remover.');MAC.splice(sel,1);sel=-1;macSave();draw()};
     q(B,'ed').onclick=()=>goPanel('prod')};
-  draw()
+  keyRefresh=()=>{if(cur==='atalhos')draw()};draw()
+}],
+['midi','Controlador MIDI',B=>{
+  const draw=(soft)=>{if(!B.isConnected||cur!=='midi')return;
+    if(soft){const l=q(B,'ml');if(l)l.textContent=mmLast||'(ainda nenhuma)';return}
+    const ins=midi?[...midi.inputs.values()]:[];
+    B.innerHTML='<div class="stgH">Controlador MIDI USB</div>'
+     +chk('on','Usar controlador MIDI USB (mesa de som, teclado, pad, Stream Deck MIDI, X-Touch…)',MM.on)
+     +'<table class="stgT"><tr><th>Controlador encontrado</th><th>Estado</th></tr>'+(ins.length?ins.map(i=>`<tr><td>${esc(i.name||'MIDI')}</td><td><span class="pl ${i.state==='connected'?'on':''}">${i.state==='connected'?'conectado':'desconectado'}</span></td></tr>`).join(''):'<tr><td colspan="2" style="color:var(--mut)">'+(MM.on?'Nenhum controlador. Ligue o cabo USB e clique em Atualizar.':'Marque a caixa acima para procurar controladores.')+'</td></tr>')+'</table>'
+     +'<div class="stgBtns"><button id="sg-mr">Atualizar</button></div>'
+     +'<p class="stgN">Última mensagem recebida: <b id="sg-ml">'+esc(mmLast||'(ainda nenhuma)')+'</b></p>'
+     +'<div class="stgH">Botões e faders</div><p class="stgN">Clique em <b>Aprender</b> e aperte o botão (ou mexa o fader) no controlador. Depois escolha o que ele faz.</p>'
+     +'<table class="stgT" id="sg-mm"><tr><th>Botão do controlador</th><th>Ação</th><th style="width:170px"></th></tr></table>'
+     +'<div class="stgBtns"><button class="pri" id="sg-ma">+ Adicionar botão</button><button id="sg-mc">Remover todos</button></div>';
+    const tb=q(B,'mm');
+    if(!MM.maps.length){const tr=document.createElement('tr');tr.innerHTML='<td colspan="3" style="color:var(--mut)">Nenhum botão ainda. Clique em + Adicionar botão.</td>';tb.appendChild(tr)}
+    MM.maps.forEach((m,i)=>{const tr=document.createElement('tr'),L=mmLearn===i;
+      const mac=MAC.map((x,j)=>['macro:'+j,'Macro: '+(x.name||('Macro '+(j+1)))]);
+      const all=ACT.concat(MACT,mac,FAD);
+      tr.innerHTML=`<td>${L?'<b style="color:var(--amb)">Aperte um botão no controlador…</b>':mmName(m)}</td><td><select>${opt(all,m.a)}</select></td><td><button class="le${L?' pri':''}">${L?'Cancelar':'Aprender'}</button> <button class="rm">Remover</button></td>`;
+      tr.querySelector('select').onchange=e=>{m.a=e.target.value;mmSave()};
+      tr.querySelector('.le').onclick=async()=>{if(L){mmLearn=-1;draw();return}if(!MM.on){MM.on=true;mmSave()}if(!await mmStart())return;mmLearn=i;draw()};
+      tr.querySelector('.rm').onclick=()=>{MM.maps.splice(i,1);if(mmLearn===i)mmLearn=-1;mmSave();draw()};tb.appendChild(tr)});
+    q(B,'on').onchange=async e=>{MM.on=e.target.checked;mmSave();if(MM.on){await mmStart()}draw()};
+    q(B,'mr').onclick=async()=>{if(!midi)await mmStart();else mmBind();draw()};
+    q(B,'ma').onclick=()=>{if(MM.maps.length>=64)return toast('O máximo são 64 botões.');MM.maps.push({t:'',n:0,ch:0,a:'cut'});mmSave();draw()};
+    q(B,'mc').onclick=()=>{MM.maps=[];mmLearn=-1;mmSave();draw()}};
+  mmRefresh=draw;draw();if(MM.on&&!midi)mmStart().then(()=>draw())
 }],
 ['ativ','Ativadores',B=>{
   B.innerHTML='<div class="stgH">Ativadores (triggers) '+soon+'</div><p class="stgN">Aqui vão ficar as regras do tipo “quando acontecer X, faça Y”: por exemplo, quando uma entrada for ao ar, ligar o título; quando a transmissão começar, rodar uma macro.</p><p class="stgN">Por enquanto, para automatizar use as macros em <b>Atalhos</b> e o <b>Scripting</b>.</p><div class="stgBtns"><button id="sg-t1">Ir para Atalhos</button><button id="sg-t2">Ir para Scripting</button></div>';
@@ -3012,7 +3082,7 @@ header img,header svg{height:26px;width:auto}
 .stgT th{text-align:left;color:var(--mut);font-weight:600;padding:5px 8px;border-bottom:1px solid var(--line2);background:#0c0e11}
 .stgT td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 .stgT tr.on td{background:#10261c}
-.stgT input[type=text]{width:100%;padding:3px 5px}
+.stgT input[type=text]{width:100%;padding:3px 5px}.stgT td input.k{width:84px}
 .stgT .pl{display:inline-block;padding:1px 7px;border-radius:3px;font-size:11px;font-weight:700;background:#222831;color:#9aa5b3}
 .stgT .pl.on{background:#0b5a35;color:#fff}.stgT .pl.rec{background:var(--red);color:#fff}
 .stgBtns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
