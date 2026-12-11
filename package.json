@@ -1,7 +1,7 @@
 {
   "name": "youmix",
   "productName": "YouMix",
-  "version": "1.0.19",
+  "version": "1.0.20",
   "description": "YouMix - estúdio de transmissão ao vivo",
   "author": "Albertiny",
   "main": "main.js",

@@ -69,8 +69,19 @@ function createWindow() {
 
 function setupPermissions() {
   const ses = session.defaultSession;
-  ses.setPermissionRequestHandler((wc, perm, cb) => cb(['media', 'display-capture', 'clipboard-sanitized-write', 'fullscreen', 'audioCapture', 'videoCapture', 'mediaKeySystem', 'midi'].includes(perm)));
+  ses.setPermissionRequestHandler((wc, perm, cb) => cb(['media', 'display-capture', 'clipboard-sanitized-write', 'fullscreen', 'audioCapture', 'videoCapture', 'mediaKeySystem', 'midi', 'serial'].includes(perm)));
   ses.setPermissionCheckHandler(() => true);
+  // Porta serial (controle PTZ): o Windows mostra uma caixa para escolher a porta COM
+  ses.setDevicePermissionHandler((d) => d.deviceType === 'serial');
+  ses.on('select-serial-port', async (event, portList, wc, cb) => {
+    event.preventDefault();
+    if (!portList || !portList.length) return cb('');
+    const names = portList.map((p) => (p.displayName || p.portName || 'Porta') + ' (' + (p.portName || '') + ')');
+    try {
+      const r = await dialog.showMessageBox(win, { type: 'question', title: 'Porta serial', message: 'Qual porta serial é a da câmera?', buttons: [...names, 'Cancelar'], cancelId: names.length, defaultId: 0, noLink: true });
+      cb(r.response < portList.length ? portList[r.response].portId : '');
+    } catch (e) { cb(''); }
+  });
   // Captura de tela / janela
   ses.setDisplayMediaRequestHandler(async (_req, cb) => {
     try {
