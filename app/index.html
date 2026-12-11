@@ -113,7 +113,7 @@ label{display:block;color:var(--mut);font-size:11px;margin:8px 0 3px;text-transf
    <div class="tg">ESTÚDIO DE TRANSMISSÃO AO VIVO</div>
    <div class="by">Albertiny</div>
   </div>
-  <div class="ver"><span class="dot"></span>VERSÃO <b>1.0.19</b></div>
+  <div class="ver"><span class="dot"></span>VERSÃO <b>1.0.20</b></div>
   <div class="live"><span></span>AO VIVO</div>
   <div class="pb"><div class="pf"></div></div>
   <div class="st"><span>Iniciando o estúdio…</span><span>Preparando câmeras e áudio…</span><span>Carregando seus projetos…</span><span>Tudo pronto!</span></div>
@@ -303,6 +303,7 @@ body{padding:0;overflow:hidden}
     <span style="margin-left:auto"></span>
     <button data-p="prod" title="Replay, gravação separada, planilha e recado">Produção</button>
     <button data-p="camadas" title="Camadas: várias entradas na mesma tela">Camadas</button>
+    <button data-p="ptz" title="Controlar câmera PTZ pela porta serial (VISCA ou Pelco-D)">PTZ</button>
     <button data-p="vert" title="Saída vertical 9:16 para Instagram, Reels e TikTok">Vertical 9:16</button>
     <button data-p="audio" title="Fones, limitador e ruído">Áudio</button>
     <button data-p="proj" title="Salvar, abrir e organizar projetos em pastas">Projetos</button>
@@ -371,6 +372,42 @@ body{padding:0;overflow:hidden}
         <div id="lyBody"></div>
         <p style="color:var(--mut);font-size:11px;margin:8px 0 0">Até 10 camadas sobre o fundo. Quem está na frente é a de baixo da lista. Combine com o <b>chroma key</b> (duplo clique no cartão da entrada → aba Chroma key): ponha o cenário no Fundo e a pessoa com tela verde numa camada.</p>
       </div>
+    </div>
+    <div class="pnl" data-pn="ptz" data-w="470" data-t="PTZ · Controle de câmera pela porta serial">
+      <div class="card">
+        <h3>1. Conexão</h3>
+        <p style="margin:0 0 8px;color:var(--mut);font-size:12px">Ligue a câmera ao computador por um cabo serial (RS232) com adaptador USB. Depois escolha o protocolo e clique em <b>Conectar porta serial</b>.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
+          <div><label>Protocolo</label><select id="ptzProto"><option value="visca">VISCA</option><option value="pelco">Pelco-D</option></select></div>
+          <div><label>Velocidade (baud)</label><select id="ptzBaud"><option>2400</option><option>4800</option><option selected>9600</option><option>19200</option><option>38400</option><option>115200</option></select></div>
+          <div><label>Endereço da câmera</label><input id="ptzAddr" type="number" min="1" max="255" value="1"></div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button id="ptzConn" class="pri">Conectar porta serial</button><button id="ptzDet" title="Só para VISCA: testa as velocidades até a câmera responder">Detectar velocidade</button></div>
+        <div id="ptzSt" style="margin-top:6px;font-size:12px;color:var(--mut)">Desconectado.</div>
+      </div>
+      <div class="card">
+        <h3>2. Movimento</h3>
+        <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">
+          <div id="ptzPad" style="display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,48px);gap:4px">
+            <button data-d="-1,1">◤</button><button data-d="0,1">▲</button><button data-d="1,1">◥</button>
+            <button data-d="-1,0">◀</button><button id="ptzHome" title="Voltar para a posição inicial">⌂</button><button data-d="1,0">▶</button>
+            <button data-d="-1,-1">◣</button><button data-d="0,-1">▼</button><button data-d="1,-1">◢</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;min-width:150px">
+            <div style="display:flex;gap:4px;align-items:center"><span style="width:44px">Zoom</span><button data-z="-1">−</button><button data-z="1">+</button></div>
+            <div style="display:flex;gap:4px;align-items:center"><span style="width:44px">Foco</span><button data-f="-1">perto</button><button data-f="1">longe</button></div>
+            <label style="display:flex;gap:6px;align-items:center;margin:2px 0"><input type="checkbox" id="ptzAf" style="width:auto" checked> Foco automático</label>
+            <label>Velocidade do movimento</label><input type="range" id="ptzSpd" min="1" max="24" value="8">
+          </div>
+        </div>
+        <p style="margin:8px 0 0;color:var(--mut);font-size:11px">Segure o botão para mover e solte para parar. Teclado: setas movem, PageUp/PageDown dão zoom (com este painel aberto).</p>
+      </div>
+      <div class="card">
+        <h3>3. Posições salvas</h3>
+        <label style="display:flex;gap:6px;align-items:center;margin:0 0 6px"><input type="checkbox" id="ptzSave" style="width:auto"> Modo salvar (o clique grava a posição atual da câmera)</label>
+        <div id="ptzPre" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"></div>
+      </div>
+      <div class="card"><h3>Conversa com a câmera</h3><pre id="ptzLog" style="margin:0;font-size:11px;max-height:90px;overflow:auto;color:var(--mut);white-space:pre-wrap">(nada enviado ainda)</pre></div>
     </div>
     <div class="pnl" data-pn="vert" data-t="Vertical 9:16 · Live para Instagram, Reels e TikTok">
       <div class="card">
@@ -2578,7 +2615,7 @@ document.querySelector('#bar [data-p=prod]').addEventListener('click',()=>setTim
 
 /* ===== Configurações do estúdio (janela no meio da tela, como o vMix) ===== */
 (function(){
-const S=window.ymSt,DEF=window.ymStDef,YM_VER='1.0.19';
+const S=window.ymSt,DEF=window.ymStDef,YM_VER='1.0.20';
 const save=()=>{try{localStorage.setItem('ym_stg',JSON.stringify(S))}catch(_){}};
 const dark=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return '#0a6b3f';const n=parseInt(m[1],16);const f=.62;return '#'+[n>>16&255,n>>8&255,n&255].map(v=>Math.round(v*f).toString(16).padStart(2,'0')).join('')};
 function stgApply(){
@@ -3107,7 +3144,7 @@ header img,header svg{height:26px;width:auto}
 html[data-theme=preto]{--bg:#000;--panel:#060708;--panel2:#0b0c0e;--raise:#121418;--line:#1b1e23;--line2:#2a2f37}
 html[data-theme=azul]{--bg:#09111a;--panel:#0e1824;--panel2:#132031;--raise:#1a2b40;--line:#223348;--line2:#31475f}
 
-/* ícones verdes (1.0.19): emojis viram verde e símbolos usam o verde do Mix */
+/* ícones verdes (1.0.20): emojis viram verde e símbolos usam o verde do Mix */
 .ymE{filter:grayscale(1) sepia(1) hue-rotate(100deg) saturate(3.2) brightness(.92);display:inline-block}
 .ymG{color:var(--g2)!important}
 #inSelMenu svg{stroke:var(--g2)!important}
@@ -3187,6 +3224,116 @@ function draw(){
   bL.classList.remove('live');bR.classList.remove('live')}
 setInterval(draw,1000);draw();
 window.ymLiveWarn=()=>warn;
+})();
+</script>
+<script>
+/* PTZ serial: VISCA e Pelco-D por Web Serial */
+(()=>{
+const $=q=>document.querySelector(q),root=$('[data-pn="ptz"]');if(!root)return;
+const K='ym_ptz';let cfg={proto:'visca',baud:9600,addr:1,spd:8,af:true};
+try{Object.assign(cfg,JSON.parse(localStorage.getItem(K)||'{}'))}catch(_){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(cfg))}catch(_){}};
+let port=null,writer=null,reader=null,readP=null,rx=[];const logL=[];
+const hex=a=>[...a].map(b=>b.toString(16).padStart(2,'0')).join(' ').toUpperCase();
+const st=(t,bad)=>{const e=$('#ptzSt');e.textContent=t;e.style.color=bad?'#f08a1c':'var(--mut)'};
+const log=l=>{logL.push(l);if(logL.length>40)logL.shift();const e=$('#ptzLog');e.textContent=logL.slice(-8).join('\n');e.scrollTop=e.scrollHeight};
+const A=()=>Math.max(1,Math.min(cfg.proto==='visca'?7:255,+cfg.addr||1));
+const ps=()=>Math.max(1,Math.min(24,+cfg.spd||8));
+const pd=(c1,c2,d1,d2)=>{const a=A();return[0xFF,a,c1,c2,d1,d2,(a+c1+c2+d1+d2)&0xFF]};
+const CMD={
+ visca:{
+  move:(dx,dy)=>[0x80+A(),1,6,1,ps(),Math.max(1,Math.min(0x14,Math.round(ps()*0x14/24))),dx<0?1:dx>0?2:3,dy>0?1:dy<0?2:3,0xFF],
+  stop:()=>[0x80+A(),1,6,1,1,1,3,3,0xFF],
+  home:()=>[0x80+A(),1,6,4,0xFF],
+  zoom:d=>[0x80+A(),1,4,7,d>0?0x23:d<0?0x33:0,0xFF],
+  focus:d=>[0x80+A(),1,4,8,d>0?2:d<0?3:0,0xFF],
+  af:on=>[0x80+A(),1,4,0x38,on?2:3,0xFF],
+  pset:n=>[0x80+A(),1,4,0x3F,1,n-1,0xFF],
+  pcall:n=>[0x80+A(),1,4,0x3F,2,n-1,0xFF]},
+ pelco:{
+  move:(dx,dy)=>{const sp=Math.max(1,Math.round(ps()*0x3F/24));return pd(0,(dx>0?2:dx<0?4:0)|(dy>0?8:dy<0?0x10:0),dx?sp:0,dy?sp:0)},
+  stop:()=>pd(0,0,0,0),
+  home:()=>pd(0,7,0,1),
+  zoom:d=>pd(0,d>0?0x20:d<0?0x40:0,0,0),
+  focus:d=>d>0?pd(0,0x80,0,0):d<0?pd(1,0,0,0):pd(0,0,0,0),
+  af:()=>null,
+  pset:n=>pd(0,3,0,n),
+  pcall:n=>pd(0,7,0,n)}};
+const C=()=>CMD[cfg.proto]||CMD.visca;
+async function send(b){
+  if(!b)return;
+  if(!writer){st('Conecte a porta serial primeiro (botão "Conectar porta serial").',1);return}
+  try{await writer.write(new Uint8Array(b));log('→ '+hex(b))}catch(e){st('Falha ao enviar: '+(e.message||e.name),1)}
+}
+async function startRead(){
+  reader=port.readable.getReader();const r=reader;
+  readP=(async()=>{try{for(;;){const{value,done}=await r.read();if(done)break;if(value&&value.length){rx.push(...value);log('← '+hex(value))}}}catch(_){}finally{try{r.releaseLock()}catch(_){}}})();
+}
+async function openAt(baud){
+  await port.open({baudRate:baud,dataBits:8,stopBits:1,parity:'none',flowControl:'none'});
+  writer=port.writable.getWriter();rx=[];await startRead();
+}
+async function closeP(){
+  try{if(reader)await reader.cancel()}catch(_){}
+  try{if(readP)await readP}catch(_){}
+  try{if(writer){writer.releaseLock()}}catch(_){}
+  try{if(port)await port.close()}catch(_){}
+  writer=null;reader=null;readP=null;
+}
+const label=()=>{const b=$('#ptzConn');b.textContent=writer?'Desconectar':'Conectar porta serial'};
+async function connect(){
+  if(writer){await closeP();label();st('Desconectado.');return}
+  if(!('serial' in navigator)){st('Este navegador não tem acesso à porta serial. Use o programa YouMix do Windows (ou o Chrome).',1);return}
+  try{
+    if(!port)port=await navigator.serial.requestPort();
+    await openAt(cfg.baud);label();
+    const i=port.getInfo?port.getInfo():{};st('Conectado a '+cfg.baud+' baud'+(i.usbVendorId?' (USB '+i.usbVendorId.toString(16)+':'+(i.usbProductId||0).toString(16)+')':'')+'. Use os botões de movimento.');
+  }catch(e){
+    if(e.name==='NotFoundError'){st('Nenhuma porta escolhida ou nenhuma porta serial encontrada. Confira se o adaptador USB-serial aparece no Windows (Gerenciador de Dispositivos > Portas COM).',1)}
+    else if(e.name==='InvalidStateError'){st('A porta já está aberta. Clique em Desconectar e tente de novo.',1)}
+    else st('Não consegui abrir a porta: '+(e.message||e.name)+'. Ela pode estar em uso por outro programa.',1);
+    writer=null;label()}
+}
+async function reopen(){if(!port||!writer)return;await closeP();try{await openAt(cfg.baud);label();st('Reconectado a '+cfg.baud+' baud.')}catch(e){label();st('Não consegui reabrir: '+(e.message||e.name),1)}}
+async function detect(){
+  if(cfg.proto!=='visca'){st('A detecção só existe para VISCA. No Pelco-D a câmera não responde, então teste o movimento.',1);return}
+  try{
+    if(!port){if(!('serial' in navigator)){st('Sem acesso à porta serial neste navegador.',1);return}port=await navigator.serial.requestPort()}
+    for(const b of [9600,115200,38400,19200,4800,2400]){
+      st('Testando '+b+' baud…');await closeP();
+      try{await openAt(b)}catch(e){st('Não consegui abrir a porta: '+(e.message||e.name),1);label();return}
+      await send([0x88,0x30,0x01,0xFF]);await new Promise(r=>setTimeout(r,250));
+      await send([0x80+A(),9,0,2,0xFF]);await new Promise(r=>setTimeout(r,450));
+      if(rx.includes(0x50)||rx.includes(0x30)){cfg.baud=b;$('#ptzBaud').value=String(b);save();label();st('Câmera VISCA respondeu a '+b+' baud. Pode mover.');return}
+    }
+    await closeP();label();st('A câmera não respondeu em nenhuma velocidade. Confira o cabo (TX e RX podem estar trocados), o endereço e se a câmera está ligada.',1)
+  }catch(e){label();st('Detecção cancelada ('+(e.name||'erro')+').',1)}
+}
+/* controles */
+$('#ptzProto').value=cfg.proto;$('#ptzBaud').value=String(cfg.baud);$('#ptzAddr').value=cfg.addr;$('#ptzSpd').value=cfg.spd;$('#ptzAf').checked=!!cfg.af;
+$('#ptzProto').onchange=e=>{cfg.proto=e.target.value;if(cfg.proto==='pelco'&&cfg.baud!==2400&&cfg.baud!==9600){}save()};
+$('#ptzBaud').onchange=e=>{cfg.baud=+e.target.value;save();reopen()};
+$('#ptzAddr').onchange=e=>{cfg.addr=+e.target.value||1;save()};
+$('#ptzSpd').oninput=e=>{cfg.spd=+e.target.value;save()};
+$('#ptzConn').onclick=connect;$('#ptzDet').onclick=detect;
+const hold=(el,down,up)=>{
+  let on=false;const end=()=>{if(!on)return;on=false;up()};
+  el.addEventListener('pointerdown',e=>{e.preventDefault();on=true;try{el.setPointerCapture(e.pointerId)}catch(_){}down()});
+  ['pointerup','pointercancel','lostpointercapture','pointerleave'].forEach(t=>el.addEventListener(t,end))};
+const stopAll=async()=>{await send(C().stop());await send(C().stop())};
+root.querySelectorAll('#ptzPad button[data-d]').forEach(b=>{const[dx,dy]=b.dataset.d.split(',').map(Number);hold(b,()=>send(C().move(dx,dy)),stopAll)});
+hold($('#ptzHome'),()=>send(C().home()),()=>{});
+root.querySelectorAll('button[data-z]').forEach(b=>hold(b,()=>send(C().zoom(+b.dataset.z)),()=>send(C().zoom(0))));
+root.querySelectorAll('button[data-f]').forEach(b=>hold(b,()=>{const af=$('#ptzAf');if(af.checked){af.checked=false;cfg.af=false;save();send(C().af(false))}send(C().focus(+b.dataset.f))},()=>send(C().focus(0))));
+$('#ptzAf').onchange=e=>{cfg.af=e.target.checked;save();const c=C().af(e.target.checked);if(c)send(c);else st('Este protocolo não liga o foco automático.',1)};
+const pre=$('#ptzPre');for(let n=1;n<=8;n++){const b=document.createElement('button');b.textContent=n;b.title='Posição '+n;b.onclick=async()=>{if($('#ptzSave').checked){await send(C().pset(n));st('Posição '+n+' salva na câmera.');}else await send(C().pcall(n))};pre.appendChild(b)}
+/* teclado */
+const KM={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]};let kd=null;
+const open=()=>root.offsetParent!==null;
+document.addEventListener('keydown',e=>{if(!open()||e.repeat)return;const t=e.target;if(t&&/INPUT|SELECT|TEXTAREA/.test(t.tagName)&&t.type!=='checkbox'&&t.type!=='range')return;
+  if(KM[e.key]){e.preventDefault();kd=e.key;send(C().move(...KM[e.key]))}else if(e.key==='PageUp'){e.preventDefault();send(C().zoom(1))}else if(e.key==='PageDown'){e.preventDefault();send(C().zoom(-1))}});
+document.addEventListener('keyup',e=>{if(!open())return;if(KM[e.key]&&kd===e.key){kd=null;stopAll()}else if(e.key==='PageUp'||e.key==='PageDown')send(C().zoom(0))});
+window.ymPtz={cfg,send,CMD};
 })();
 </script>
 </body>
